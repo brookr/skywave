@@ -826,7 +826,7 @@ def test_the_kid_page_and_crate_guide_agree_on_costs(site):
     assert "<!--" not in re.sub(r"<!--[^>]*?-->", "", kid.split("<script")[0]).replace("<!-- ", "")  # every placeholder filled
     for k in ("YEAR", "BOX1", "BIGGEST", "TYPICAL"):
         assert f"<!--{k}-->" not in kid
-    for k in ("YEAR", "TILES", "BOXES", "SAVE", "TESTS", "PLANNED", "BOOKS", "SHIP", "KID"):
+    for k in ("YEAR", "TILES", "BOXES", "SAVE", "TESTS", "PLANNED", "BOOKS", "SHIP"):
         assert f"<!--{k}-->" not in crate
 
 
@@ -864,18 +864,12 @@ def test_no_private_words_anywhere_in_the_repo():
     assert not found, found
 
 
-def test_the_kid_page_links_to_the_crate_guide_wherever_it_lives():
-    parts, _, missions = build_site.load()
-    out = build_site.kid_page(missions, parts, crate_href="https://example.test/crate?a=1&b=2")
-    assert 'href="crate.html"' not in out and 'href="https://example.test/crate?a=1&amp;b=2"' in out
-
-
 def test_crate_guide_escapes_kit_text():
     parts, features, missions = build_site.load()
     parts["missions"][0]["rows"][0]["name"] = '<img src=x onerror=alert(1)>'
     parts["stores"]["pishop"]["name"] = '"><script>alert(2)</script>'
-    out = build_site.crate_page(parts, features, missions, kid_href='"><b>')
-    assert "<img src=x" not in out and "<script>alert(2)" not in out and 'href=""><b>' not in out
+    out = build_site.crate_page(parts, features, missions)
+    assert "<img src=x" not in out and "<script>alert(2)" not in out
 
 
 def test_a_part_from_an_unknown_store_is_an_error(kit):
@@ -886,18 +880,6 @@ def test_a_part_from_an_unknown_store_is_an_error(kit):
 def test_a_store_needs_its_delivery_days(kit):
     edit_yaml(kit / "kit/parts.yaml", lambda d: d["stores"]["rak"].update(days=[21, 15]))
     assert_error(kit, r"store rak needs days")
-
-
-def test_shared_copies_link_to_each_other_and_print_without_a_script(tmp_path):
-    build_site.build_share(tmp_path, "https://share.test/kid", "https://share.test/crate")
-    kid, crate = (tmp_path / "kid/index.html").read_text(), (tmp_path / "crate/index.html").read_text()
-    assert 'href="https://share.test/crate"' in kid and 'href="crate.html"' not in kid
-    assert 'href="https://share.test/kid"' in crate
-    assert 'href="guide/m01-book.html"' in crate and (tmp_path / "crate/guide/m01-book.html").exists()
-    for f in (tmp_path / "crate").rglob("*.html"):
-        assert 'onclick="print()"' not in f.read_text(), f.name        # the page a copy is shown in may block print()
-    step = (tmp_path / "crate/guide/m01.html").read_text()
-    assert "https://github.com/brookr/skywave/issues/new?" in step       # the repo is public: feedback links work anywhere
 
 
 def test_parts_bought_with_an_earlier_box_count_there_and_show_where_they_went(site):

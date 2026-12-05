@@ -59,7 +59,6 @@ uv sync
 uv run python tools/check.py        # sync check
 uv run pytest                       # unit, property and bench tests on the recorded demo day
 uv run python tools/build_site.py   # site/dist
-uv run python tools/build_site.py --share OUT KID_URL CRATE_URL   # standalone copies of the kid page and crate guide
 ```
 
 ## Validation

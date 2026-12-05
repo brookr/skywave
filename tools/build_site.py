@@ -49,7 +49,7 @@ def escaped(v):
     return v
 
 
-def kid_page(missions, parts_doc=None, crate_href: str = "crate.html") -> str:
+def kid_page(missions, parts_doc=None) -> str:
     powers = [{"n": m["mission"], "name": m["name"], "icon": m["icon"], "color": m["color"], "val": m["page"]["tile"],
                "doit": m["page"]["pitch"], "mins": m["build_minutes"], "build": m["page"]["build"],
                "items": m["page"]["box_items"], "bonus": m["page"].get("bonus"), "fact": m["page"]["fact"], "freq": m["freq"],
@@ -72,10 +72,6 @@ def kid_page(missions, parts_doc=None, crate_href: str = "crate.html") -> str:
                  "BIGGEST": e(f"Box {big} ({name[big]}): {usd(cost[big], False)}"),
                  "TYPICAL": usd(later[len(later) // 2] if later else 0, False)}.items():
         page = page.replace(f"<!--{k}-->", v)
-    page = page.replace('href="crate.html"', f'href="{e(crate_href, quote=True)}"')
-    # the template is written as an artifact body; on GitHub Pages it needs its own document skeleton
-    if not page.lstrip().lower().startswith("<!doctype"):
-        page = '<!doctype html>\n<html lang="en">\n' + page + "\n</html>\n"
     return page
 
 
@@ -424,7 +420,7 @@ def order_table(rows, stores) -> str:
     return f'<div class="order"><table><tbody>{"".join(out)}</tbody></table></div>'
 
 
-def crate_page(parts_doc, features, missions, kid_href: str = "index.html", books: set[int] | None = None) -> str:
+def crate_page(parts_doc, features, missions, books: set[int] | None = None) -> str:
     """The grown-up's guide to running Skywave at home: the year, the monthly rhythm, each box as one order per
     store with how early to order, the cost trade-offs, and how to help. Every number comes from parts.yaml."""
     stores, books = parts_doc["stores"], books or set()
@@ -532,8 +528,7 @@ def crate_page(parts_doc, features, missions, kid_href: str = "index.html", book
 
     tpl = (ROOT / "site/templates/crate.html").read_text()
     for k, v in {"STATUS": e(status), "YEAR": crates, "TILES": tiles, "BOXES": "".join(cards), "SAVE": save_html, "TESTS": tests,
-                 "PLANNED": planned or "<li>None right now.</li>", "BOOKS": e(books_txt), "SHIP": usd(ship, False),
-                 "KID": e(kid_href, quote=True)}.items():
+                 "PLANNED": planned or "<li>None right now.</li>", "BOOKS": e(books_txt), "SHIP": usd(ship, False)}.items():
         tpl = tpl.replace(f"<!--{k}-->", v)
     return tpl
 
@@ -570,36 +565,8 @@ def build(out: Path) -> None:
         (out / rel).write_text(text)
 
 
-def build_share(out: Path, kid_url: str, crate_url: str) -> None:
-    """The two pages as standalone copies to share (each hosted on its own, so they link to each other by full
-    address): out/kid/index.html, and out/crate/ with the crate guide as its index and the build guides beside it."""
-    parts, features, missions = load()
-    version = kit_version()
-    books = {m["mission"] for m in missions if m.get("guide", {}).get("steps") and m.get("levels")}
-    files = {"kid/index.html": kid_page(missions, parts, crate_href=crate_url),
-             "crate/index.html": crate_page(parts, features, missions, kid_href=kid_url, books=books),
-             "crate/guide/index.html": guide_index(missions, version)}
-    for m in missions:
-        if m["mission"] in books:
-            files[f"crate/guide/m{m['mission']:02d}.html"] = mission_page(m, parts, features, version)
-            files[f"crate/guide/m{m['mission']:02d}-book.html"] = book_page(m, parts, missions)
-    for rel, text in files.items():
-        (out / rel).parent.mkdir(parents=True, exist_ok=True)
-        (out / rel).write_text(shareable(text))
-
-
-def shareable(html_text: str) -> str:
-    """The page a shared copy is shown in may block a script from opening the print dialog, so print by the browser."""
-    return re.sub(r'<button type="button" onclick="print\(\)">(.*?)</button>',
-                  r"<span>\1 with your browser's Print command (⌘P or Ctrl+P)</span>", html_text, flags=re.S)
-
-
 def main():
     import sys
-    if len(sys.argv) == 5 and sys.argv[1] == "--share":           # --share OUT KID_URL CRATE_URL
-        build_share(Path(sys.argv[2]), sys.argv[3], sys.argv[4])
-        print("shared copies in", sys.argv[2])
-        return
     build(DIST)
     print("built", sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*.html")))
 
