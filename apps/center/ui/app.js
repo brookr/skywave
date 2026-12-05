@@ -204,7 +204,7 @@ function drawAlarm() {
 function drawAlarmNow() {
   $("alEdit").hidden = !ALARMS.length; $("alNone").hidden = !!ALARMS.length;
   $("alSlots").innerHTML = ALARMS.map((a, i) => `<div class="slot${i === PICKED ? " on-screen" : ""}${a.enabled ? "" : " off"}">
-      <button type="button" class="slot-pick" data-slot="${i}" aria-pressed="${i === PICKED}" aria-label="Alarm ${clock12(a.time)}, ${daysText(a.days).toLowerCase()}"><b>${clock12(a.time)}</b><span>${daysText(a.days)}</span></button>
+      <button type="button" class="slot-pick" data-slot="${i}" aria-pressed="${i === PICKED}" aria-label="Alarm ${clock12(a.time)}, ${daysText(a.days).toLowerCase()}"><b>${clock12(a.time).replace(/ (AM|PM)$/, "<small>$1</small>")}</b><span>${daysText(a.days)}</span></button>
       <button type="button" class="switch" data-slot-on="${i}" role="switch" aria-checked="${a.enabled}" aria-label="Alarm ${clock12(a.time)}"><i></i></button></div>`).join("")
     + (ALARMS.length < MAX_ALARMS ? `<button type="button" class="slot-new" id="alNew">+ New alarm</button>` : "");
   const a = picked(); if (!a) return;

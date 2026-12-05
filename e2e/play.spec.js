@@ -391,7 +391,14 @@ test("grown-ups: PIN, summary, mark done, new explorer", async ({ page }) => {
   await expect(page.locator("#guMsg")).toHaveText("Plug in a USB stick, then try again.");
 });
 
-test("every screen, pop-up and form is laid out cleanly at 1280x720", async ({ page, request }) => {
+// A Pi without the design fonts falls back to wide ones (DejaVu on Raspberry Pi OS and on CI), so check both.
+const WIDE = `:root { --display: "DejaVu Sans", Verdana, sans-serif !important; --body: "DejaVu Sans", Verdana, sans-serif !important;
+  --mono: "DejaVu Sans Mono", Menlo, monospace !important; }`;
+for (const [fonts, css] of [["its own fonts", null], ["wide fallback fonts", WIDE]])
+test(`every screen, pop-up and form is laid out cleanly at 1280x720, with ${fonts}`, async ({ page, request }) => {
+  if (css) await page.addInitScript(rule => document.addEventListener("DOMContentLoaded", () => {
+    const s = document.createElement("style"); s.textContent = rule; document.head.append(s);
+  }), css);
   const found = [];
   const look = async where => { for (const p of await problems(page)) found.push(`${where}: ${p}`); };
   const pin = async () => { for (const k of "1234") await page.locator(`[data-gk="${k}"]`).click(); await page.locator("[data-gk=ok]").click(); };
