@@ -1,0 +1,26 @@
+mission: 5
+name: Explorer
+icon: pin
+color: '#6C4BD1'
+freq: GPS
+build_minutes: 60
+page:
+  tile: 'Explorer: 0.8 mi NE'
+  pitch: Level up your messenger to type messages back and show up on Command Center's map.
+  build: >-
+    Plug a GPS module and a mini keyboard into your messenger. The knob stays to scroll and pick who you're texting.
+    Type real replies, share your exact spot over the family channel, then go on a range test: how far from home
+    can you still check in?
+  box_items:
+  - GPS module
+  - Mini keyboard
+  - Keyboard adapter
+  - Treasure-hunt maps
+  - Lanyard
+  fact: >-
+    GPS satellites are 12,500 miles up. Your messenger listens to at least 4 of them to find you.
+features:
+- mission-05
+guide:
+  status: not-written
+  steps: []

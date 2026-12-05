@@ -1,0 +1,28 @@
+mission: 9
+name: Eyes in Space
+icon: dish
+color: '#2B8FD0'
+freq: 1694 MHz
+build_minutes: 120
+page:
+  tile: Earth picture 62% painted
+  pitch: Catch pictures of the whole Earth from a weather satellite 22,000 miles up.
+  label: Weekend build with a grown-up · about 2 hours
+  build: >-
+    Bolt the grid dish and signal booster together at the outpost and aim it at the satellite with a grown-up, watching
+    a signal meter on a phone. Receiver stick #4 lives in the outpost. Pictures travel home by radio and paint in
+    on Command Center, block by block.
+  box_items:
+  - Grid dish
+  - Signal booster
+  - 'Receiver stick #4'
+  - Dish clamp
+  bonus: 'Bonus: storm close-ups'
+  fact: >-
+    GOES weather satellites stay over the same spot, 22,236 miles up, so your dish never has to move.
+features:
+- goes-pictures
+- mission-09
+guide:
+  status: not-written
+  steps: []

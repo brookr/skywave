@@ -1,0 +1,28 @@
+# The ideas a kid meets, in the words the screen and guide use. Each mission's levels say which ideas they
+# introduce, which earlier ideas they rely on, and which they revisit. tools/check.py makes sure an idea is
+# introduced once, before anything relies on it, and only at a core level (1 or 2) if a later level relies on it.
+# Ideas for Missions 2-12 are added when their guides are written (the intended path is in docs/progression.md).
+concepts:
+- id: calculated-sky
+  name: Your sky, calculated
+  says: >-
+    Command Center works out where the moon, planets and space station are over your house from the laws of
+    motion, with no internet needed.
+- id: directions
+  name: Directions in the sky
+  says: >-
+    The sun sets in the west, so with your back to the sunset you face east. North is on your right when you face
+    the sunset.
+- id: sky-height
+  name: How high things are
+  says: >-
+    Height in the sky is an angle: along the ground is 0 degrees, straight up is 90. Halfway up is about 45.
+- id: orbits
+  name: Orbits
+  says: >-
+    The moon goes around Earth about once a month, and the space station about every 90 minutes. The station
+    only shines when sunlight hits it while your sky is dark, so you see it near dusk and dawn.
+- id: prediction
+  name: Prediction
+  says: >-
+    Things in orbit repeat on a schedule, so you can say what the sky will do before it happens, then check.

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Center</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- The stage is drawn at the Touch Display 2's landscape size (1280x720) and scaled to fit the window. -->
+<div id="stage">
+
+  <section id="home" class="screen">
+    <header class="bar">
+      <span id="clock">COMMAND CENTER</span>
+      <button class="gear-chip" id="gearChip" type="button" hidden></button>
+      <button class="bar-btn" id="alarmBtn" type="button" data-open="alarmset">ALARM</button>
+      <button class="bar-btn" id="logbookBtn" type="button" data-open="logbook">LOGBOOK</button>
+      <span id="powers">POWERS 1/12</span>
+    </header>
+    <button class="feature" id="feature" type="button">
+      <span class="feature-label">SKY COMMAND</span>
+      <span class="feature-big" id="featureBig">--</span>
+      <span class="feature-sub" id="featureSub">Loading the sky…</span>
+    </button>
+    <div class="tiles" id="tiles"></div>
+    <button class="news" id="news" type="button" hidden></button>
+  </section>
+
+  <section id="sky" class="screen" hidden>
+    <header class="bar"><button class="back" type="button" data-go="home">◀ Command Center</button><button class="bar-btn lv-btn" id="levelsBtn" type="button" data-open="levels">LEVELS</button></header>
+    <h1 class="title"><svg class="ico"><use href="#i-moon"/></svg>Sky Command</h1>
+    <div class="sky-main">
+      <button class="panel apod" id="apod" type="button" aria-label="Open NASA picture of the day full screen"></button>
+      <div class="side">
+        <div class="stats" id="skyStats"></div>
+        <div class="panel" id="skyListPanel"><span class="list-title">COMING UP</span><ul class="list" id="skyList"></ul></div>
+      </div>
+    </div>
+    <button class="panel moons" id="moonRow" type="button"><span class="list-title">MOON PHASES · TAP FOR CALENDAR</span><div class="moon-row" id="moonItems"></div></button>
+    <div class="pop" id="pop" hidden><div class="pop-bar"><span id="popTitle"></span><span>TAP TO CLOSE</span></div><div class="pop-body" id="popBody"></div></div>
+  </section>
+
+  <section id="alarmset" class="screen" hidden>
+    <header class="bar"><button class="back" type="button" id="alBack">◀ Command Center</button><span>ALARMS</span></header>
+    <div class="al-main" id="alEdit">
+      <!-- the time, on wheels: swipe up or down, or tap the number above or below -->
+      <div class="panel al-time" id="alTime">
+        <div class="wheel" id="alHour" role="spinbutton" tabindex="0" aria-label="Hour"></div>
+        <b class="al-colon" aria-hidden="true">:</b>
+        <div class="wheel" id="alMin" role="spinbutton" tabindex="0" aria-label="Minutes"></div>
+        <div class="ampm" role="group" aria-label="Morning or afternoon"><button type="button" data-ampm="AM">AM</button><button type="button" data-ampm="PM">PM</button></div>
+        <span class="al-hint" aria-hidden="true">SWIPE TO SET</span>
+      </div>
+      <div class="al-side">
+        <div class="al-head">
+          <button type="button" class="switch" id="alOn" role="switch" aria-checked="true" aria-label="This alarm"><i></i></button>
+          <div><b id="alState">On</b><span class="msg" id="alMsg" role="status"></span></div>
+          <button type="button" class="opt al-remove" id="alRemove">Remove</button>
+        </div>
+        <div><span class="list-title">DAYS · TAP OR SLIDE ACROSS</span><div class="days" id="alDays"></div>
+          <div class="al-presets"><button type="button" class="opt" data-preset="weekdays">Weekdays</button><button type="button" class="opt" data-preset="weekends">Weekends</button><button type="button" class="opt" data-preset="all">Every day</button></div></div>
+        <div><span class="list-title">SUNRISE GLOW BEFORE IT RINGS</span><div class="al-grid" id="alGlow"></div></div>
+        <div><span class="list-title">WAKE-UP SOUND · TAP ONE TO HEAR IT</span><div class="al-grid" id="alSound"></div></div>
+      </div>
+    </div>
+    <div class="al-none" id="alNone" hidden>No alarms yet. Tap <b>New alarm</b> to make one.</div>
+    <!-- every alarm, each with its own on/off: tap one to change it -->
+    <div class="slots" id="alSlots" role="group" aria-label="Your alarms"></div>
+  </section>
+
+  <section id="setup" class="screen" hidden>
+    <header class="bar"><span>GROWN-UP SETUP</span><button class="back" type="button" id="setupCancel" hidden>Cancel</button></header>
+    <div class="setup-main">
+      <div class="setup-left">
+        <div id="setupFields" class="fields"></div>
+        <div class="keypad" id="keypad">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+          <button type="button" data-key="back" aria-label="Delete">⌫</button><button type="button" data-key="0">0</button><button type="button" data-key="next">Next</button>
+        </div>
+      </div>
+      <div class="setup-right">
+        <div><span class="list-title">TIME ZONE</span><div class="opts4" id="zones"></div></div>
+        <div><span class="list-title">TIMES YOUR KID IS OUTSIDE (BUS, RECESS, WALK HOME)</span><div class="row" id="outTimes"></div></div>
+        <div><span class="list-title">YOUR KID RUNS</span><div class="row" id="runs"></div></div>
+        <p class="fine">The ZIP code stays on Command Center. Only a rough location, rounded to about a kilometer, goes to the National Weather Service for the forecast.</p>
+      </div>
+    </div>
+    <div class="save-row"><span class="msg" id="setupMsg" role="status"></span><button type="button" class="save" id="setupSave">Save setup</button></div>
+  </section>
+
+  <section id="bedside" class="screen" hidden>
+    <div class="bed-clock" id="bedClock">--:--</div>
+    <div class="bed-sub" id="bedSub">ALARM 7:00</div>
+    <div class="ring" id="ring" hidden><div class="ring-text" id="ringText">Rise and shine!</div><button id="silence" type="button">Silence alarm</button></div>
+    <div class="wake-news" id="wakeNews" hidden></div>
+    <div class="gear-banner" id="wakeGear" hidden></div>
+  </section>
+
+  <section id="levels" class="screen" hidden>
+    <header class="bar"><button class="back" type="button" data-go="sky">◀ Sky Command</button><span id="lvRank">MISSION 01 · SKY COMMAND</span></header>
+    <div class="lv-tabs" id="lvTabs" role="tablist"></div>
+    <div class="lv-body" id="lvBody"></div>
+  </section>
+
+  <section id="logbook" class="screen" hidden>
+    <header class="bar"><button class="back" type="button" data-go="home">◀ Command Center</button><span id="lbRank">LOGBOOK</span><button class="bar-btn" type="button" data-open="grownup">GROWN-UPS</button></header>
+    <div class="lb-main">
+      <div class="panel lb-yours"><span class="list-title">YOUR LOG · THINGS YOU FOUND</span><div class="rings" id="lbRings"></div><ul class="list small" id="lbMore"></ul></div>
+      <div class="lb-side">
+        <div class="panel"><span class="list-title">YOUR STATION · WHAT IT HEARS BY ITSELF</span><ul class="list small" id="lbStation"></ul></div>
+        <div class="panel"><span class="list-title">BEST OF · FIRSTS</span><div class="lb-best" id="lbBest"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grownup" class="screen" hidden>
+    <header class="bar"><button class="back" type="button" data-go="logbook">◀ Logbook</button><span>GROWN-UPS</span></header>
+    <div class="gu-gate" id="guGate">
+      <p class="gu-ask">Grown-up PIN</p>
+      <div class="pin-dots" id="guDots" aria-live="polite"></div>
+      <div class="keypad small" id="guPad">
+        <button type="button" data-gk="1">1</button><button type="button" data-gk="2">2</button><button type="button" data-gk="3">3</button>
+        <button type="button" data-gk="4">4</button><button type="button" data-gk="5">5</button><button type="button" data-gk="6">6</button>
+        <button type="button" data-gk="7">7</button><button type="button" data-gk="8">8</button><button type="button" data-gk="9">9</button>
+        <button type="button" data-gk="back" aria-label="Delete">⌫</button><button type="button" data-gk="0">0</button><button type="button" data-gk="ok">OK</button>
+      </div>
+      <span class="msg" id="guGateMsg" role="status"></span>
+    </div>
+    <div class="gu-main" id="guMain" hidden>
+      <div class="panel gu-tasks"><span class="list-title">WHAT'S DONE · TAP MARK DONE IF A TASK CAN'T BE DONE AT YOUR HOME</span><div id="guTasks"></div></div>
+      <div class="gu-side">
+        <div class="panel"><span class="list-title">IDEAS MET SO FAR</span><ul class="list small" id="guIdeas"></ul></div>
+        <div class="gu-btns">
+          <button type="button" class="opt" id="guSetup">Change setup</button>
+          <button type="button" class="opt" id="guExport">Save logbook to USB stick</button>
+          <button type="button" class="opt" id="guRestore">Restore from USB stick</button>
+          <button type="button" class="opt" id="guExplorer">New explorer</button>
+        </div>
+        <span class="msg" id="guMsg" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="overlay" id="form" hidden role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="form-card">
+      <div class="form-head"><b id="formTitle"></b><button type="button" class="back" id="formClose">Close</button></div>
+      <div class="form-body" id="formBody"></div>
+      <div class="form-foot"><span class="msg" id="formMsg" role="status"></span><button type="button" class="save" id="formSend">Log it</button></div>
+    </div>
+  </div>
+  <div class="remind" id="remind" hidden role="alert"></div>
+  <div class="cheer" id="cheer" hidden role="status"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-jacket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
+  <symbol id="i-umbrella" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+<script src="app.js"></script>
+</body>
+</html>

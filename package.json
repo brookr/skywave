@@ -1,0 +1,15 @@
+{
+  "name": "skywave-e2e",
+  "private": true,
+  "description": "Browser tests for the Command Center touchscreen and the public site. Python tests live in bench/ and tests/.",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1"
+  }
+}

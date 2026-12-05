@@ -1,0 +1,25 @@
+mission: 11
+name: Call Sign
+icon: award
+color: '#B0462E'
+freq: 144 MHz · FCC exam
+build_minutes: 60
+page:
+  tile: 14 hams on the map
+  pitch: >-
+    Build an antenna you can point, find real ham radio operators, and study for your own license.
+  build: >-
+    Build a classic ham antenna from tape measure and a pipe handle. Plug receiver stick #5 into the hub.
+  box_items:
+  - 'Receiver stick #5'
+  - Tape-measure antenna kit
+  - Study guide and flashcards
+  - Exam session fee
+  bonus: 'Bonus: live ham map'
+  fact: >-
+    The Space Station carries a ham radio, and astronauts talk to kids on it. With your license, that could be you.
+features:
+- mission-11
+guide:
+  status: not-written
+  steps: []

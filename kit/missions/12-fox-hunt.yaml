@@ -1,0 +1,24 @@
+mission: 12
+name: Fox Hunt
+icon: target
+color: '#10213A'
+freq: 915 MHz · your code
+build_minutes: 60
+page:
+  tile: 'Fox signal: HOT · 4 bars'
+  pitch: Build a hidden beacon, hide it, and race to track it down. Then code a power of your own.
+  build: >-
+    Build a tiny beacon and hide it. Use your messenger to follow the signal hotter or colder, and shield it with
+    your body to find which way is stronger. Then write your own Command Center tile.
+  box_items:
+  - Beacon kit
+  - Hunt flags
+  - Coding cards
+  bonus: 'Pass your exam: earn a real ham radio'
+  fact: >-
+    Ham clubs run fox hunts in parks. Someone hides a transmitter and everyone races to find it first.
+features:
+- mission-12
+guide:
+  status: not-written
+  steps: []

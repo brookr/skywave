@@ -1,0 +1,28 @@
+mission: 6
+name: Skywave
+icon: wave
+color: '#4A3FA0'
+freq: AM · shortwave
+build_minutes: 60
+page:
+  tile: AM · 31 stations on the air
+  pitch: Hear AM radio from 1,000 miles away at night, and shortwave from around the world.
+  build: >-
+    Build a loop antenna: thread the wire around its hoop, connect the amplifier, and hang it in your window. Command
+    Center is out of USB ports now, so add the powered hub, move the speaker onto it, and plug in receiver stick
+    #3. Then turn the loop to tune out noise from lights and chargers.
+  box_items:
+  - 'Receiver stick #3'
+  - Powered USB hub
+  - Loop wire and hoop
+  - Loop amplifier
+  - Window hanger
+  - Night listening log
+  fact: >-
+    At night, AM signals bounce off a layer of the sky and travel super far. That bounce is called skywave. It's
+    where we got our name!
+features:
+- mission-06
+guide:
+  status: not-written
+  steps: []

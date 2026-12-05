@@ -1,0 +1,32 @@
+mission: 3
+name: Weather Watcher
+icon: therm
+color: '#E0892B'
+freq: 433 · 162 · 403 MHz
+build_minutes: 60
+page:
+  tile: Backyard 38°F · no alerts
+  pitch: >-
+    Build a backyard weather mast, get storm alerts, and track real weather balloons as they fly.
+  build: >-
+    Stack the sun shield, mount the sensor on its mast, and stake it in the yard. Screw the 433 MHz antenna onto
+    receiver stick #2. Twice a day it also listens for the National Weather Service's balloons. Tap Check for NOAA
+    to find the nearest weather radio station and play it; when a storm warning comes in, Command Center switches
+    over by itself, then goes back to your yard.
+  box_items:
+  - Outdoor weather sensor
+  - Sun-shield plates
+  - Mast and ground stake
+  - 'Receiver stick #2'
+  - Antenna kit
+  bonus: 'Bonus: catch weather balloons'
+  fact: >-
+    Twice a day, the weather service launches balloons from about 90 places across the US. They radio back their
+    position and the weather all the way to 100,000 feet, then parachute down. People chase them!
+features:
+- noaa-check
+- balloon-tracking
+- mission-03
+guide:
+  status: not-written
+  steps: []

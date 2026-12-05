@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skywave Crate Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE: a friend's field manual for running a year of build boxes at home; practical, warm, honest about costs.
+   IDEA: the crate itself: a packing list per box, grouped into one order per store, with an "order by" date.
+   PICTURE: the year as a row of 12 crates, sized by cost, each opening into its shopping list.
+   COLOUR and TYPE: the Skywave site's own: night blue, signal orange, Chakra Petch titles, Nunito text.
+   LAYOUT: one 980px column; the year strip up top, the monthly rhythm, then box by box, then how to help. */
+:root{color-scheme:light;--bg:#F4F8FC;--card:#fff;--ink:#10213A;--muted:#4E6180;--line:#D5E0EC;--accent:#B83E0C;--ok:#17754A;--warn:#8A5A0B;--soft:#EAF1F8;--night:#0B1626;--glow:#3FE0C5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0B1626;--card:#11233A;--ink:#E6F0FA;--muted:#9FB4CC;--line:#22384F;--soft:#162B44;--accent:#FF7A45;--ok:#4FD39A;--warn:#F2B84B;--night:#07101C}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0B1626;--card:#11233A;--ink:#E6F0FA;--muted:#9FB4CC;--line:#22384F;--soft:#162B44;--accent:#FF7A45;--ok:#4FD39A;--warn:#F2B84B;--night:#07101C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding:clamp(32px,5vw,64px) 0}
+.band.alt{background:var(--card);border-block:1px solid var(--line)}
+.lede{font-size:19px;color:var(--muted);max-width:62ch}
+.head{display:grid;gap:12px;margin-bottom:24px}
+.kicker{font-weight:800;color:var(--accent)}
+.hero{background:var(--night);color:#E6F0FA;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px)}
+.hero .lede{color:#B9CCE2}.hero .kicker{color:var(--glow)}.hero a{color:var(--glow)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+.who{border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.who.you{background:#13294A;border:1px solid #27466F}.who.kid{background:#0E3A3A;border:1px solid #1E6060}
+.who h3{color:#fff}.who ul{margin:0;padding-left:20px;display:grid;gap:4px;color:#D2E2F2}
+.who .tag{font-weight:800;font-size:14px;color:var(--glow)}
+/* the year: 12 crates, height by cost */
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;margin-top:32px;height:170px}
+.crate{display:grid;grid-template-rows:1fr auto;height:100%;text-decoration:none;color:inherit}
+.crate i{display:block;align-self:end;border-radius:6px 6px 2px 2px;background:linear-gradient(#FF7A45,#C2410C);border:1px solid #FFB089;min-height:14px;position:relative}
+.crate i::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:rgba(0,0,0,.18);border-radius:0 0 2px 2px}
+.crate b{font:700 13px/1.2 "Chakra Petch",sans-serif;text-align:center;color:#B9CCE2;padding-top:6px}
+.crate:hover i,.crate:focus-visible i{background:linear-gradient(#3FE0C5,#14907F);border-color:#9FF2E3}
+.crate:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+.year-note{font-size:14px;color:#9FB4CC;margin-top:10px}
+.status{margin-top:18px;background:#13294A;border-left:4px solid var(--glow);border-radius:8px;padding:12px 16px;color:#D2E2F2;max-width:70ch}
+.order .stock{display:block;font-size:14px;color:var(--warn);margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:24px}
+.tile{background:#13294A;border:1px solid #27466F;border-radius:12px;padding:14px 16px;display:grid;gap:2px}
+.tile b{font:700 28px/1.1 "Chakra Petch",sans-serif;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile span{font-size:14px;color:#B9CCE2}
+/* rhythm */
+.rhythm{display:grid;gap:0;counter-reset:s;margin:0;padding:0;list-style:none}
+.rhythm li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.rhythm li:first-child{border-top:0}
+.rhythm .when{font:700 16px/1.25 "Chakra Petch",sans-serif;color:var(--accent)}
+.rhythm h3{font-size:19px;margin-bottom:4px}
+.pace{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}
+.note{background:var(--soft);border-radius:12px;padding:16px 18px;display:grid;gap:6px}
+.note h3{font-size:18px}
+/* boxes */
+.boxes{display:grid;gap:12px}
+details.box{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.box[open]{border-color:var(--accent)}
+details.box>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 18px;min-height:44px}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}
+.badge-n{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:700 20px "Chakra Petch",sans-serif;color:#fff}
+.sum-t{display:grid;gap:2px}.sum-t h3{font-size:20px}.sum-t span{font-size:15px;color:var(--muted)}
+.sum-r{text-align:right;display:grid;gap:2px}
+.sum-r b{font:700 20px "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum-r span{font-size:13px;color:var(--muted);white-space:nowrap}
+.box-body{padding:0 18px 18px;display:grid;gap:16px}
+.box-body .pitch{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+.order{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.order table{width:100%;border-collapse:collapse;font-size:15px}
+.order th,.order td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.order tr.store th{background:var(--soft);font-weight:800;border-top:1px solid var(--line)}
+.order tr.store:first-child th{border-top:0}
+.order tr.store th span{font-weight:400;color:var(--muted);font-size:14px}
+.order td.num,.order th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.order .model{display:block;font-size:13px;color:var(--muted)}
+.order .why{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.st{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-top:4px;border:1px solid currentColor;white-space:nowrap}
+.st.test{color:var(--warn)}.st.est{color:var(--muted)}
+.extra{display:grid;gap:8px}.extra h4{margin:0;font-size:16px}
+.extra ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.extra .model{color:var(--muted)}
+.printlist{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+/* save + help */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.band.alt .card{background:var(--bg)}
+.card h3{font-size:19px}
+.card .big{font:700 24px "Chakra Petch",sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:20px;display:grid;gap:8px}
+.list .model{color:var(--muted);font-size:15px}
+.hood details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+.hood summary{cursor:pointer;font-weight:800;min-height:28px}
+.hood table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.hood th,.hood td{text-align:left;padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+.hood p{margin-top:8px;color:var(--muted);font-size:15px}
+.scroll{overflow-x:auto}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){
+  .year{height:130px;gap:3px}.crate b{font-size:11px}
+  .rhythm li{grid-template-columns:1fr;gap:4px}
+  details.box>summary{grid-template-columns:44px 1fr;padding:12px 14px}
+  .badge-n{width:40px;height:40px;font-size:17px}
+  .sum-r{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}
+  .box-body{padding:0 14px 14px}
+  .order th,.order td{padding:8px 10px}
+}
+@media print{.hero{background:#fff;color:#000}.year,.tiles{display:none}details.box{break-inside:avoid}}
+@media (prefers-reduced-motion:no-preference){.crate i{transition:background .2s}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Skywave · for grown-ups</p>
+    <h1>Run your own Skywave crate</h1>
+    <p class="lede" style="margin-top:14px">Skywave is a year of radio missions for kids 12 and up, one box a month. Every box adds a new power to the same Command Center, so nothing ends up in a basket. There's no company behind it: you put each box together, and your kid builds what's inside. This page has what you need for both, box by box, at whatever pace suits your family.</p>
+    <p class="status"><b>Where it stands:</b> <!--STATUS--></p>
+    <div class="two">
+      <div class="who you">
+        <span class="tag">You make the crate</span>
+        <h3>Order, print, pack</h3>
+        <ul>
+          <li>Order the box's parts a few weeks ahead, one order per store</li>
+          <li>Print the mission book and patch</li>
+          <li>Check it all arrived, pack it, pick the day</li>
+        </ul>
+      </div>
+      <div class="who kid">
+        <span class="tag">Your kid builds what's in it</span>
+        <h3>Open, build, unlock</h3>
+        <ul>
+          <li>Builds it in about an hour; the outdoor months take a weekend with you</li>
+          <li>Plugs it into Command Center, where a new power lights up</li>
+          <li>Spends the month earning its three stars</li>
+        </ul>
+      </div>
+    </div>
+    <div class="year" role="list" aria-label="The 12 boxes, sized by what their parts cost">
+      <!--YEAR-->
+    </div>
+    <p class="year-note">The year at a glance: each crate is sized by what its parts cost. Tap one to open its shopping list.</p>
+    <div class="tiles">
+      <!--TILES-->
+    </div>
+    <p class="year-note" style="margin-top:16px">Kid's side of the story: <a href="<!--KID-->">what's in the box and how it works</a>.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Your monthly rhythm</h2>
+      <p class="lede">A subscription box company does four things each month. Here's each one, and when to do it.</p>
+    </div>
+    <ol class="rhythm">
+      <li><span class="when">Once, before Box 1</span><div><h3>Get the software and the tools</h3><p>Command Center runs on Raspberry Pi OS: put it on the memory card with Raspberry Pi Imager on any computer (about 20 minutes). A one-line installer that adds Skywave on top and keeps it up to date is being built; follow it on <a href="https://github.com/brookr/skywave">GitHub</a>. Every later box adds its power to the same card. Have these on hand all year: a small screwdriver set, wire cutters and strippers, pliers, a tape measure, zip ties, and a cheap multimeter for checking battery leads.</p></div></li>
+      <li><span class="when">1–3 weeks before box day</span><div><h3>Order the parts</h3><p>Each box below lists its parts grouped by store, so it's one order per store, and says how early to order: most US stores take under a week, and RAK's radio parts come from China in 15–21 days. One exception: Box 6's shortwave stick can take 8 weeks, so order it while you're packing Box 4.</p></div></li>
+      <li><span class="when">When it arrives</span><div><h3>Check it off</h3><p>Tick each part off the list. A few parts are marked <span class="st test">fit being tested</span>: nobody has confirmed that exact combination yet, so try it before box day.</p></div></li>
+      <li><span class="when">The week before</span><div><h3>Print the book and patch</h3><p>The mission book has the build steps, three levels of challenges and field notes, and it folds into a booklet. The patch is printed in it; sticker or iron-on paper makes it a real one. The kid page talks about a secret unlock code in each box: the software doesn't check codes yet (each new power appears once its software is installed), so for now a code card is just for fun.</p></div></li>
+      <li><span class="when">Box day</span><div><h3>Pack it and hand it over</h3><p>Any box will do; half the fun is opening it. Most builds take an hour. Boxes 7 to 9 build the solar outpost outside and need a grown-up on a weekend.</p></div></li>
+    </ol>
+    <div class="pace">
+      <div class="note"><h3>Faster is fine</h3><p>Go as fast as your kid wants. Ordering two boxes at once saves a round of shipping. Keep the order, though: later missions use earlier gear.</p></div>
+      <div class="note"><h3>So is slower</h3><p>Skip a month, or take a summer off. Command Center keeps every power it has, and parts aren't bought until the box that needs them.</p></div>
+      <div class="note"><h3>Your time</h3><p>About an hour a month to order, print and pack, plus being around for the build. The three outpost boxes (7–9) are weekend builds you do together, and Box 11 ends with a trip to a license exam.</p></div>
+      <div class="note"><h3>Doing it with friends?</h3><p>Shipping is <!--SHIP--> of the year, and it's mostly small orders. Two families ordering together can split it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="boxes">
+  <div class="wrap">
+    <div class="head">
+      <h2>Box by box</h2>
+      <p class="lede">What each box holds, where to buy it, and how early to order. Prices are US retail for one of each, checked at the store; your shipping depends on your address.</p>
+    </div>
+    <div class="boxes">
+      <!--BOXES-->
+    </div>
+  </div>
+</section>
+
+<section class="band" id="save">
+  <div class="wrap">
+    <div class="head">
+      <h2>Your budget, your call</h2>
+      <p class="lede">You're the one buying, so every trade-off is yours. These are the main ones.</p>
+    </div>
+    <div class="cards">
+      <!--SAVE-->
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="help">
+  <div class="wrap">
+    <div class="head">
+      <h2>Help make Skywave better</h2>
+      <p class="lede">Skywave is open source, on <a href="https://github.com/brookr/skywave">GitHub</a>: the Command Center software is MIT-licensed, and these shopping lists and the mission books are CC BY-SA, so any family can run it, change it and share it back. <a href="https://github.com/brookr/skywave/issues">Open an issue</a> or send a pull request.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Keep the lists right</h3><p>Prices move and parts go out of stock. If you find a price that changed, a dead link, or a cheaper part that does the same job, pass it on, with the store and the date you checked.</p></div>
+      <div class="card"><h3>Try a part that's still being tested</h3><p>These parts should work, but nobody has confirmed the exact combination yet. If you build one, say how it went:</p><ul class="list"><!--TESTS--></ul></div>
+      <div class="card"><h3>Write software</h3><p>Command Center is a Python program with a plain web page for its screen. These features are planned but not written yet:</p><ul class="list"><!--PLANNED--></ul></div>
+      <div class="card"><h3>Write a mission book</h3><p><!--BOOKS--> If your family builds a mission without one, your notes and photos are how the next one gets written.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band hood" id="hood">
+  <div class="wrap">
+    <div class="head">
+      <h2>Under the hood</h2>
+      <p class="lede">For the grown-up who wants to know how it all fits together.</p>
+    </div>
+    <details><summary>Command Center's USB ports</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Port</th><th>Device</th><th>From box</th></tr></thead>
+        <tbody>
+          <tr><td>USB 3 #1</td><td>Receiver stick 1: planes and FM</td><td>2</td></tr>
+          <tr><td>USB 3 #2</td><td>Receiver stick 2: backyard sensor and NOAA weather radio</td><td>3</td></tr>
+          <tr><td>USB 2 #1</td><td>LoRa base radio for the messengers</td><td>4</td></tr>
+          <tr><td>USB 2 #2</td><td>The speaker, then the powered hub</td><td>1, then 6</td></tr>
+          <tr><td>Hub</td><td>Speaker, stick 3 (AM and shortwave), later stick 5 (ham band)</td><td>6, 11</td></tr>
+        </tbody>
+      </table></div>
+      <p>Each stick sits on a short extension cable: they're too wide to sit side by side, and it keeps them away from the computer's electrical noise. Until Box 6, everything runs within the 1.6 A the Pi allows its USB ports; from Box 6 the hub has its own supply. Stick 4 lives in the outpost.</p>
+    </details>
+    <details><summary>The pocket messenger, slot by slot</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Slot</th><th>Module</th><th>From box</th></tr></thead>
+        <tbody>
+          <tr><td>Core</td><td>RAK4631 radio and processor</td><td>4</td></tr>
+          <tr><td>Screen header</td><td>OLED screen, comes pre-soldered</td><td>4</td></tr>
+          <tr><td>IO slot</td><td>Rotary knob</td><td>4</td></tr>
+          <tr><td>Battery</td><td>2000 mAh battery on a switch cable</td><td>4</td></tr>
+          <tr><td>Slot A</td><td>GPS</td><td>5</td></tr>
+          <tr><td>Slot B</td><td>Qwiic adapter to the mini keyboard</td><td>5</td></tr>
+        </tbody>
+      </table></div>
+      <p>Nothing gets soldered. The family channel is private and encrypted; the kids' positions never leave it.</p>
+    </details>
+    <details><summary>The solar outpost: wake, catch a picture, sleep</summary>
+      <ol class="list" style="margin-top:8px">
+        <li>Command Center sends a wake message over LoRa radio.</li>
+        <li>The outpost's radio closes a relay for 90 seconds, which powers up its small computer.</li>
+        <li>The computer holds its own power on, catches one picture from the GOES weather satellite in about 15 minutes, and shrinks it.</li>
+        <li>It hands the picture to the radio, a little at a time, and shuts down; the relay drops and it draws nothing.</li>
+        <li>The picture paints in on Command Center over the next 20–30 minutes. No cable comes into the house, and the yard needs no Wi-Fi.</li>
+      </ol>
+    </details>
+    <details><summary>Batteries and blackouts</summary>
+      <p>Box 7's sealed AGM battery charges below freezing and needs no special shipping. In a blackout, carry it inside with the USB-C adapter and run Command Center on it for about 5–6 hours with the screen dimmed. Options if you want more: a second AGM to swap in, a lighter lithium battery for mild winters, or an indoor backup battery on a wall charger. Keep a lead-acid battery charged: a charged one resists freezing, a flat one can freeze.</p>
+    </details>
+    <details><summary>Licenses, radio rules and safety</summary>
+      <p>Listening needs no license, and the messengers use the license-free 915 MHz band; set every radio to the 500 kHz-wide LongTurbo preset. Transmitting on ham bands needs an FCC Technician license: Box 11 is the study course and exam, the FCC charges $35, and the license lists a name and mailing address publicly (many families use a PO box). Everything is low-voltage, nothing is soldered, and no one goes on a roof; keep every antenna well away from power lines, and ground the outpost's tree antenna through its lightning arrestor.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p>The year's total doesn't include the reward for passing the license exam in Box 11: a handheld ham radio, about $120–170, bought once your kid has a call sign. Nothing here is for sale: these are the parts one family is using to run Skywave at home, with prices checked at US stores for one of each (dates on each part in the kit files). Shipping figures are checkout quotes to a US address where marked, estimates otherwise. Parts marked "fit being tested" haven't been confirmed together yet.</p></div>
+</footer>
+<script>
+{ // a crate in the year strip, or a link to #box-N, opens that box
+  const openBox = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; };
+  addEventListener("hashchange", openBox); openBox();
+}
+</script>
+</body>
+</html>

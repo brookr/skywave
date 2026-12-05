@@ -1,0 +1,251 @@
+mission: 1
+name: Sky Command
+icon: moon
+color: '#3B6FD9'
+freq: Wi-Fi
+build_minutes: 60
+page:
+  tile: Moon 84% · Saturn up tonight
+  pitch: >-
+    Build your touchscreen Command Center. It tracks the sky over your house: the moon, planets, the space station,
+    meteor showers and rocket launches. It's also your alarm clock, set for any time, with a gentle sunrise glow
+    before it rings. And it shows you how to gear up.
+  build: >-
+    Put together the computer, screen, speaker, and case. Leave room on the back: new modules mount there all year.
+  box_items:
+  - Raspberry Pi 5
+  - 7-inch touchscreen
+  - Screen case and stand
+  - Mini speaker
+  - Memory card
+  - Power supply
+  bonus: 'Bonus: sunrise alarm and Gear up'
+  fact: >-
+    Command Center's computer is the size of a credit card and way more powerful than the computers that took astronauts
+    to the Moon.
+features:
+- moon-phases
+- planets-tonight
+- space-station-passes
+- meteor-showers
+- rocket-launches
+- nasa-picture
+- aurora-chance
+- sunrise-alarm
+- overnight-report
+- share-with-science
+- sky-tiles
+- internet-sky-tiles
+- gear-up
+- setup-screen
+- alarm-settings
+- mission-levels
+- logbook
+- grown-up-summary
+guide:
+  # draft: written, not yet built by a test family. ready: every step verified by at least one family.
+  status: draft
+  grown_up_prep: >-
+    About 20 minutes before build day: put Raspberry Pi OS on the memory card with Raspberry Pi Imager on any
+    computer, then add Skywave's software (its one-line installer is still being built), and have your ZIP code ready. Nothing in this box plugs into the wall except the power supply.
+  steps:
+  - id: m01-s01
+    title: Check the box
+    who: together
+    minutes: 5
+    parts: [m01-pi5, m01-display, m01-case, m01-stand, m01-mounting, m01-microsd, m01-power, m01-cooler, m01-speaker]
+    text: >-
+      Lay everything out and tick it off. Keep the small bag of screws in a bowl so nothing rolls away.
+    check: Every part on the list is on the table.
+  - id: m01-s02
+    title: Give the computer its cooler
+    who: grown-up helps
+    minutes: 10
+    parts: [m01-pi5, m01-cooler]
+    text: >-
+      Peel the clear film off the cooler's sticky pads. Line the two white push pins up with the two holes
+      beside the big chip and press until they click. Plug the fan's tiny cable into the socket marked FAN.
+    check: The cooler sits flat and doesn't wiggle.
+    verify: Follow Raspberry Pi's Active Cooler leaflet if the pin holes look different from the photo.
+  - id: m01-s03
+    title: Slide in the memory card
+    who: kid
+    minutes: 2
+    parts: [m01-microsd]
+    text: >-
+      The memory card holds Command Center's software. Slide it, label up, into the slot on the underside of the
+      computer until it stops.
+    check: The card sits flush; only a sliver sticks out.
+  - id: m01-s04
+    title: Connect the screen
+    who: grown-up helps
+    minutes: 10
+    parts: [m01-display, m01-pi5]
+    text: >-
+      Use the ribbon cable with the same narrow plug on both ends. Lift the dark latch on the screen's connector,
+      slide the ribbon in with the metal stripes facing the board, and press the latch down. Do the same on the
+      computer's display connector. Then connect the screen's two-wire power cable to the computer's 5 V and
+      ground pins, exactly as the photo shows.
+    check: Both latches are closed and the ribbon is straight, not twisted.
+    verify: Which of the Pi 5's two camera/display connectors and which pins the power lead uses are still to be photographed on the test build.
+  - id: m01-s05
+    title: Close up the case
+    who: together
+    minutes: 15
+    parts: [m01-case, m01-display, m01-pi5]
+    text: >-
+      Set the screen face down on a towel. Fit the computer into the case's back cover, tuck the ribbon so it
+      isn't pinched, and screw the cover on. Leave the USB ports and the power socket facing the side opening.
+    check: No cable is pinched and the USB ports line up with the opening.
+    verify: Written from the case listing; replace with the steps from Waveshare's leaflet once the test case arrives.
+  - id: m01-s06
+    title: Stand it up and give it a voice
+    who: kid
+    minutes: 5
+    parts: [m01-stand, m01-speaker, m01-mounting]
+    text: >-
+      Screw the little tripod into the round threaded hole on the back. Plug the speaker into any USB port and set
+      it beside the screen, or stick it to the back with a strip. Keep the rest of the strips: each new mission
+      mounts a module on the back.
+    check: The screen stands on its own without tipping.
+  - id: m01-s07
+    title: Power on and set up
+    who: grown-up
+    minutes: 10
+    parts: [m01-power]
+    features: [setup-screen]
+    text: >-
+      Plug the power supply into the wall, then into the computer. The first start takes a couple of minutes.
+      On the setup screen, a grown-up types your ZIP code (it stays on Command Center), the times your kid is
+      usually outside (bus, recess, walk home), and whether they run cold or warm.
+    check: Command Center shows the home screen with Sky Command unlocked.
+  - id: m01-s08
+    title: Check the sky against the real sky
+    who: kid
+    minutes: 5
+    features: [moon-phases, planets-tonight, space-station-passes, nasa-picture]
+    text: >-
+      Tap Sky Command. Look at today's moon: is it waxing (growing, lit on the right) or waning (shrinking, lit on
+      the left)? Tonight, go outside and check. Tap the moon row to see the next five weeks; rockets and shooting
+      stars mark launches and meteor showers.
+    check: The moon on screen matches the moon in the sky, and the calendar shows five weeks with today outlined.
+    bench: [test_moon_row_teaches_phase_names, test_calendar_is_always_five_weeks, test_planets_and_space_station, test_nasa_picture_parses]
+  - id: m01-s09
+    title: Set your alarm
+    who: together
+    minutes: 5
+    features: [sunrise-alarm, alarm-settings]
+    text: >-
+      Pick any wake-up time, for school days, weekends or both. Ten minutes before it, the screen glows from night
+      to morning colors and a soft sound gets louder. Try it with a time two minutes from now.
+    check: The screen starts glowing 10 minutes early, the alarm rings at the time you set, and Silence stops it.
+    bench: [test_alarm_any_time_with_glow]
+  - id: m01-s10
+    title: Gear up
+    who: kid
+    minutes: 2
+    features: [gear-up]
+    text: >-
+      Look at the top of the home screen: it shows what to wear outside today. After the alarm, the wake-up screen
+      says it again with the reason (cold at bus time, rain after school).
+    check: The gear chip matches what the weather app says you'd need.
+    bench: [test_gear_up_rules, test_gear_up_from_forecast]
+levels:
+# Three levels that go deeper. Level 1 is checked by Command Center alone, so it's done on build day. Levels 2
+# and 3 have three tasks each; any two light the star and open the next level. See docs/progression.md.
+- level: 1
+  name: Get it working
+  summary: Build it, set your alarm, and take the Sky Command tour.
+  steps: [m01-s01, m01-s02, m01-s03, m01-s04, m01-s05, m01-s06, m01-s07, m01-s08, m01-s09, m01-s10]
+  introduce: [calculated-sky]
+  tasks:
+  - id: m01-l1-setup
+    text: Finish setup and see your home screen.
+    evidence: device
+    features: [setup-screen]
+    bench: [test_l1_setup_task]
+  - id: m01-l1-alarm
+    text: Set an alarm on the alarm screen, then silence it when it rings. Try a time two minutes from now.
+    evidence: device
+    features: [alarm-settings, sunrise-alarm]
+    bench: [test_l1_alarm_task]
+  - id: m01-l1-tour
+    text: Take the Sky Command tour. Open NASA's picture, then tap the moon row to see the sky calendar.
+    evidence: device
+    features: [nasa-picture, moon-phases]
+    bench: [test_l1_tour_task]
+- level: 2
+  name: Figure it out
+  summary: Spot the moon, find a planet, and catch the space station flying over.
+  introduce: [directions, sky-height, orbits]
+  rely_on: [calculated-sky]
+  tasks:
+  - id: m01-l2-moon
+    text: >-
+      Moonspotting. On 3 different nights or mornings, find the moon from a window, or outside with a grown-up.
+      Note the time, which way you faced, and how high you pointed.
+    evidence: checked
+    needs: sky
+    counter: moonspotting
+    target: 3
+    features: [moon-phases]
+    bench: [test_moonspotting_check]
+    why:
+      question: Why does the lit part of the moon change from night to night?
+      choices:
+      - Earth's shadow covers part of it.
+      - We see more or less of its sunny half as it goes around Earth.
+      - Clouds hide part of it.
+      answer: 1
+      because: >-
+        Half the moon is always lit by the sun. As the moon goes around Earth, we see more of that sunny half, then
+        less. Earth's shadow only falls on the moon during an eclipse.
+  - id: m01-l2-planet
+    text: >-
+      Find a planet. Face the direction on the screen (the sun sets in the west) and find the brightest dot that
+      doesn't twinkle. Note the time, which way you faced, and how high you pointed.
+    evidence: checked
+    needs: sky
+    counter: planets-seen
+    target: 1
+    features: [planets-tonight]
+    bench: [test_planet_check]
+  - id: m01-l2-station
+    text: >-
+      See the space station fly over: a bright, steady dot moving fast, with no blinking lights. Afterwards, log
+      it. Which way was it going when it disappeared, and did it fade out before it reached the horizon?
+    evidence: checked
+    needs: sky
+    counter: station-sightings
+    target: 1
+    features: [space-station-passes]
+    bench: [test_station_check]
+- level: 3
+  name: Push it further
+  summary: Predict the full moon, plan your own sighting, and count shooting stars.
+  introduce: [prediction]
+  rely_on: [orbits]
+  tasks:
+  - id: m01-l3-full-moon
+    text: >-
+      Predict the full moon after next. The moon row shows the next one, and full moons come about every 29 and
+      a half days.
+    evidence: predict
+    features: [moon-phases]
+    bench: [test_full_moon_prediction]
+  - id: m01-l3-plan-pass
+    text: >-
+      Plan your own sighting. Pick a space station pass, and Command Center reminds you 2 minutes before. Then
+      see it and log it.
+    evidence: checked
+    needs: sky
+    features: [space-station-passes]
+    bench: [test_planned_pass]
+  - id: m01-l3-meteors
+    text: >-
+      On a meteor shower's peak night, check whether the moon will wash it out, then count shooting stars for
+      15 minutes.
+    evidence: honor
+    needs: event
+    features: [meteor-showers]
+    alt: No shower peak coming up? Watch a rocket launch live and log it within 3 hours of liftoff.

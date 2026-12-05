@@ -1,0 +1,30 @@
+mission: 8
+name: Outpost
+icon: tree
+color: '#4E8A3E'
+freq: 915 MHz
+build_minutes: 180
+page:
+  tile: Outpost online · 12.8 V
+  pitch: >-
+    Set up a solar outpost in the yard that talks to Command Center by radio, with a relay antenna high in a tree.
+  label: Weekend build with a grown-up · about 3 hours
+  build: >-
+    Mount the weatherproof outpost box on a fence post near a tree and move the solar kit in. Toss a line over a
+    branch and hoist the relay antenna with a grown-up. Command Center wakes the outpost by radio.
+  box_items:
+  - Weatherproof box
+  - Outpost computer
+  - Relay radio
+  - Tree antenna and cable
+  - Throw bag and rope
+  - Fence-post mount
+  bonus: 'Bonus: phone setup page'
+  fact: >-
+    Radio messages travel farther from up high. An antenna 30 feet up a tree can reach houses you could never reach
+    from the ground.
+features:
+- mission-08
+guide:
+  status: not-written
+  steps: []

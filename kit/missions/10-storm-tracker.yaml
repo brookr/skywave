@@ -1,0 +1,23 @@
+mission: 10
+name: Storm Tracker
+icon: zap
+color: '#E5552F'
+freq: 500 kHz
+build_minutes: 45
+page:
+  tile: Nearest strike 12 mi
+  pitch: Know when lightning is getting closer, and how far away it is.
+  build: >-
+    Wire the lightning sensor and a warning light on the back of Command Center with screw terminals. No soldering.
+    When storms get close, Command Center warns you and tells the outpost to shut down.
+  box_items:
+  - Lightning sensor board
+  - Warning light
+  - Jumper wires
+  - Mounting strip
+  fact: Lightning is about 5 times hotter than the surface of the Sun.
+features:
+- mission-10
+guide:
+  status: not-written
+  steps: []

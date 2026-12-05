@@ -1,0 +1,1059 @@
+# Every part in the kit, in the order the parts list shows them.
+# Edit prices here; the parts list and guide are generated from this file.
+# price_status: ok = checked at the store, test = price checked but fit unproven, est = estimate.
+# A row with only `feature:` pulls its text from features.yaml.
+currency: USD
+
+# Where each part comes from (`store:` on every row), and how long an order usually takes to arrive, in days.
+# The crate guide groups each box's parts into one order per store and works out how early to order.
+# quoted: delivery time seen at checkout; est: a typical figure, not yet checked.
+stores:
+  pishop: {name: PiShop, url: 'https://www.pishop.us/', days: [2, 5], seen: quoted, note: Raspberry Pi parts; ships from the US}
+  adafruit: {name: Adafruit, url: 'https://www.adafruit.com/', days: [2, 5], seen: quoted, note: Free US shipping over $200}
+  rtlsdr: {name: RTL-SDR Blog, url: 'https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/', days: [2, 5], seen: est, note: "Sends US buyers to its Amazon store; buy only from its listed stores, since fakes are common"}
+  rak: {name: RAK Wireless, url: 'https://store.rakwireless.com/', days: [15, 21], seen: quoted, note: "Ships from China; the cheapest option includes tariffs"}
+  rokland: {name: Rokland, url: 'https://store.rokland.com/', days: [3, 7], seen: est, note: "US distributor for RAK radios; free US shipping, a little dearer, much faster"}
+  acurite: {name: AcuRite, url: 'https://www.acurite.com/', days: [3, 7], seen: est}
+  digikey: {name: DigiKey, url: 'https://www.digikey.com/', days: [2, 4], seen: est}
+  sparkfun: {name: SparkFun, url: 'https://www.sparkfun.com/', days: [2, 5], seen: est}
+  robotshop: {name: RobotShop, url: 'https://www.robotshop.com/', days: [3, 7], seen: est}
+  mightymax: {name: Mighty Max Battery, url: 'https://www.mightymaxbattery.com/', days: [3, 7], seen: est}
+  acopower: {name: ACOPOWER, url: 'https://www.acopower.com/', days: [3, 7], seen: est}
+  geekworm: {name: Geekworm, url: 'https://geekworm.com/', days: [7, 14], seen: est}
+  dfrobot: {name: DFRobot, url: 'https://www.dfrobot.com/', days: [7, 14], seen: est, note: Ships from overseas}
+  newegg: {name: Newegg, url: 'https://www.newegg.com/', days: [3, 7], seen: est}
+  zoro: {name: Zoro, url: 'https://www.zoro.com/', days: [3, 7], seen: est}
+  nooelec: {name: Nooelec, url: 'https://www.nooelec.com/', days: [3, 7], seen: est}
+  online: {name: Any online store, days: [2, 7], seen: est, note: "Generic parts: any store you like, often cheapest in a multi-pack"}
+  hardware: {name: Hardware store, days: [0, 0], seen: est, note: "Or online; most of it may already be in the garage"}
+  print: {name: Your printer, days: [0, 0], seen: est}
+  home: {name: Already at home, days: [0, 0], seen: est}
+  fees: {name: Paid at the exam or to the FCC, days: [0, 0], seen: est}
+missions:
+- mission: 1
+  name: Sky Command
+  note: >-
+    Box 1 builds the Command Center, the touchscreen every mission runs on. The Pi 5 price is the biggest single
+    cost in the kit.
+  rows:
+  - id: m01-pi5
+    name: Raspberry Pi 5, 4 GB
+    model: SC1112 · PiShop
+    job: The computer
+    price: 110
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Out of stock at PiShop on 27 Nov 2026; check back or use another approved reseller
+    link: https://www.pishop.us/product/raspberry-pi-5-4gb/
+  - id: m01-display
+    name: Touch Display 2, 7"
+    model: Raspberry Pi official SC1635 · 720×1280 · PiShop
+    job: Screen; backlight dims from software for the sunrise alarm
+    price: 81.95
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Typing happens on a keyboard built into the Command Center app
+    link: https://www.pishop.us/product/raspberry-pi-touch-display-2/
+  - id: m01-case
+    name: Case for Pi 5 + display
+    model: Waveshare PI5-CASE-TD2 (31510) · PiShop
+    job: Holds both; takes HATs and the Active Cooler
+    price: 14.95
+    price_status: test
+    kind: part
+    store: pishop
+    note: Same case Waveshare sells for $8.99; PiShop saves a second shipment
+    link: >-
+      https://www.pishop.us/product/protective-case-for-raspberry-pi-5-7-display-compatible-touch-display-2/
+  - id: m01-stand
+    name: Desk stand
+    model: Waveshare Mini Tripod (B), 1/4"-20 · PiShop
+    job: Screws into the case's back mounting hole so the screen stands on a desk
+    price: 7.95
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: The case ships without a stand
+    link: https://www.pishop.us/product/portable-mini-tripod-b-1-4-20-m4-adapter-black/
+  - id: m01-mounting
+    name: Mounting strips and cable ties
+    model: 3M Dual Lock + hook-and-loop ties
+    job: Sticks and small boards mount on the back of the case
+    price: 6
+    price_status: est
+    kind: part
+    store: hardware
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m01-microsd
+    name: microSD card
+    model: SanDisk Ultra microSDHC 32 GB · PiShop
+    job: Holds Command Center's software, put on once with Raspberry Pi Imager
+    price: 13.95
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Official 32 GB card has no US stock
+    link: https://www.pishop.us/search.php?search_query=microSD+32GB
+  - id: m01-power
+    name: Power supply
+    model: Official 27 W USB-C, black · PiShop SC1158
+    job: 5.1 V 5 A; unlocks 1.6 A for USB
+    price: 12.95
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    link: https://www.pishop.us/product/raspberry-pi-27w-usb-c-power-supply-black-us/
+  - id: m01-cooler
+    name: Active Cooler
+    model: Official · PiShop
+    job: Keeps it cool running 24/7
+    price: 12.95
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Fits the Waveshare case
+    link: https://www.pishop.us/product/raspberry-pi-active-cooler/
+  - id: m01-speaker
+    name: Speaker
+    model: 'Adafruit Mini External USB Stereo Speaker #3369'
+    job: >-
+      Sound and power over one USB plug; no amp board, no wiring. 84×43×32 mm; sits beside the screen or tapes to
+      the back of the case
+    price: 12.5
+    price_status: test
+    kind: part
+    store: adafruit
+    note: >-
+      $10.00 at 100+. Owners report it working on a Pi 5; one Pi rebooted at loud volume until a powered hub was
+      added, so keep the volume moderate until the hub arrives in Mission 6
+    link: https://www.adafruit.com/product/3369
+  - id: m01-bt-speaker
+    name: 'Optional: Bluetooth speaker'
+    model: One the family already owns, set aside for Command Center
+    job: >-
+      Pairs from the same settings screen as a Bluetooth keyboard. If a family has one to dedicate, they can skip
+      the USB speaker
+    price: 0
+    price_status: test
+    kind: optional
+    store: home
+    note: >-
+      It must stay plugged into the wall with auto-off turned off, or the sunrise alarm and storm alerts can be
+      missed. Skipping the USB speaker frees a USB port, so the hub stays in Mission 11 and the hub power supply
+      can be dropped
+  - feature: sky-tiles
+  - feature: internet-sky-tiles
+  - feature: gear-up
+  - id: m01-ship-pishop
+    name: PiShop shipping
+    model: USPS Priority Mail to a US address
+    job: Delivers the Box 1 PiShop order
+    price: 14.24
+    price_status: ok
+    kind: shipping
+    store: pishop
+    quoted: '2026-11-27'
+    note: >-
+      Quoted at PiShop checkout 27 Nov 2026, 2–4 days, without the Pi 5 (out of stock that day); the board adds
+      little weight. Adding the four 15 cm USB extensions for Missions 2, 3, 6 and 11 doesn't change the rate, so
+      buy them here
+    link: https://www.pishop.us/shipping-returns/
+  - id: m01-ship-adafruit
+    name: Adafruit shipping
+    model: USPS Ground Advantage, speaker only
+    job: Delivers the USB speaker
+    price: 7
+    price_status: est
+    kind: shipping
+    store: adafruit
+    note: >-
+      Estimate. Adafruit shows shipping only at checkout after a name, email and address; USPS Ground Advantage
+      from Brooklyn, 2–5 days. Free US shipping over $200
+    link: https://www.adafruit.com/shipping
+- mission: 2
+  name: Plane Spotter
+  rows:
+  - id: m02-receiver-stick-1
+    name: 'Receiver stick #1'
+    model: RTL-SDR Blog V3
+    job: Planes (1090 MHz) and FM
+    price: 34.95
+    price_status: ok
+    kind: part
+    store: rtlsdr
+    quoted: '2026-11-27'
+    note: >-
+      Dongle only, $34.95 at the RTL-SDR Blog store, which sends US buyers to its Amazon store (US warehouse in
+      stock). Buy only from RTL-SDR Blog's listed stores; fakes are common
+    link: https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/
+  - id: m02-usb-extension-15-cm
+    name: USB extension, 15 cm
+    model: PiShop USB 2.0 A male to female
+    job: Sticks are too wide to sit side by side; also moves them away from Pi noise
+    price: 1.45
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Buy all four with the Box 1 PiShop order; on its own, one costs $7.30 to ship
+    buy_with: 1                         # ordered with Box 1, so it never ships on its own
+    link: https://www.pishop.us/product/usb-2-0-extension-cable-a-male-to-a-female-6in/
+  - id: m02-plane-antenna-build
+    name: Plane antenna build
+    model: '"Quick Spider" RG6 ground plane'
+    job: Kid cuts a 69 mm whip and radials; no soldering
+    price: 10
+    price_status: est
+    kind: part
+    store: hardware
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+    note: Needs a stripper and pliers in the box
+    link: https://discussions.flightaware.com/t/quick-spider-no-soldering-no-connector/19181
+  - id: m02-f-to-sma-adapter
+    name: F-to-SMA adapter
+    model: Generic
+    job: Connects the antenna to the stick
+    price: 4
+    price_status: est
+    kind: part
+    store: online
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m02-window-mount
+    name: Window mount
+    model: Generic suction mount
+    job: Holds the antenna in a window
+    price: 4
+    price_status: est
+    kind: part
+    store: online
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+- mission: 3
+  name: Weather Watcher
+  rows:
+  - id: m03-receiver-stick-2
+    name: 'Receiver stick #2'
+    model: RTL-SDR Blog V3
+    job: Backyard sensor (433.92 MHz) and NOAA radio
+    price: 34.95
+    price_status: ok
+    kind: part
+    store: rtlsdr
+    quoted: '2026-11-27'
+    link: https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/
+  - id: m03-usb-extension-15-cm
+    name: USB extension, 15 cm
+    model: PiShop USB 2.0 A male to female
+    job: Sticks are too wide to sit side by side; also moves them away from Pi noise
+    price: 1.45
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Buy all four with the Box 1 PiShop order; on its own, one costs $7.30 to ship
+    buy_with: 1                         # ordered with Box 1, so it never ships on its own
+    link: https://www.pishop.us/product/usb-2-0-extension-cable-a-male-to-a-female-6in/
+  - id: m03-outdoor-sensor
+    name: Outdoor sensor
+    model: AcuRite 592TXR (06002M) · AcuRite direct
+    job: Temperature and humidity
+    price: 19.79
+    price_status: ok
+    kind: part
+    store: acurite
+    quoted: '2026-11-27'
+    note: rtl_433 protocol 40
+    link: https://www.acurite.com/products/indoor-outdoor-temperature-humidity-sensor
+  - id: m03-sun-shield
+    name: Sun shield
+    model: AcuRite 06054M
+    job: Stack-together radiation shield; lists the 592TXR
+    price: 13.5
+    price_status: ok
+    kind: part
+    store: acurite
+    quoted: '2026-11-27'
+    link: https://acurite.com/solar-radiation-shield.html
+  - id: m03-433-mhz-antenna
+    name: 433 MHz antenna
+    model: Linx ANT-433-CW-RH-SMA
+    job: Screws straight onto the stick
+    price: 12.4
+    price_status: ok
+    kind: part
+    store: digikey
+    quoted: '2026-11-27'
+    link: https://www.digikey.ca/en/products/detail/te-connectivity-linx/ANT-433-CW-RH-SMA/1962847
+  - id: m03-mast-and-ground-stake
+    name: Mast and ground stake
+    model: Generic
+    job: Holds the sensor in the yard
+    price: 10
+    price_status: est
+    kind: part
+    store: hardware
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - feature: noaa-check
+  - id: m03-wind-and-rain
+    name: 'Optional upgrade: wind and rain'
+    model: AcuRite Iris 5-in-1 weather station with mini display 01122MBK · AcuRite direct
+    job: >-
+      Adds wind speed, wind direction and rainfall to temperature and humidity; same 433 MHz receiver, rtl_433 protocol
+      40
+    price: 0
+    price_status: test
+    kind: optional
+    store: acurite
+    note: >-
+      Not in the box; any time from Mission 3. $79.99 on sale 27 Nov 2026 ($109.99 regular), cheaper than the $126.49
+      sensor alone (06014). Mount about 5 ft up on a fence post, deck rail or shed roof the kid can reach: readings
+      run low near buildings, but gusts and trends still show
+    link: >-
+      https://www.acurite.com/products/acurite-irisr-weather-station-with-mini-wireless-display-for-temperature-humidity-wind-speed-direction-and-rainfall-with-built-in-barometer
+  - id: m03-second-wind-spot
+    name: 'Optional: second wind spot'
+    model: AcuRite Notos 3-in-1 sensor 06008M · AcuRite direct
+    job: >-
+      Temperature, humidity and wind speed (no direction or rain) for the front yard while the 5-in-1 covers the
+      back
+    price: 0
+    price_status: test
+    kind: optional
+    store: acurite
+    note: >-
+      Not in the box. $54.99. Same 433 MHz receiver (rtl_433 decodes AcuRite 3-in-1); every AcuRite sensor sends
+      its own ID, so Command Center labels each spot. An extra 592TXR ($19.79) adds a temperature-only spot. La
+      Crosse and Ecowitt wind sensors sold in the US use 915 MHz, which stick #2 can't hear while on the yard band,
+      so they're out
+    link: >-
+      https://www.acurite.com/products/3-in-1-sensor-temperature-humidity-wind-speed-3n1txc-06008rm
+  - feature: balloon-tracking
+- mission: 4
+  name: Secret Messages
+  note: The kit's OLED comes pre-soldered, so the kid only plugs modules in.
+  rows:
+  - id: m04-messenger-starter-kit
+    name: Messenger starter kit
+    model: RAK WisBlock Meshtastic kit · RAK19007 + RAK4631 + RAK1921 "OLED Soldered" · SKU 115098
+    job: Radio, processor, screen, antenna
+    price: 30.99
+    price_status: ok
+    kind: part
+    store: rak
+    quoted: '2026-11-27'
+    note: Order the Arduino-bootloader RAK4631, not the RAK4631-R
+    link: https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit
+  - id: m04-rotary-knob
+    name: Rotary knob
+    model: RAK14006 · IO slot
+    job: Scroll and send quick replies; push is the user button
+    price: 6
+    price_status: ok
+    kind: part
+    store: rak
+    quoted: '2026-11-27'
+    note: Meshtastic input source upDownEnc1
+    link: https://store.rakwireless.com/products/rak14006-wisblock-rotary-input
+  - id: m04-battery
+    name: Battery
+    model: PKCELL 803860, 2000 mAh, JST-PH
+    job: Charges over the board's USB-C
+    price: 12.97
+    price_status: test
+    kind: part
+    store: rokland
+    note: Check polarity on every lead
+    link: >-
+      https://store.rokland.com/products/pkcell-flat-3-7v-2000mah-rechargeable-lithium-polymer-803860-battery-with-jst-type-ph-2-0-plug
+  - id: m04-power-switch-cable
+    name: Power switch cable
+    model: RAK PID 920452
+    job: On/off (the board has none)
+    price: 8.97
+    price_status: ok
+    kind: part
+    store: rokland
+    quoted: '2026-11-27'
+    link: >-
+      https://store.rokland.com/products/rak-wireless-2-pin-jst-ph-2-0-battery-cable-with-power-switch-pid-920452
+  - id: m04-clear-case
+    name: Clear case
+    model: RAKBox-B5 · PID 910010
+    job: Snap-together case, screen shows through
+    price: 15
+    price_status: test
+    kind: part
+    store: rak
+    note: Fit with knob unconfirmed
+    link: https://store.rakwireless.com/products/rakbox-b5-transparent-acrylic-enclosure
+  - id: m04-base-radio
+    name: Base radio
+    model: RAK Meshtastic kit, no OLED · SKU 116016
+    job: Plugs into the Pi over USB; Python API talks to it
+    price: 29.99
+    price_status: ok
+    kind: part
+    store: rak
+    quoted: '2026-11-27'
+    note: Same starter-kit page, "None" display option
+    link: https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit
+  - id: m04-family-pocket-radio
+    name: 'Optional: family pocket radio'
+    model: RAK WisMesh Tag · B05046, one per extra family member
+    job: >-
+      Pairs with a phone's free Meshtastic app over Bluetooth; that person joins the family channel anywhere, no
+      cell service needed
+    price: 0
+    price_status: test
+    kind: optional
+    store: rokland
+    note: >-
+      Not in the box. $46 at Rokland with free US shipping, or $39 plus $16.62 shipping from RAK. Same tag as the
+      Mission 12 beacon. Give it the family channel key and confirm iPhone and Android pairing
+    link: >-
+      https://store.rokland.com/products/wismesh-tag-from-rakwireless-mokosmart-meshtastic-compatible-card-sized-node-us915-mhz
+  - id: m04-rak-shipping
+    name: RAK shipping
+    model: CN-US Express Line (DDP), duties included
+    job: Delivers the kit, knob, case and base radio
+    price: 23.38
+    price_status: ok
+    kind: shipping
+    store: rak
+    quoted: '2026-11-27'
+    note: >-
+      Quoted at RAK checkout (US addresses on both coasts quote the same), 15–21 days, tariffs paid by RAK. The faster
+      DAP option is $27.67 plus duties on delivery. The battery and switch cable ship free from Rokland.
+    link: https://store.rakwireless.com/policies/shipping-policy
+- mission: 5
+  name: Explorer
+  rows:
+  - id: m05-gps-module
+    name: GPS module
+    model: RAK12501 (Quectel L76K) · slot A
+    job: Sends position over the family channel
+    price: 8.9
+    price_status: ok
+    kind: part
+    store: rak
+    quoted: '2026-11-27'
+    note: >-
+      Slot A recommended for GPS on RAK19007. RAK's kit with GPS built in costs $47.99 and adds an accelerometer;
+      buying the GPS separately is about $8 cheaper. US stock: Rokland, $13.97 (store.rokland.com, PID 110218),
+      or RAK's Amazon listing B0FKB2QTHG (price unchecked)
+    link: https://store.rakwireless.com/products/wisblock-rak12501-gnss-module
+  - id: m05-qwiic-adapter
+    name: Qwiic adapter
+    model: RAK13009 · slot B
+    job: Keyboard port without using the IO slot
+    price: 2.9
+    price_status: ok
+    kind: part
+    store: rak
+    quoted: '2026-11-27'
+    note: 'US stock: Rokland, $6.97 (store.rokland.com, PID 110075)'
+    link: https://store.rakwireless.com/products/rak13009-wisblock-qwiic-interface
+  - id: m05-rak-shipping
+    name: RAK shipping
+    model: CN-US Express Line (DDP), duties included
+    job: Delivers the GPS and Qwiic adapter
+    price: 8.31
+    price_status: ok
+    kind: shipping
+    store: rak
+    quoted: '2026-11-27'
+    note: >-
+      15–21 days. Rokland sells both for $20.94 with free US shipping, $0.83 more and days faster.
+    link: https://store.rakwireless.com/policies/shipping-policy
+  - id: m05-keyboard-cable
+    name: Keyboard cable
+    model: SparkFun PRT-15109, Qwiic to Grove
+    job: Joins keyboard to adapter
+    price: 1.95
+    price_status: ok
+    kind: part
+    store: sparkfun
+    quoted: '2026-11-27'
+    note: $1.76 at 100+
+    link: https://www.sparkfun.com/qwiic-cable-grove-adapter-100mm.html
+  - id: m05-mini-keyboard
+    name: Mini keyboard
+    model: M5Stack CardKB v1.1 · RobotShop
+    job: Free text; Tab picks who to send to
+    price: 10.47
+    price_status: test
+    kind: part
+    store: robotshop
+    note: >-
+      Runs at 3.3 V here; M5Stack documents 5 V. $6.76 direct from M5Stack plus overseas shipping
+    link: https://meshtastic.org/docs/configuration/module/canned-message/
+  - id: m05-hunt-maps-and-lanyard
+    name: Hunt maps and lanyard
+    model: Printed + generic
+    price: 3
+    price_status: est
+    kind: part
+    store: print
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+- mission: 6
+  name: Skywave
+  note: Indoors, on a window loop, so no long wire comes into the house.
+  rows:
+  - id: m06-powered-usb-hub
+    name: Powered USB hub
+    model: Official Raspberry Pi USB 3 Hub SC1636 · PiShop
+    job: >-
+      Ports run out here: the speaker and the shortwave stick go on the hub, and stick 5 joins in Mission 11
+    price: 14.25
+    price_status: test
+    kind: part
+    store: pishop
+    note: Backfeed behavior undocumented; test it
+    link: https://www.pishop.us/product/raspberry-pi-usb-3-hub/
+  - id: m06-hub-power-supply
+    name: Hub power supply
+    model: Official Raspberry Pi 15 W USB-C, US · PiShop
+    job: Keeps the speaker and sticks from pushing the Pi past its 1.6 A USB limit
+    price: 8.8
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: In blackout mode the hub runs off the Pi, so keep the speaker quiet
+    link: https://www.pishop.us/search.php?search_query=15W+USB-C+power+supply
+  - id: m06-receiver-stick-3
+    name: 'Receiver stick #3'
+    model: RTL-SDR Blog V4L
+    job: AM and shortwave; built-in HF, no direct sampling
+    price: 37.95
+    price_status: test
+    kind: part
+    store: rtlsdr
+    days: [7, 56]                       # ships from China, not the US warehouse
+    note: >-
+      $37.95 dongle only at the RTL-SDR Blog store. Not stocked in Amazon's US warehouse yet, so it ships from China
+      (free economy post, 1–8 weeks). New drivers needed; limited run
+    link: https://www.rtl-sdr.com/v4l/
+  - id: m06-usb-extension-15-cm
+    name: USB extension, 15 cm
+    model: PiShop USB 2.0 A male to female
+    job: Sticks are too wide to sit side by side; also moves them away from Pi noise
+    price: 1.45
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Buy all four with the Box 1 PiShop order; on its own, one costs $7.30 to ship
+    buy_with: 1                         # ordered with Box 1, so it never ships on its own
+    link: https://www.pishop.us/product/usb-2-0-extension-cable-a-male-to-a-female-6in/
+  - id: m06-loop-antenna
+    name: Loop antenna
+    model: MLA-30+ active loop
+    job: Kid builds the hoop and hangs it in a window; powered by the stick's bias tee
+    price: 55
+    price_status: test
+    kind: part
+    store: online
+    note: Strong on shortwave, weaker for far AM stations; indoor noise is the limit
+    link: https://www.rtl-sdr.com/reviews-of-the-low-cost-mla-30-wide-band-hf-magnetic-loop-antenna/
+  - id: m06-window-hanger-and-log
+    name: Window hanger and log
+    model: Generic hook + printed log
+    price: 5
+    price_status: est
+    kind: part
+    store: hardware
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m06-pishop-shipping
+    name: PiShop shipping
+    model: USPS Ground Advantage to a US address
+    job: Delivers the hub, its power supply and the extension
+    price: 7.3
+    price_status: ok
+    kind: shipping
+    store: pishop
+    quoted: '2026-11-27'
+    note: Quoted at PiShop checkout 27 Nov 2026, uninsured
+    link: https://www.pishop.us/shipping-returns/
+- mission: 7
+  name: Off-Grid
+  note: >-
+    Uses a sealed AGM battery that charges below freezing. Upgrades are listed under Battery options. For
+    a blackout or mobile command center, unplug the battery, carry it in with the USB-C module, and reboot Command
+    Center on it.
+  rows:
+  - id: m07-battery
+    name: Battery
+    model: Mighty Max ML12-12 sealed AGM, 12 V 12 Ah (144 Wh, ~72 Wh usable), F2 tabs
+    job: >-
+      Charges below freezing with temperature compensation; ships without hazmat paperwork; 8.4 lb
+    price: 29.99
+    price_status: ok
+    kind: part
+    store: mightymax
+    quoted: '2026-11-27'
+    note: 'Keep it charged: a charged AGM resists freezing, a flat one can freeze'
+    link: >-
+      https://www.mightymaxbattery.com/shop/12v-sla-batteries/ml12-12-12-volt-12-ah-sla-battery-f2-terminal/
+  - id: m07-charge-controller
+    name: Charge controller
+    model: Victron SmartSolar MPPT 75/10
+    job: >-
+      Charges the battery while it runs the load; low-battery cut-off; lead-acid default, lithium setting one tap
+      away in the app
+    price: 62.05
+    price_status: ok
+    kind: part
+    store: online
+    quoted: '2026-11-27'
+    link: >-
+      https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_75-10_up_to_100-20/en/configuration-and-settings.html
+  - id: m07-solar-panel
+    name: Solar panel
+    model: ACOPOWER 30 W 12 V (HY030-12M)
+    job: Bare leads go into the controller's screw terminals
+    price: 44.9
+    price_status: test
+    kind: part
+    store: acopower
+    note: Quick-connect leads, not MC4
+    link: https://www.acopower.com/products/30w-mono-12v-solar-panel
+  - id: m07-battery-to-usb-c
+    name: Battery-to-USB-C power
+    model: Geekworm Pi5-5V5APD, terminal-block version
+    job: Powers Command Center in a blackout, and the outpost computer the rest of the time
+    price: 16.5
+    price_status: test
+    kind: part
+    store: geekworm
+    note: Confirm the Pi 5's 5 A mode and clean start when switched on by a relay
+    link: https://geekworm.com/products/rpi5-5v5a-pd
+  - id: m07-watt-meter
+    name: Watt meter
+    model: Adafruit INA237 (#6340) + Qwiic cable
+    job: Screw terminals; Pi logs watts and watt-hours
+    price: 10.95
+    price_status: ok
+    kind: part
+    store: adafruit
+    quoted: '2026-11-27'
+    note: $7.96 at 100+
+    link: https://www.adafruit.com/product/6340
+  - id: m07-cables-and-fuse
+    name: Cables and fuse
+    model: Powerpole pigtails, inline 5 A fuse
+    job: No-solder connections; the battery unplugs to carry inside
+    price: 20
+    price_status: est
+    kind: part
+    store: online
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m07-adafruit-shipping
+    name: Adafruit shipping
+    model: USPS Ground Advantage
+    job: Delivers the watt meter and cable
+    price: 7
+    price_status: est
+    kind: shipping
+    store: adafruit
+    note: >-
+      Estimate. Adafruit shows shipping only at checkout after a name, email and address; USPS Ground Advantage
+      from Brooklyn, 2–5 days. Free US shipping over $200
+    link: https://www.adafruit.com/shipping
+- mission: 8
+  name: Outpost
+  note: >-
+    Replaces the separate Tree Tower: one LoRa node in the outpost box is the mesh relay, the wake-up receiver and
+    the picture link. Only its antenna goes up the tree.
+  rows:
+  - id: m08-outpost-computer
+    name: Outpost computer
+    model: Raspberry Pi 4 Model B 1 GB · PiShop
+    job: Catches and shrinks GOES pictures; four USB ports, no hub
+    price: 35
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: >-
+      Pi Zero 2 W is out of stock everywhere; Pi 3-class boards run GOES decoding. Out of stock at PiShop on 27
+      Nov 2026
+    link: https://www.pishop.us/product/raspberry-pi-4-model-b-1gb/
+  - id: m08-microsd-card
+    name: microSD card
+    model: A2-rated 32 GB
+    job: Read-only system so power cuts can't corrupt it
+    price: 10
+    price_status: est
+    kind: part
+    store: online
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m08-relay-radio
+    name: Relay radio
+    model: RAK Meshtastic kit, no OLED · SKU 116016
+    job: Mesh relay, wake-up receiver, picture link; USB-C data to the Pi 4
+    price: 29.99
+    price_status: ok
+    kind: part
+    store: rak
+    quoted: '2026-11-27'
+    link: https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit
+  - id: m08-relay-power
+    name: Relay power
+    model: 12 V to 5 V USB buck from the AGM
+    job: >-
+      Always-on power for the relay node; no LiPo outdoors, so nothing charges lithium in freezing or summer-hot
+      boxes
+    price: 10
+    price_status: est
+    kind: part
+    store: online
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+    note: >-
+      If the AGM goes indoors in a blackout, the relay goes down with it unless the family has the indoor backup
+      battery
+  - id: m08-battery-monitor
+    name: Battery monitor
+    model: Adafruit INA219 (#904) + RAK13009 Qwiic adapter + cable
+    job: >-
+      Meshtastic's power telemetry reports the outpost battery's voltage over the mesh, even while the Pi 4 is off
+    price: 14.85
+    price_status: test
+    kind: part
+    store: adafruit
+    note: Confirm the RAK4631 build reads the INA219
+    link: https://www.adafruit.com/product/904
+  - id: m08-wake-relay
+    name: Wake relay
+    model: RAK13007 WisBlock relay module · SKU 100058
+    job: Snaps into the relay node's IO slot; driven by IO4; screw terminals switch the 12 V feed
+    price: 8
+    price_status: test
+    kind: part
+    store: rak
+    note: >-
+      No soldering. Confirm the terminal is the normally-open contact with a meter; keep the Detection Sensor module
+      off. Ordered with the relay radio, it adds nothing to RAK's shipping; Rokland has it for $14.97 with free
+      US shipping
+    link: https://store.rakwireless.com/products/rak13007-wisblock-relay
+  - id: m08-rak-shipping
+    name: RAK shipping
+    model: CN-US Express Line (DDP), duties included
+    job: Delivers the relay radio, wake relay and Qwiic adapter
+    price: 8.31
+    price_status: ok
+    kind: shipping
+    store: rak
+    quoted: '2026-11-27'
+    note: 15–21 days. Same rate with or without the relay module.
+    link: https://store.rakwireless.com/policies/shipping-policy
+  - id: m08-hold-relay
+    name: Hold relay
+    model: DFRobot Gravity 10 A relay DFR0473
+    job: >-
+      Pi 4 holds its own power through it, then lets go at shutdown; wired in parallel with the wake relay
+    price: 3.9
+    price_status: test
+    kind: part
+    store: dfrobot
+    note: Screw terminals; 3.3 V input from the Pi's header with jumper wires
+    link: https://www.dfrobot.com/product-1572.html
+  - id: m08-jumpers-wire-and-barrel
+    name: Jumpers, wire and barrel pigtail
+    model: Dupont wires, ferruled hookup wire, 5.5 × 2.1 mm screw-terminal pigtail
+    price: 10
+    price_status: est
+    kind: part
+    store: online
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m08-weatherproof-box
+    name: Weatherproof box
+    model: IP65 ABS, about 11.8 × 9.8 × 4.7 in
+    job: Holds battery, controller, Pi, relay radio and booster
+    price: 51
+    price_status: ok
+    kind: part
+    store: newegg
+    quoted: '2026-11-27'
+    link: https://www.newegg.com/p/0ZK-0K2Z-000B0
+  - id: m08-cable-glands
+    name: Cable glands
+    model: IP68 PG7/PG9 nylon pack
+    job: Seals the solar, antenna and dish cables
+    price: 13.99
+    price_status: ok
+    kind: part
+    store: zoro
+    quoted: '2026-11-27'
+    link: >-
+      https://www.zoro.com/kable-kontrol-ip68-waterproof-nylon-cable-gland-14-cable-diameter-pg7-thread-50-pcs-pack-cgpg7-50/i/G703551455/
+  - id: m08-fence-post-mount
+    name: Fence-post mount
+    model: Stainless hose clamps + aluminum strap
+    price: 10
+    price_status: est
+    kind: part
+    store: hardware
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m08-tree-antenna
+    name: Tree antenna
+    model: 915 MHz outdoor fiberglass omni, 3–6 dBi, N connector
+    job: Hoisted up the tree; 6 dBi max stays inside FCC rules
+    price: 40
+    price_status: est
+    kind: part
+    store: online
+    note: Model to pick
+  - id: m08-lightning-arrestor-and-ground
+    name: Lightning arrestor and ground
+    model: N-type coax arrestor + ground rod clamp
+    job: Grounds the tree antenna's coax at the outpost box
+    price: 25
+    price_status: est
+    kind: part
+    store: online
+  - id: m08-antenna-cable
+    name: Antenna cable
+    model: LMR-240, about 5 m, N to SMA
+    job: About 1–1.5 dB loss at 915 MHz
+    price: 25
+    price_status: est
+    kind: part
+    store: online
+  - id: m08-throw-bag-and-rope
+    name: Throw bag and rope
+    model: Generic arborist throw bag
+    price: 20
+    price_status: est
+    kind: part
+    store: online
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - id: m08-pishop-shipping
+    name: PiShop shipping
+    model: USPS Ground Advantage to a US address
+    job: Delivers the Pi 4
+    price: 7.3
+    price_status: est
+    kind: shipping
+    store: pishop
+    note: >-
+      The Pi 4 1 GB was out of stock at PiShop on 27 Nov 2026, so this is the rate PiShop quoted for its other small
+      orders
+    link: https://www.pishop.us/shipping-returns/
+  - id: m08-adafruit-shipping
+    name: Adafruit shipping
+    model: USPS Ground Advantage
+    job: Delivers the battery monitor board and cable
+    price: 7
+    price_status: est
+    kind: shipping
+    store: adafruit
+    note: >-
+      Estimate. Adafruit shows shipping only at checkout after a name, email and address; USPS Ground Advantage
+      from Brooklyn, 2–5 days. Free US shipping over $200. Mission 10's two Qwiic cables can ride along in this
+      order
+    link: https://www.adafruit.com/shipping
+- mission: 9
+  name: Eyes in Space
+  note: >-
+    GOES-East/West sit 22,236 miles up over the same spot. The dish is fixed at the outpost. Command Center wakes
+    the outpost, it catches one picture, and the picture comes home over LoRa a little at a time.
+  rows:
+  - id: m09-receiver-stick-4
+    name: 'Receiver stick #4'
+    model: RTL-SDR Blog V3
+    job: GOES at 1694.1 MHz, in the outpost
+    price: 34.95
+    price_status: ok
+    kind: part
+    store: rtlsdr
+    quoted: '2026-11-27'
+    note: The V3 is the stick most GOES guides use
+    link: https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/
+  - id: m09-grid-dish
+    name: Grid dish
+    model: 2.4 GHz 24 dBi grid, about 100 × 60 cm, N connector
+    job: Kid bolts the grid and feed together; fixed mount, no tracking
+    price: 64
+    price_status: test
+    kind: part
+    store: online
+    note: Up to $150 from mainstream sellers; pick a stocked model
+    link: >-
+      https://www.rtl-sdr.com/rtl-sdr-com-goes-16-17-and-gk-2a-weather-satellite-reception-comprehensive-tutorial/
+  - id: m09-signal-booster-and-filter
+    name: Signal booster and filter
+    model: Nooelec SAWbird+ GOES
+    job: Powered over micro-USB from the Pi 4, so it switches off with it
+    price: 44.95
+    price_status: ok
+    kind: part
+    store: nooelec
+    quoted: '2026-11-27'
+    note: The V3 bias tee is right at its 180 mA limit
+    link: https://nooelec.com/store/sawbird-plus-goes.html
+  - id: m09-adapter-set
+    name: Adapter set
+    model: RTL-SDR Blog SMA/N adapter set
+    job: Dish N connector to SMA
+    price: 18.95
+    price_status: test
+    kind: part
+    store: rtlsdr
+    note: Exact adapter fit to confirm
+    link: https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/
+  - id: m09-dish-clamp
+    name: Dish clamp
+    model: Generic pole clamp
+    price: 8
+    price_status: est
+    kind: part
+    store: hardware
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+  - feature: goes-pictures
+- mission: 10
+  name: Storm Tracker
+  note: Also tells the outpost to shut down when lightning is close.
+  rows:
+  - id: m10-lightning-sensor
+    name: Lightning sensor
+    model: DFRobot Gravity SEN0290 (AS3935)
+    job: >-
+      Distance to lightning, up to ~25 mi; mounts on a 1 m Qwiic lead away from the Pi and screen, which make electrical
+      noise
+    price: 21.9
+    price_status: test
+    kind: part
+    store: dfrobot
+    note: Library tested on Pi 3 only; test noise next to Command Center
+    link: https://wiki.dfrobot.com/sen0290/
+  - id: m10-gravity-to-qwiic-adapter
+    name: Gravity-to-Qwiic adapter
+    model: DFRobot DFR1271
+    job: Joins the Qwiic chain
+    price: 1
+    price_status: ok
+    kind: part
+    store: dfrobot
+    quoted: '2026-11-27'
+    link: https://www.dfrobot.com/product-3169.html
+  - id: m10-header-to-qwiic-cable
+    name: Header-to-Qwiic cable
+    model: Adafruit 4397
+    job: Starts the chain from the Pi header
+    price: 0.95
+    price_status: ok
+    kind: part
+    store: adafruit
+    quoted: '2026-11-27'
+    note: Buy with the Mission 8 Adafruit order to skip a second shipping charge
+    link: https://www.adafruit.com/product/4397
+  - id: m10-qwiic-cable
+    name: Qwiic cable
+    model: Adafruit 4210
+    price: 0.95
+    price_status: est
+    kind: part
+    store: adafruit
+    link: https://www.adafruit.com/product/4210
+  - id: m10-warning-light
+    name: Warning light
+    model: Qwiic LED stick (model to pick)
+    job: Lights up as storms get closer
+    price: 12
+    price_status: est
+    kind: part
+    store: online
+- mission: 11
+  name: Call Sign
+  rows:
+  - id: m11-receiver-stick-5
+    name: 'Receiver stick #5'
+    model: RTL-SDR Blog V3
+    job: 2 m ham band, APRS at 144.39 MHz
+    price: 34.95
+    price_status: ok
+    kind: part
+    store: rtlsdr
+    quoted: '2026-11-27'
+    link: https://www.rtl-sdr.com/setting-up-a-raspberry-pi-based-aprs-rx-igate-with-an-rtl-sdr/
+  - id: m11-usb-extension-15-cm
+    name: USB extension, 15 cm
+    model: PiShop USB 2.0 A male to female
+    job: Sticks are too wide to sit side by side; also moves them away from Pi noise
+    price: 1.45
+    price_status: ok
+    kind: part
+    store: pishop
+    quoted: '2026-11-27'
+    note: Buy all four with the Box 1 PiShop order; on its own, one costs $7.30 to ship
+    buy_with: 1                         # ordered with Box 1, so it never ships on its own
+    link: https://www.pishop.us/product/usb-2-0-extension-cable-a-male-to-a-female-6in/
+  - id: m11-tape-measure-antenna-kit
+    name: Tape-measure antenna kit
+    model: WB6BYU 2 m plan; PVC boom, hose clamps
+    job: Directional antenna the kid can point
+    price: 25
+    price_status: test
+    kind: part
+    store: hardware
+    generic: true                       # any hardware or online store has it, often in a multi-pack
+    note: Every documented build solders the coax
+    link: https://www.ardf-r2.org/equipment/wb6byu_2m_yagi.shtml
+  - id: m11-study-guide-and-flashcards
+    name: Study guide and flashcards
+    model: Technician license manual
+    price: 25
+    price_status: est
+    kind: part
+    store: online
+  - id: m11-exam-voucher
+    name: Exam session fee
+    model: Volunteer exam session fee
+    price: 15
+    price_status: est
+    kind: part
+    store: fees
+  - id: m11-fcc-license-fee
+    name: FCC license fee
+    model: FCC application fee
+    job: Paid by the family after passing; the license lists name and mailing address publicly
+    price: 35
+    price_status: ok
+    kind: part
+    store: fees
+    quoted: '2026-11-27'
+    note: ARRL youth programs can offset it
+    link: https://www.fcc.gov/
+- mission: 12
+  name: Fox Hunt
+  note: 'Reward on passing the exam, not in the box: Yaesu FT-65R handheld, $120–170.'
+  rows:
+  - id: m12-beacon
+    name: Beacon
+    model: RAK WisMesh Tag · B05046 · Rokland
+    job: Credit-card size, IP66; for the hunt, ping every 2–3 s and show signal bars
+    price: 46
+    price_status: ok
+    kind: part
+    store: rokland
+    quoted: '2026-11-27'
+    note: >-
+      Rokland, free US shipping. RAK direct is $39 plus $16.62 duties-included shipping, $55.62 delivered
+    link: >-
+      https://store.rokland.com/products/wismesh-tag-from-rakwireless-mokosmart-meshtastic-compatible-card-sized-node-us915-mhz
+  - id: m12-hunt-flags-and-coding
+    name: Hunt flags and coding cards
+    model: Printed + generic
+    price: 8
+    price_status: est
+    kind: part
+    store: print
+    generic: true                       # any hardware or online store has it, often in a multi-pack

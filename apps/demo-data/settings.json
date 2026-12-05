@@ -1,0 +1,32 @@
+{
+  "zip": "64105",
+  "lat": 39.0997,
+  "lon": -94.5786,
+  "place": "Demo town",
+  "timezone": "America/Chicago",
+  "alarm": {
+    "enabled": true,
+    "time": "07:00",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "glow_minutes": 10
+  },
+  "outside_times": [
+    "07:30",
+    "12:00",
+    "15:15"
+  ],
+  "runs": "normal",
+  "share": {
+    "adsb": false,
+    "cwop": false,
+    "sondehub": false,
+    "wsprnet": false
+  },
+  "pin": "02723dc2ea43341807925d23358ea05f$15b82a665207530f2a7780ce46331015408d3ddd3bf2fd435b959f6c9346663c"
+}

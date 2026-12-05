@@ -1,0 +1,26 @@
+mission: 7
+name: Off-Grid
+icon: sun
+color: '#D9A21B'
+freq: Solar
+build_minutes: 120
+page:
+  tile: Battery 12.6 V · full
+  pitch: Build a solar power station that keeps Command Center running when the power goes out.
+  label: Weekend build with a grown-up · about 2 hours
+  build: >-
+    Wire the solar panel, charge controller, and battery with screw terminals and snap plugs. Add the USB-C power
+    module and a watt meter. Then run Command Center on sunshine in a pretend blackout.
+  box_items:
+  - Solar panel
+  - Charge controller
+  - Sealed battery
+  - USB-C power module
+  - Watt meter
+  - Fused cables
+  fact: Satellites run on solar power too. Now Command Center does.
+features:
+- mission-07
+guide:
+  status: not-written
+  steps: []

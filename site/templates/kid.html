@@ -1,0 +1,1513 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skywave Build Box</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: kid-first, light only. Daytime-sky hero with a live orange station. Every Command Center screen is drawn at the real 800x480 (5:3) touchscreen size and scaled to fit, so home, full-screen apps, and the alarm demo all keep the same shape. */
+:root {
+  color-scheme: light;
+  --bg: #EEF4FB;
+  --surface: #FFFFFF;
+  --ink: #10213A;
+  --muted: #4E6180;
+  --line: #CFDBEA;
+  --accent: #F2581B;
+  --accent-ink: #B83E0C;     /* orange for small text: 4.5:1 or better on the light backgrounds */
+  --sun: #FFC23C;
+  --case: #F2581B;
+  --case-dark: #B93E0C;
+  --glow: #3FE0C5;
+  --soft: #DDE8F5;
+  --sky-top: #BFDDFF;
+  --sky-bottom: #EEF4FB;
+  --screen: #06101E;
+  --screen-line: #1B3452;
+  --tile: #0E2340;
+  --grownup: #E3E9F1;
+  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 76px; }
+.band.white { background: var(--surface); }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; }
+.section-head { display: grid; gap: 12px; max-width: 700px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(32px, 5vw, 52px); }
+.section-head p { color: var(--muted); font-size: 19px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none;
+  background: var(--accent); color: #fff; font-weight: 900; font-size: 19px; padding: 16px 28px; border-radius: 999px;   /* 19px bold counts as large text, so white on orange passes contrast */
+  box-shadow: 0 5px 0 var(--case-dark); transition: transform .12s ease, box-shadow .12s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--case-dark); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--case-dark); }
+.btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn.small { padding: 10px 18px; font-size: 15px; }
+
+/* ---------- the 800x480 screen system ---------- */
+.case { background: var(--case); border-radius: 30px; padding: 14px 14px 18px; position: relative; box-shadow: 0 10px 0 var(--case-dark), 0 40px 70px -28px rgba(16,33,58,.55); }
+.case::before, .case::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--case-dark); top: 9px; }
+.case::before { left: 12px; } .case::after { right: 12px; }
+.case-top { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 10px; color: #10213A; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.scr-fit { position: relative; width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; overflow: hidden; background: var(--screen); border: 3px solid #0008; --s: .6; }
+.scr { position: absolute; left: 0; top: 0; width: 800px; height: 480px; transform: scale(var(--s)); transform-origin: 0 0; color: #D8EEFF; font-family: var(--body); line-height: 1.3; }
+
+/* home screen */
+.home { padding: 16px; display: grid; grid-template-rows: 24px 180px 1fr; gap: 12px; }
+.home-bar { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 15px; letter-spacing: .08em; color: var(--glow); }
+.feature { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; background: var(--tile); border: 1px solid var(--screen-line); border-radius: 16px; padding: 14px 20px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.feature:hover { border-color: var(--glow); }
+.feature-text { display: grid; gap: 6px; min-width: 0; }
+.unlocked { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--sun); }
+.feature-name { font-family: var(--display); font-size: 52px; font-weight: 700; line-height: 1; color: #fff; }
+.feature-val { font-family: var(--mono); font-size: 20px; color: var(--glow); }
+.feature-tap { font-size: 15px; font-weight: 800; color: #9FC4E4; }
+.feature.flash { animation: flash .7s ease; }
+@keyframes flash { 0% { background: #2B5A4F; } 100% { background: var(--tile); } }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 10px; }
+.tile { background: var(--tile); border: 1px solid var(--screen-line); border-radius: 12px; padding: 10px 6px; display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; cursor: pointer; color: inherit; font: inherit; }
+.tile svg { width: 40px; height: 40px; color: var(--glow); }
+.tile span { font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.1; }
+.tile:not(.locked):hover { border-color: var(--glow); }
+.tile.locked { background: transparent; border-style: dashed; }
+.tile.locked svg, .tile.locked span { color: #4F6A88; }
+.tile.fresh { border-color: var(--sun); animation: pop .5s ease; }
+@keyframes pop { 0% { transform: scale(.8); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* radar */
+.radar { width: 150px; height: 150px; border-radius: 50%; position: relative; overflow: hidden;
+  background: radial-gradient(circle, transparent 30%, rgba(63,224,197,.18) 31%, transparent 32%, transparent 62%, rgba(63,224,197,.18) 63%, transparent 64%), #041F25;
+  border: 1px solid rgba(63,224,197,.5); }
+.radar::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 72%, rgba(63,224,197,.6) 99.6%, rgba(160,255,235,.95) 100%); animation: sweep 3s linear infinite; }
+.radar::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid rgba(63,224,197,.25); }
+.blip { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 8px var(--sun); animation: blink 1.6s infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* full-screen mission app */
+.app { padding: 16px; display: grid; grid-template-rows: 34px 44px 206px 1fr; gap: 10px; }
+.app-bar { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 14px; color: var(--glow); letter-spacing: .08em; }
+.app-back { background: var(--tile); color: #fff; border: 1px solid var(--screen-line); border-radius: 999px; padding: 6px 16px; font-weight: 800; font-size: 15px; cursor: pointer; font-family: var(--body); }
+.app-title { display: flex; align-items: center; gap: 12px; }
+.app-title svg { width: 36px; height: 36px; color: var(--glow); }
+.app-title h3 { font-size: 36px; color: #fff; }
+.app-main { display: grid; grid-template-columns: 250px 1fr; gap: 12px; min-height: 0; }
+.panel { background: var(--tile); border: 1px solid var(--screen-line); border-radius: 12px; padding: 12px 14px; min-width: 0; min-height: 0; overflow: hidden; }
+.app-visual { display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; }
+.big { font-family: var(--display); font-weight: 700; font-size: 66px; line-height: 1; color: #fff; }
+.big-label { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; color: var(--sun); }
+.app-side { display: grid; grid-template-rows: 64px 1fr; gap: 10px; min-height: 0; }
+.stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat3 { background: var(--tile); border: 1px solid var(--screen-line); border-radius: 10px; padding: 8px 10px; }
+.stat3 b { display: block; font-family: var(--display); font-size: 22px; color: #fff; line-height: 1.1; white-space: nowrap; }
+.stat3 span { font-family: var(--mono); font-size: 11px; color: #9FC4E4; letter-spacing: .06em; }
+.list-title { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--sun); display: block; margin-bottom: 2px; }
+.app-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.app-list li { display: flex; gap: 10px; align-items: center; padding: 6px 2px; border-bottom: 1px solid var(--screen-line); font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-list li:last-child { border-bottom: 0; }
+.app-list li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--glow); flex: none; }
+.app-hist svg { display: block; width: 100%; height: 104px; }
+.app-visual.apod { padding: 0; overflow: hidden; position: relative; cursor: pointer; border: 0; font: inherit; color: inherit; }
+.apod svg.neb { position: absolute; inset: 0; width: 100%; height: 100%; }
+.apod .apod-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; background: linear-gradient(transparent, rgba(4,12,24,.92)); text-align: left; display: grid; gap: 2px; }
+.apod .apod-cap b { font-size: 15px; color: #fff; }
+.apod .big-label { font-size: 11px; }
+.moons { display: grid; grid-template-columns: repeat(5, 1fr); height: 104px; align-items: center; text-align: center; }
+.moon-day { display: grid; justify-items: center; gap: 3px; font-family: var(--mono); font-size: 11px; color: #9FC4E4; letter-spacing: .04em; }
+.moon-day svg { width: 46px; height: 46px; }
+.moon-day b { font-family: var(--body); font-size: 14px; color: #D8EEFF; letter-spacing: 0; }
+.moon-day.today { color: var(--sun); }
+.moon-day.today b { color: #fff; }
+.moon-day.today svg { width: 56px; height: 56px; filter: drop-shadow(0 0 8px rgba(255,194,60,.55)); }
+.app-hist.tappable { cursor: pointer; }
+.app-hist.tappable:hover, .app-hist.tappable:focus-visible { border-color: var(--glow); outline: none; }
+.scr-pop { position: absolute; inset: 0; z-index: 5; background: #06101E; padding: 16px; display: grid; grid-template-rows: 34px 1fr; gap: 10px; cursor: pointer; }
+.scr-pop[hidden] { display: none; }
+.scr-pop:not(.simple) { cursor: default; }
+.pop-close { background: var(--tile); color: #fff; border: 1px solid var(--screen-line); border-radius: 999px; padding: 4px 14px; font: 800 13px var(--body); cursor: pointer; }
+.pop-note { margin: 8px 2px 0; font-size: 12px; color: #9FC4E4; line-height: 1.35; }
+#fsListPanel.tappable, .app-hist.tappable { cursor: pointer; }
+#fsListPanel.tappable:hover, #fsListPanel.tappable:focus-visible { border-color: var(--glow); outline: none; }
+.radar.map::before { display: none; }
+.radar.map { background: radial-gradient(circle, transparent 30%, rgba(63,224,197,.18) 31%, transparent 32%, transparent 62%, rgba(63,224,197,.18) 63%, transparent 64%), #041F25; }
+.radar .north { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); font: 700 11px var(--mono); color: var(--glow); }
+.blip.home { background: var(--glow); box-shadow: 0 0 8px var(--glow); animation: none; }
+.blip.far { opacity: .45; animation: none; }
+.app-visual svg { width: 100%; height: auto; max-height: 150px; }
+.tbl-wrap { overflow: auto; min-height: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; color: #D8EEFF; }
+.tbl th { font: 700 10px var(--mono); color: var(--sun); text-align: left; padding: 4px 6px; letter-spacing: .06em; border-bottom: 1px solid var(--screen-line); position: sticky; top: 0; background: #06101E; }
+.tbl td { padding: 4px 6px; border-bottom: 1px solid var(--screen-line); white-space: nowrap; }
+.daycal { display: grid; grid-template-rows: 1fr auto; gap: 8px; min-height: 0; }
+.daycal .d { grid-template-columns: 1fr; gap: 0; padding: 2px 6px; align-content: center; text-align: left; font-family: var(--body); color: #D8EEFF; position: relative; }
+.daycal .dn { font-family: var(--mono); font-size: 10px; color: #9FC4E4; }
+.daycal .d b { font-family: var(--display); font-size: 15px; color: #fff; }
+.daycal .d b small { font-size: 9px; color: #9FC4E4; }
+.daycal .dq { border-style: dashed; cursor: pointer; }
+.daycal .dq b { color: var(--sun); }
+.daycal .dq.on { border-color: var(--sun); border-style: solid; }
+.daycal .dq.guessed b { font-size: 11px; }
+.daycal .gm { position: absolute; top: 2px; right: 5px; font-weight: 900; font-size: 13px; }
+.daycal .gm.ok { color: var(--glow); }
+.daycal .gm.no { color: #FF8A8A; }
+.cal-foot { font-size: 12px; color: #D8EEFF; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 30px; }
+.cal-foot .pk { background: var(--tile); color: #fff; border: 1px solid var(--screen-line); border-radius: 999px; padding: 3px 10px; font: 700 12px var(--body); cursor: pointer; }
+.cal-foot .pk.on { border-color: var(--sun); color: var(--sun); }
+.cal-foot .rival, .cal-foot .locked { color: #9FC4E4; flex-basis: 100%; }
+.cal-foot .locked { color: var(--glow); }
+.chat { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-height: 0; }
+.chat .tabs { display: flex; gap: 6px; }
+.chat .tabs button, .chat .send button { background: var(--tile); color: #fff; border: 1px solid var(--screen-line); border-radius: 999px; padding: 4px 14px; font: 800 13px var(--body); cursor: pointer; }
+.chat .tabs button[aria-selected="true"] { border-color: var(--glow); color: var(--glow); }
+.bubbles { list-style: none; margin: 0; padding: 0 4px; overflow-y: auto; display: grid; gap: 6px; align-content: start; min-height: 0; }
+.bubbles li { max-width: 75%; padding: 6px 10px; border-radius: 12px; font-size: 13px; line-height: 1.3; display: grid; gap: 2px; }
+.bubbles li b { font-size: 11px; color: var(--sun); }
+.bubbles li small { font-family: var(--mono); font-size: 9px; color: #9FC4E4; }
+.bubbles .them { background: var(--tile); border: 1px solid var(--screen-line); justify-self: start; }
+.bubbles .me { background: #0B2B3A; border: 1px solid rgba(63,224,197,.6); justify-self: end; }
+.bubbles .day { justify-self: center; font: 700 10px var(--mono); color: #9FC4E4; background: none; padding: 2px; }
+.chat .send { display: flex; gap: 6px; align-items: center; }
+.chat .typebox { flex: 1; border: 1px solid var(--screen-line); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #9FC4E4; }
+.app-list.big li { font-size: 15px; white-space: normal; }
+.pop-bar { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 14px; color: var(--glow); letter-spacing: .08em; }
+.pop-img { position: relative; border-radius: 12px; overflow: hidden; }
+.pop-img svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pop-img .apod-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; background: linear-gradient(transparent, rgba(4,12,24,.92)); display: grid; gap: 4px; }
+.pop-img .apod-cap b { font-size: 24px; color: #fff; }
+.pop-img .apod-cap span { font-size: 15px; color: #CFE0F5; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto; grid-auto-rows: 1fr; gap: 5px; min-height: 0; }
+.cal .dow { font-family: var(--mono); font-size: 11px; color: #9FC4E4; text-align: center; align-self: end; }
+.cal .d { background: var(--tile); border: 1px solid var(--screen-line); border-radius: 8px; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 5px; padding: 2px 6px; font-weight: 700; font-size: 14px; }
+.cal .d svg { width: 26px; height: 26px; }
+.cal .evs svg.mk { width: 20px; height: 20px; color: var(--glow); }
+.cal .evs svg.mk.best { width: 28px; height: 28px; filter: drop-shadow(0 0 4px rgba(63,224,197,.75)); }
+.cal .evs svg.mk.maybe { opacity: .55; }
+.cal .evs svg.mk.cloudy { color: #9FC4E4; }
+.cal-key svg.mk { width: 16px; height: 16px; color: var(--glow); }
+.cal-key svg.mk.cloudy { color: #9FC4E4; }
+.cal .d.past { opacity: .5; }
+.cal .d.today { border-color: var(--sun); box-shadow: inset 0 0 0 1px var(--sun); }
+.cal .d small { font-family: var(--mono); font-size: 10px; color: #9FC4E4; margin-right: 3px; }
+.cal .evs { display: flex; justify-content: flex-end; gap: 2px; color: var(--sun); }
+.cal .evs svg { width: 22px; height: 22px; }
+.cal-key { font-family: var(--mono); font-size: 11px; color: #9FC4E4; display: flex; gap: 18px; align-items: center; }
+.cal-key .k { display: inline-flex; align-items: center; gap: 5px; }
+.cal-key svg { width: 16px; height: 16px; color: var(--sun); }
+.cal-key b { color: var(--glow); font-weight: 700; }
+
+.fs { position: fixed; inset: 0; z-index: 30; background: rgba(6,16,30,.75); display: grid; place-items: center; align-content: center; gap: 12px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.fs .case { width: min(1000px, calc(100vw - 32px), calc((100vh - 130px) * 5 / 3 + 28px)); padding: 14px; }
+.fs-note { color: #CFE0F5; font-size: 14px; font-weight: 700; text-align: center; }
+
+/* ---------- daytime-sky hero ---------- */
+.sky { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.sky::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(60px 26px at 12% 22%, #fff 60%, transparent 62%),
+    radial-gradient(44px 22px at 16% 19%, #fff 60%, transparent 62%),
+    radial-gradient(80px 30px at 58% 9%, #fff 60%, transparent 62%),
+    radial-gradient(50px 24px at 62% 6%, #fff 60%, transparent 62%),
+    radial-gradient(70px 26px at 92% 30%, #fff 60%, transparent 62%); opacity: .85; }
+.sky > * { position: relative; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.04em; }
+.logo svg { width: 36px; height: 36px; color: var(--accent); }
+.nav-links { display: flex; gap: 22px; font-weight: 800; font-size: 15px; }
+.nav-links a { text-decoration: none; color: var(--muted); }
+.nav-links a:hover { color: var(--ink); }
+@media (max-width: 760px) { .nav-links { display: none; } }
+
+.hero .wrap { display: grid; grid-template-columns: 1fr; gap: 72px; padding-block: 24px 84px; }
+.hero-copy { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px 56px; align-items: end; min-width: 0; }
+.hc-a, .hc-b { display: grid; gap: 20px; min-width: 0; }
+@media (max-width: 920px) { .hero-copy { grid-template-columns: 1fr; } }
+.station { width: 100%; max-width: 920px; justify-self: center; }
+.hero h1 { font-size: clamp(44px, 7vw, 76px); }
+.hero h1 .hot { color: var(--accent); }
+.zaps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 20px; font-weight: 800; }
+.zaps li { display: flex; gap: 12px; align-items: center; }
+.zaps svg { width: 30px; height: 30px; flex: none; color: var(--accent); background: var(--surface); border-radius: 50%; padding: 5px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.hero .fine { color: var(--muted); font-weight: 700; font-size: 15px; }
+.station .case { transform: rotate(-1deg); }
+.antenna { position: absolute; right: 54px; top: -66px; width: 6px; height: 70px; background: #2C3E57; border-radius: 4px; }
+.antenna::after { content: ""; position: absolute; top: -8px; left: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); animation: ping 2.2s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(242,88,27,.55); } 80%,100% { box-shadow: 0 0 0 22px rgba(242,88,27,0); } }
+.rank { background: #10213A; color: var(--sun); padding: 3px 10px; border-radius: 999px; }
+.leds { display: flex; gap: 6px; }
+.leds i { width: 10px; height: 10px; border-radius: 50%; background: var(--case-dark); display: block; }
+.leds i.on { background: var(--glow); box-shadow: 0 0 8px var(--glow); }
+@media (max-width: 520px) { .antenna { display: none; } }
+.controls { margin-top: 26px; display: grid; gap: 10px; }
+.controls-row { display: flex; gap: 12px; align-items: center; }
+.controls-row input { flex: 1; min-width: 0; accent-color: var(--accent); height: 30px; cursor: pointer; }
+.controls .btn { white-space: nowrap; }
+.month-tag { font-family: var(--mono); font-weight: 700; color: var(--accent-ink); font-size: 14px; white-space: nowrap; }
+.hint { color: var(--muted); font-size: 15px; font-weight: 700; }
+
+/* ---------- big stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat { border-radius: 22px; padding: 24px 22px; display: grid; gap: 10px; align-content: start; color: #10213A; }
+.stat:nth-child(1) { background: #FFD66B; }
+.stat:nth-child(2) { background: #9EE6DA; }
+.stat:nth-child(3) { background: #FFB18F; }
+.stat:nth-child(4) { background: #B9D4FF; }
+.stat b { font-family: var(--display); font-size: clamp(40px, 5vw, 56px); line-height: .95; }
+.stat b small { font-size: .45em; display: block; letter-spacing: .02em; }
+.stat p { font-weight: 800; font-size: 17px; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .stats { grid-template-columns: 1fr; } }
+
+/* ---------- spectrum ---------- */
+.spectrum { margin: 40px 0 0; background: var(--surface); border: 3px solid var(--line); border-radius: 24px; padding: 24px 20px 16px; display: grid; gap: 12px; }
+.spectrum h3 { font-size: 26px; }
+.spectrum > p { color: var(--muted); font-weight: 700; max-width: 70ch; }
+.spec-scroll { overflow-x: auto; }
+.spec-scroll svg { display: block; width: 100%; min-width: 820px; height: auto; }
+.spec-note { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+/* ---------- how it works ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step { background: var(--bg); border-radius: 22px; padding: 26px; display: grid; gap: 10px; align-content: start; }
+.step .num { font-family: var(--display); font-weight: 700; font-size: 18px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+.step h3 { font-size: 26px; }
+.step p { color: var(--muted); }
+@media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+
+/* ---------- sunrise alarm ---------- */
+.alarm-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+.alarm-copy { display: grid; gap: 18px; min-width: 0; }
+.alarm-copy h2 { font-size: clamp(32px, 5vw, 50px); }
+.alarm-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.alarm-steps li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start; font-weight: 700; }
+.alarm-steps b { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; background: var(--soft); border-radius: 8px; padding: 4px 8px; text-align: center; }
+.alarm-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 920px) { .alarm-wrap { grid-template-columns: 1fr; gap: 32px; } }
+.alarm { padding: 0; display: grid; place-items: center; text-align: center; transition: background-color .2s linear; }
+.alarm-inner { display: grid; justify-items: center; gap: 10px; }
+.alarm-time { font-family: var(--display); font-weight: 700; font-size: 190px; line-height: .9; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.alarm-sub { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .14em; }
+.alarm-ring { display: grid; justify-items: center; gap: 16px; }
+.alarm-ring .ring-text { font-family: var(--display); font-size: 46px; font-weight: 700; color: #10213A; }
+.bell { width: 70px; height: 70px; color: #10213A; animation: shake .5s ease-in-out infinite; }
+@keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+.silence { background: #10213A; color: #fff; border: 0; border-radius: 999px; font-family: var(--body); font-weight: 900; font-size: 28px; padding: 18px 48px; cursor: pointer; }
+.report { position: absolute; inset: 0; padding: 22px 28px; display: grid; grid-template-rows: auto auto 1fr; gap: 12px; text-align: left; color: #10213A; }
+.report h4 { font-size: 40px; color: #10213A; }
+.report .r-sub { font-family: var(--mono); font-size: 15px; letter-spacing: .1em; color: #2B5B8A; font-weight: 700; }
+.r-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 14px; }
+.r-card { background: rgba(255,255,255,.78); border-radius: 14px; padding: 12px 16px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.r-card svg { width: 36px; height: 36px; color: #F2581B; }
+.r-card b { display: block; font-family: var(--display); font-size: 24px; line-height: 1.1; }
+.r-card span { font-size: 16px; font-weight: 700; color: #3B4A60; }
+.gear-up { display: flex; align-items: center; gap: 14px; background: #10213A; color: #fff; border-radius: 14px; padding: 10px 18px; }
+.gear-up svg { width: 38px; height: 38px; color: #FFB547; flex: none; }
+.gear-up b { display: block; font-family: var(--display); font-size: 24px; line-height: 1.1; }
+.gear-up span { font-size: 16px; font-weight: 700; color: #C9D6EA; }
+.gear-up .gu-text { flex: 1; }
+.gear-chip { display: inline-flex; align-items: center; gap: 6px; }
+.gear-chip svg { width: 18px; height: 18px; }
+
+/* ---------- missions ---------- */
+.arc { display: grid; gap: 18px; margin-bottom: 52px; }
+.arc-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.arc-head .rank-pill { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; background: var(--ink); color: var(--sun); padding: 6px 12px; border-radius: 999px; }
+.arc-head h3 { font-size: 30px; }
+.arc-head span.sub { color: var(--muted); font-weight: 700; flex-basis: 100%; }
+.boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.box { background: var(--surface); border: 3px solid var(--line); border-radius: 22px; padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-align: left; color: var(--ink); cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
+.box:hover { border-color: var(--accent); transform: translateY(-3px); }
+.box.active { border-color: var(--accent); }
+.art { position: relative; aspect-ratio: 12 / 7; max-width: 100%; border-bottom: 3px solid var(--line); }
+.art svg { display: block; width: 100%; height: 100%; }
+.art .bonus { position: absolute; top: 10px; right: 10px; background: var(--sun); color: #10213A; font-weight: 900; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+.box-body { padding: 18px 20px 20px; display: grid; gap: 12px; align-content: start; }
+.box-top { display: flex; align-items: center; gap: 12px; }
+.patch { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2px dashed rgba(255,255,255,.75); box-shadow: 0 0 0 3px var(--pc); background: var(--pc); }
+.patch svg { width: 22px; height: 22px; }
+.box-id { display: grid; gap: 2px; min-width: 0; }
+.box-no { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+.box h4 { font-size: 24px; }
+.box .doit { font-weight: 800; font-size: 17px; }
+.inbox { display: grid; gap: 6px; }
+.inbox-label { font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.inbox-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.inbox-items span { font-size: 13px; font-weight: 800; background: var(--bg); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
+.build { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: #FFF4D6; border: 2px dashed #E7B53A; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+.build svg { width: 30px; height: 30px; color: #B07A00; }
+.build b { display: block; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #8A5F00; }
+.fact { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+.fact::before { content: "Whoa: "; color: var(--accent); font-weight: 900; }
+.lv3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lv3 li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; font-size: 14px; font-weight: 700; }
+.lv3 b { font-weight: 900; }
+.lv-star { width: 20px; height: 20px; color: var(--accent-ink); margin-top: 1px; }
+.box-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-family: var(--mono); font-weight: 700; color: var(--muted); }
+@media (max-width: 960px) { .boxes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .boxes { grid-template-columns: 1fr; } }
+
+/* ---------- box 1 ---------- */
+.inside { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+.inside-art { border-radius: 22px; overflow: hidden; border: 3px solid var(--line); margin-bottom: 20px; aspect-ratio: 12 / 7; max-width: 100%; }
+.inside-art svg { display: block; width: 100%; height: 100%; }
+.inside ul { list-style: none; padding: 0; margin: 0; display: grid; }
+.inside li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 2px dashed var(--line); font-weight: 800; }
+.inside li span:last-child { color: var(--muted); font-weight: 700; text-align: right; }
+.secret { background: var(--ink); color: #EAF3FF; border-radius: 24px; padding: 28px; display: grid; gap: 14px; }
+.secret h3 { font-size: 28px; color: var(--sun); }
+.secret p { color: #A9C0DC; }
+.code { font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: .18em; background: #000; color: var(--glow); border-radius: 12px; padding: 14px; text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 820px) { .inside { grid-template-columns: 1fr; } }
+
+/* ---------- skills ---------- */
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill { font-weight: 800; padding: 10px 16px; border-radius: 12px; background: var(--surface); border: 2px solid var(--line); }
+
+/* ---------- grown-up zone ---------- */
+.grownup { background: var(--grownup); font-size: 16px; }
+.gz-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
+.gz-badge { font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: .12em; border: 2px solid var(--ink); padding: 6px 12px; border-radius: 8px; }
+.gz-head h2 { font-size: clamp(28px, 4vw, 40px); }
+.gz-head p { flex-basis: 100%; color: var(--muted); }
+.free-powers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.free-powers .p-card { border: 2px solid var(--line); }
+.free-powers .tag { font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+.parents { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 40px; }
+.p-card { background: var(--surface); border-radius: 18px; padding: 22px; display: grid; gap: 6px; align-content: start; }
+.p-card h3 { font-size: 20px; }
+.p-card p { color: var(--muted); }
+@media (max-width: 760px) { .parents { grid-template-columns: 1fr; } }
+.compare-scroll { overflow-x: auto; margin-bottom: 40px; }
+.compare { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px; background: var(--surface); border-radius: 18px; overflow: hidden; }
+.compare th, .compare td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare thead th { font-family: var(--display); font-size: 17px; }
+.compare thead th:last-child { background: var(--accent-ink); color: #fff; }
+.compare td:first-child { font-weight: 800; width: 26%; }
+.compare td:nth-child(2) { color: var(--muted); }
+.compare td:last-child { font-weight: 700; }
+.compare tr:last-child td { border-bottom: 0; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.addons { margin: 0 0 40px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.addons b { color: var(--ink); }
+.plan { background: var(--surface); border: 2px solid var(--line); border-radius: 20px; padding: 26px 22px; display: grid; gap: 12px; align-content: start; position: relative; }
+.plan.best { border-color: var(--accent); }
+.plan .flag { position: absolute; top: -13px; left: 22px; background: var(--sun); color: #10213A; font-weight: 800; font-size: 13px; padding: 3px 12px; border-radius: 999px; }
+.plan h3 { font-size: 20px; }
+.plan .amt { font-family: var(--display); font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan .amt small { font-family: var(--body); font-size: 15px; color: var(--muted); font-weight: 700; }
+.plan ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 3px; }
+@media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: var(--surface); border-radius: 14px; padding: 0 20px; }
+.faq summary { cursor: pointer; font-weight: 800; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); color: var(--accent); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding-bottom: 16px; color: var(--muted); }
+.subhead { font-size: 22px; margin-bottom: 16px; }
+
+/* ---------- final ---------- */
+.final { background: var(--sun); }
+.final .wrap { display: grid; gap: 20px; justify-items: center; text-align: center; padding-block: 80px; }
+.final .eyebrow { color: var(--ink); }
+.final h2 { font-size: clamp(36px, 6vw, 64px); max-width: 16ch; }
+.final p { color: #3B4A60; max-width: 46ch; font-size: 19px; font-weight: 700; }
+footer { font-size: 13px; color: var(--muted); }
+footer .wrap { padding-block: 24px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: #fff; font-weight: 900; font-size: 18px; padding: 16px 24px; border-radius: 16px; transition: opacity .2s ease, transform .2s ease; max-width: calc(100% - 32px); text-align: center; z-index: 40; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .station .case { transform: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+    <symbol id="i-therm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0z"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-jacket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/><path d="M12 6v15"/></symbol><symbol id="i-umbrella" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-dish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a10 10 0 0 0 10 10L4 10z"/><path d="M9 15l5-5"/><circle cx="15.5" cy="8.5" r="1.5"/><path d="M17 3a4 4 0 0 1 4 4"/><path d="M17 6.5a1 1 0 0 1 1 1"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15c-5 0-7-3-6-6 1-3 4-5 6-7 2 2 5 4 6 7 1 3-1 6-6 6z"/><path d="M17 11v5M15.5 16h3"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4L7 22l5-3 5 3-1.2-8.6"/></symbol>
+    <symbol id="i-walkie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="15" rx="2"/><path d="M9 7V2"/><rect x="9.5" y="10" width="5" height="4" rx="1"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20l2-6 2 6"/><path d="M6 14Q12 -2 18 16"/><path d="M16 20h4v-4h-4z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-2 2-2.3-2.3a4 4 0 0 1-5-5L4 17.4 6.6 20l8.1-8.1"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20c4-8 8-8 12 0s8 8 12 0"/><path d="M16 6v6"/><circle cx="16" cy="4" r="1.6" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="sky">
+  <header class="nav">
+    <div class="wrap">
+      <div class="logo"><svg aria-hidden="true"><use href="#i-logo"/></svg>SKYWAVE</div>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#alarm">Sunrise alarm</a>
+        <a href="#missions">The 12 missions</a>
+        <a href="#grownups">Grown-up zone</a>
+        <a href="crate.html">Crate guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="hc-a">
+        <span class="eyebrow">A radio lab that levels up · Ages 12+</span>
+        <h1>Build your own Skywave Command Center. <span class="hot">Run missions to unlock the airwaves.</span></h1>
+        </div>
+        <div class="hc-b">
+        <ul class="zaps">
+          <li><svg aria-hidden="true"><use href="#i-plane"/></svg>See every plane overhead and hear the pilots</li>
+          <li><svg aria-hidden="true"><use href="#i-dish"/></svg>Catch pictures of the whole Earth from space</li>
+          <li><svg aria-hidden="true"><use href="#i-msg"/></svg>Send secret texts with no phone and no Wi-Fi</li>
+          <li><svg aria-hidden="true"><use href="#i-wave"/></svg>Hear radio from 1,000 miles away at night</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn" href="#how">How it works</a>
+          <a class="btn ghost" href="#missions">See all 12 missions</a>
+        </div>
+        <p class="fine">You build it yourself. Every month your grown-up packs a new box, and a new power lights up.</p>
+        </div>
+      </div>
+
+      <div class="station">
+        <div class="case">
+          <span class="antenna" aria-hidden="true"></span>
+          <div class="case-top">
+            <span class="rank" id="rank">RANK: OPERATOR</span>
+            <span class="leds" id="leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="scr-fit">
+            <div class="scr home">
+              <div class="home-bar"><span id="clock">COMMAND CENTER</span><span class="gear-chip" title="How to gear up today"><svg aria-hidden="true"><use href="#i-jacket"/></svg>JACKET TODAY</span><span id="powerCount">POWERS 5/12</span></div>
+              <button class="feature" id="feature" type="button" aria-live="polite">
+                <div class="radar" aria-hidden="true">
+                  <i class="blip" style="left:28%;top:30%"></i>
+                  <i class="blip" style="left:64%;top:58%;animation-delay:.5s"></i>
+                  <i class="blip" style="left:45%;top:76%;animation-delay:1s"></i>
+                </div>
+                <div class="feature-text">
+                  <span class="unlocked">NEW POWER UNLOCKED</span>
+                  <span class="feature-name" id="fName">Explorer</span>
+                  <span class="feature-val" id="fVal">2 explorers on the map</span>
+                  <span class="feature-tap">Tap to open full screen</span>
+                </div>
+              </button>
+              <div class="tiles" id="tiles"></div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="controls-row">
+            <label for="month" class="month-tag" id="monthLabel">MONTH 5</label>
+            <input type="range" id="month" min="1" max="12" value="5" step="1">
+            <button class="btn small" type="button" id="next">Open next box</button>
+          </div>
+          <p class="hint" id="hint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Things your Command Center can do</span>
+      <h2>Construct real antennas. Capture real signals.</h2>
+      <p>Radio waves are flying through your room right now. Planes, satellites, storms, and radio towers are all sending signals. Command Center lets you catch them.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>100<small>MILES</small></b><p>How far away you can spot planes</p></div>
+      <div class="stat"><b>22,236<small>MILES UP</small></b><p>Where the weather satellite sends you pictures of Earth from</p></div>
+      <div class="stat"><b>1,000<small>MILES</small></b><p>How far AM radio can bounce to you at night</p></div>
+      <div class="stat"><b>0<small>PHONES</small></b><p>Needed to text your family with your messengers</p></div>
+    </div>
+    <figure class="spectrum">
+      <h3>Who's using which radio waves?</h3>
+      <p>Every signal has its own spot on the radio dial. Low numbers are long, lazy waves. High numbers are short, fast wiggles. Here's where the things you'll catch live.</p>
+      <div class="spec-scroll" id="spectrum"></div>
+      <figcaption class="spec-note">Scroll sideways on a phone. kHz = thousand waves per second, MHz = million, GHz = billion.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band white" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>One Command Center. It levels up every month.</h2>
+      <p>You don't get a new toy every month. You get a new power for the Command Center you already built. Each new module plugs in and mounts on its back, and a new tile lights up on the screen, so you can see it grow all year.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Open the box</h3><p>Inside: the parts for a new power, your mission book and patch, and a secret unlock code. Your grown-up puts it together, so nobody knows what's in it but them.</p></div>
+      <div class="step"><span class="num">2</span><h3>Build it (about an hour)</h3><p>Every box is a real build: measure and make an antenna, wire up a module, or rig something outside. No soldering, no roof climbing. Pictures for every step.</p></div>
+      <div class="step"><span class="num">3</span><h3>Unlock the power, earn 3 stars</h3><p>Type your code into Command Center. A new tile lights up and you rank up. Then earn its three stars, one level at a time: get it working, figure it out, push it further. The real sky checks your answers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="alarm">
+  <div class="wrap alarm-wrap">
+    <div class="alarm-copy">
+      <span class="eyebrow">Box 1 bonus</span>
+      <h2>Pick any wake-up time. Command Center makes the sunrise.</h2>
+      <ol class="alarm-steps">
+        <li><b>NIGHT</b><span>A dim red clock that won't keep you awake.</span></li>
+        <li><b>−10 MIN</b><span>Ten minutes before your alarm, the screen slowly glows from night to daytime colors while a soft sound gets louder.</span></li>
+        <li><b>ALARM</b><span>Up to five alarms (weekdays, weekends, late-start Fridays), each on or off. A sunrise glow and your pick of sound come in softly first.</span></li>
+        <li><b>SILENCE</b><span>You get the overnight report: what flew over, what you caught, what the weather did while you slept, and how to gear up today.</span></li>
+      </ol>
+      <div class="alarm-btns">
+        <button class="btn" type="button" id="playSunrise">Play the sunrise</button>
+      </div>
+    </div>
+    <div class="case">
+      <div class="case-top"><span>BEDSIDE MODE</span><span id="alarmState">NIGHT</span></div>
+      <div class="scr-fit">
+        <div class="scr alarm" id="alarmScr">
+          <div class="alarm-inner" id="alarmClock">
+            <span class="alarm-time" id="alarmTime">6:50</span>
+            <span class="alarm-sub" id="alarmSub">ALARM 7:00</span>
+          </div>
+          <div class="alarm-ring" id="alarmRing" hidden>
+            <svg class="bell" aria-hidden="true"><use href="#i-bell"/></svg>
+            <span class="ring-text">Rise and shine!</span>
+            <button class="silence" type="button" id="silence">Silence alarm</button>
+          </div>
+          <div class="report" id="report" hidden>
+            <div><span class="r-sub">7:00 AM · WHILE YOU WERE SLEEPING</span><h4>Here's what you missed</h4></div>
+            <div class="gear-up"><svg aria-hidden="true"><use href="#i-jacket"/></svg><div class="gu-text"><b>Gear up: warm jacket and hat</b><span>34°F at bus time. Rain after 3 PM, so pack your raincoat.</span></div><svg aria-hidden="true"><use href="#i-umbrella"/></svg></div>
+            <div class="r-grid">
+              <div class="r-card"><svg aria-hidden="true"><use href="#i-plane"/></svg><div><b>38 planes</b><span>flew over your house</span></div></div>
+              <div class="r-card"><svg aria-hidden="true"><use href="#i-therm"/></svg><div><b>29°F low</b><span>at 5:40 AM. Frost!</span></div></div>
+              <div class="r-card"><svg aria-hidden="true"><use href="#i-dish"/></svg><div><b>1 Earth picture</b><span>painted in at 5:00 AM</span></div></div>
+              <div class="r-card"><svg aria-hidden="true"><use href="#i-wave"/></svg><div><b>960 miles</b><span>farthest AM station heard</span></div></div>
+              <div class="r-card"><svg aria-hidden="true"><use href="#i-msg"/></svg><div><b>2 messages</b><span>Dad: pancakes at 7:30</span></div></div>
+              <div class="r-card"><svg aria-hidden="true"><use href="#i-zap"/></svg><div><b>No lightning</b><span>within 25 miles</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="missions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The 12 missions</span>
+      <h2>Earn all 12 patches. Become Commander.</h2>
+      <p>Here's what comes in every box. Every 3 missions you earn a new rank. Tap any mission to see it on your screen.</p>
+    </div>
+    <div id="arcs"></div>
+  </div>
+</section>
+
+<section class="band" id="box1">
+  <div class="wrap inside">
+    <div>
+      <div class="section-head" style="margin-bottom:24px">
+        <span class="eyebrow">Mission 01</span>
+        <h2>What's in your first box</h2>
+      </div>
+      <div class="inside-art" id="box1art"></div>
+      <ul>
+        <li><span>Raspberry Pi 5 computer</span><span>the brain</span></li>
+        <li><span>7-inch touchscreen</span><span>your Command Center</span></li>
+        <li><span>Screen case and stand</span><span>holds the computer and screen</span></li>
+        <li><span>Mounting strips and cable ties</span><span>new modules mount on the back all year</span></li>
+        <li><span>Mini speaker</span><span>alarm, alerts, and radio</span></li>
+        <li><span>Memory card</span><span>your grown-up puts the software on it</span></li>
+        <li><span>Power supply</span><span>plugs into the wall</span></li>
+        <li><span>Mission patch</span><span>sew it on when it works</span></li>
+        <li><span>Mission book, printed at home</span><span>stars to color in, field notes</span></li>
+      </ul>
+    </div>
+    <div class="secret">
+      <span class="eyebrow" style="color:var(--glow)">Every box has one</span>
+      <h3>A secret unlock code</h3>
+      <p>Build the mission, then type the code from your card into Command Center. That's how it knows you earned the new power.</p>
+      <div class="code" aria-label="Example unlock code">SKY-0102-ALPHA</div>
+      <p>Example code. Your grown-up tucks yours into the box.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">By the end, you'll know</span>
+      <h2>Stuff most grown-ups don't know</h2>
+    </div>
+    <div class="skills">
+      <span class="skill">How radio waves travel</span>
+      <span class="skill">Why antennas are different sizes</span>
+      <span class="skill">How to build an antenna that points</span>
+      <span class="skill">How to track down a hidden signal</span>
+      <span class="skill">What MHz means</span>
+      <span class="skill">How AM and FM are different</span>
+      <span class="skill">How GPS finds you</span>
+      <span class="skill">How satellites orbit</span>
+      <span class="skill">How solar power works</span>
+      <span class="skill">How storms make lightning</span>
+      <span class="skill">How mesh networks pass messages</span>
+      <span class="skill">How encryption keeps messages secret</span>
+      <span class="skill">How to code your own tiles</span>
+      <span class="skill">How to talk on real ham radio</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bonus">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Bonus powers</span>
+      <h2>Your gear can do even more</h2>
+      <p>No extra parts. Once your gear is set up, Command Center keeps finding new things to do with it.</p>
+    </div>
+    <div class="free-powers">
+      <div class="p-card"><span class="tag">From Mission 3</span><h3>Make your own rules</h3><p>"If a jumbo jet flies over, beep twice." "If frost is coming tonight, text my messenger." Build rules from everything Command Center can sense, then write real code by Mission 12.</p></div>
+      <div class="p-card"><span class="tag">From Mission 7</span><h3>Storm and Blackout mode</h3><p>One tap: weather radio on the speaker, how close the lightning is, battery hours left, and where everyone's messenger is. Family phones at home can see it too.</p></div>
+      <div class="p-card"><span class="tag">From Mission 3</span><h3>Balloon chase</h3><p>When a weather-service balloon is coming down within 15 miles, Command Center shows where it should land. Go find it. You're allowed to keep it.</p></div>
+      <div class="p-card"><span class="tag">From Mission 5</span><h3>Signal map</h3><p>Ride your bike around with your messenger and paint a map of where your signal reaches. Do it again after the tree antenna goes up and watch it grow.</p></div>
+      <div class="p-card"><span class="tag">From Mission 1</span><h3>Morning briefing</h3><p>After the alarm, Command Center reads your overnight report out loud: planes, the low temperature, new messages, today's weather, and how to gear up before you head out.</p></div>
+      <div class="p-card"><span class="tag">All year</span><h3>Your logbook</h3><p>Rings fill up as you collect: moons spotted, space station sightings, AM stations from 25 states. Firsts and records pop up in your morning report: your first military plane, a balloon you found, the coldest night. Graph how far AM travels after sunset for a science fair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grownup" id="grownups">
+  <div class="wrap">
+    <div class="gz-head">
+      <span class="gz-badge">GROWN-UP ZONE</span>
+      <h2>For grown-ups</h2>
+      <p>Skywave isn't sold anywhere. It's a plan your family runs: you put each box together, and your kid builds what's in it. Designed for ages 12 and up.</p>
+    </div>
+    <div class="parents">
+      <div class="p-card"><h3>Safe, low-voltage parts, no roof work</h3><p>Everything runs on USB-C or a sealed battery pack. No soldering, no mains wiring. Antennas go on a ground stake in the yard, along a fence, or hang from a tree branch. Outdoor gear lives in a solar outpost box that talks to the house by radio, so no cables run into the house and there is no lightning path into a bedroom. Hoisting the Mission 8 tree antenna uses a throw line from the ground and needs a grown-up helper. Keep every antenna well away from power lines.</p></div>
+      <div class="p-card"><h3>Licensing, explained</h3><p>Listening needs no license, and the family messengers use the license-free 915 MHz band. Transmitting on ham bands needs an FCC Technician license; Mission 11 is a full study course with the exam session fee, and there's no minimum age to take it. When your kid passes, that's when to buy the handheld ham radio (about $120–170): a reward that never sits unused waiting for a license. Two things for grown-ups: the FCC charges a $35 license fee, and a license lists the holder's name and mailing address in a public database, so many families use a PO box.</p></div>
+      <div class="p-card"><h3>A screen that isn't for games</h3><p>Command Center shows live data only: weather, planes, messages, alerts, and radio. There are no games and no feeds. At night it's a dim bedside clock.</p></div>
+      <div class="p-card"><h3>Useful when the power goes out</h3><p>From Mission 7 it runs on solar and battery, the messengers work with no cell service, and in blackout mode Command Center listens to NOAA weather radio over the air. By the end of the year you have a working family emergency comms kit.</p></div>
+      <div class="p-card"><h3>Dressed for the weather</h3><p>The wake-up screen and Command Center's home screen show how to gear up today: a jacket, raincoat, or snow gear. It uses the forecast for your ZIP code, and your own backyard sensor from Mission 3. Tell it "runs cold" or "runs warm" and it adjusts.</p></div>
+      <div class="p-card"><h3>Share with science, only if you say so</h3><p>Later missions can send your kid's plane, weather, balloon and radio data to citizen-science networks, including the citizen weather network that feeds the National Weather Service. Nothing is shared until a grown-up turns on each network and confirms what it shows publicly, like your station's location. The kids' messenger locations are never shared.</p></div>
+    </div>
+
+    <h3 class="subhead">Why it doesn't end up in a basket</h3>
+    <div class="compare-scroll">
+      <table class="compare">
+        <thead><tr><th></th><th>A typical build box</th><th>Skywave</th></tr></thead>
+        <tbody>
+          <tr><td>Each month</td><td>A new standalone project</td><td>A new power for the same Command Center</td></tr>
+          <tr><td>Build time</td><td>About an hour</td><td>About an hour, plus an outdoor mission most months</td></tr>
+          <tr><td>A week later</td><td>Usually put away</td><td>Still running every day, and it's the alarm clock</td></tr>
+          <tr><td>Who uses it</td><td>Mostly the builder</td><td>The whole family: weather, messages, storm alerts, radio</td></tr>
+          <tr><td>After a year</td><td>A shelf of projects</td><td>An emergency radio kit and a path to a ham license</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">Do it yourself, twice</h3>
+    <div class="plans">
+      <div class="plan"><h3>You make the crate</h3><ul><li>Order each box's parts a few weeks ahead: the crate guide groups them into one order per store</li><li>Print the mission book and patch</li><li>Pack it, pick the day, hand it over</li></ul></div>
+      <div class="plan"><h3>Your kid builds what's in it</h3><ul><li>About an hour for most boxes</li><li>The outpost boxes (7–9) are weekend builds together</li><li>A new power lights up on the same Command Center</li></ul></div>
+      <div class="plan best"><h3>What it costs</h3><div class="amt"><!--YEAR--><small> a year</small></div><ul><li>Parts and shipping, bought one of each at US stores</li><li>Box 1, the Command Center: <!--BOX1--></li><li>The biggest, <!--BIGGEST--></li><li>A typical box after Box 1: about <!--TYPICAL--></li><li>Not counted: the reward for passing the license exam, a handheld ham radio (about $120–170)</li><li>Go faster or slower: nothing is bought before the box that needs it</li></ul></div>
+    </div>
+    <p class="addons"><b>Everything you need is in the <a href="crate.html">crate guide</a>:</b> each box's shopping list by store, how early to order, the optional extras, and where to save. The software, the lists and the mission books are free and <a href="https://github.com/brookr/skywave">open source</a>, so other families can run Skywave and help improve it.</p>
+
+    <h3 class="subhead">Questions</h3>
+    <div class="faq">
+      <details><summary>Do we need a computer to set it up?</summary><p>Only once, for about 20 minutes: a grown-up puts Raspberry Pi OS on its memory card with Raspberry Pi Imager on any computer, then adds Skywave's software (its one-line installer is still being built). After that, Command Center is the computer: connect to Wi-Fi from the touchscreen and go.</p></details>
+      <details><summary>Can a 12-year-old really build it alone?</summary><p>Most builds, yes. They use snap-together cases, screw terminals, pre-stripped cable, and pictures for every step, and most take about an hour. A grown-up checks battery leads with a multimeter before they go in, and a few parts are still being tested together, so try those first. The outpost missions (7–9) are weekend builds with a grown-up: 12 V wiring, a fence-post mount, hoisting the tree antenna, and aiming the dish. A grown-up also goes along to the license exam.</p></details>
+      <details><summary>Do all 12 powers really run at the same time?</summary><p>Almost. One receiver stick tunes one slice of the dial at a time, so Command Center ends up with five, and two of them share time. Stick 1 (Mission 2) stays on planes and switches to FM when you want music. Stick 2 (Mission 3) listens to the weather sensor and checks NOAA weather radio for alerts. Stick 3 (Mission 6) hears AM and shortwave on the window loop. Stick 4 (Mission 9) lives in the outpost and catches pictures of Earth. Stick 5 (Mission 11) listens to the local ham band full time.</p></details>
+      <details><summary>Does it remember what happened?</summary><p>Every mission keeps a running history: planes per day, a temperature graph, a satellite picture gallery, a night listening logbook, a map of local hams, and an overnight lightning chart. When the alarm goes off, Command Center shows the overnight report.</p></details>
+      <details><summary>Does it play regular radio?</summary><p>Yes. From Mission 2 it's an FM radio, and Mission 6's loop antenna adds AM and shortwave, including far-away stations at night.</p></details>
+      <details><summary>Can Command Center see where the messenger is?</summary><p>From Mission 5, yes. In Mission 4, kids switch their messengers off the public channel onto a private, encrypted family channel. From Mission 5, the messenger sends its exact GPS position every few minutes over that family channel, so only your own radios can see it. Nobody else nearby can.</p></details>
+      <details><summary>Can the rest of the family join the secret channel?</summary><p>Yes, three ways. <b>At home:</b> any phone on your Wi-Fi opens Command Center's Family Chat page and sends messages through the base radio. No app, nothing to buy. <b>Away from home:</b> the same page works over a private link that Command Center opens from the inside, so you don't change anything on your router. It uses Tailscale's free personal plan, which covers up to 6 people. <b>On the mesh, even with no cell service:</b> pair a phone with a card-sized pocket radio (about $40) over Bluetooth using the free Meshtastic app, and that person is a full member of the channel wherever the radios can reach each other. Messages hop from radio to radio, and they stay scrambled with your family's key the whole way, so radios that pass them along can't read them.</p></details>
+      <details><summary>Isn't it just plugging in a stick?</summary><p>No. The antenna is the build. Every antenna is sized to its radio wave, so kids measure, trim, and assemble their own: a plane antenna, a weather mast, a window loop, a tree antenna, a satellite dish, and a tape-measure antenna they can point. Other months wire up a module for Command Center or build something to take outside.</p></details>
+      <details><summary>Does the outpost need Wi-Fi in the yard?</summary><p>No. The outpost talks to Command Center over LoRa radio, the same as the messengers. Command Center wakes it up, it catches a picture, sends it home a little at a time, and goes back to sleep. Pictures arrive a few times a day and paint in block by block. For setup, a phone joins the outpost's own hotspot to see a signal meter while aiming the dish.</p></details>
+      <details><summary>Will the solar outpost work through a freezing winter?</summary><p>Yes. Mission 7 uses a sealed lead-acid (AGM) battery that charges fine below freezing, and in deep winter the outpost switches to a few pictures a day to save power. Three optional extras: an extra AGM battery for longer blackouts, a lighter lithium battery for families with mild winters, and an indoor backup battery that stays on a wall charger next to Command Center, ready when the power goes out. In a long outage the backup can charge from the solar kit too.</p></details>
+      <details><summary>Can we launch our own weather balloon?</summary><p>With a few extra parts after Mission 12, yes: a small weather balloon, a parachute and party-store helium. Your Fox Hunt tracker rides a small weather balloon to about 75,000 feet while Command Center follows it, then it parachutes down, often 20–90 miles away. Drive out with the messengers and use the hotter/colder signal to find it. The tracker is far under the FAA's 4 lb small-payload limit. Florida and Virginia ban this kind of release, and several other states limit it, so check your state first. Launch at least 5 miles from airports, in light wind, and pick up every piece.</p></details>
+      <details><summary>How does it know where we live?</summary><p>During setup, a grown-up types in your ZIP code. That's precise enough for sunrise times, planets and space station passes, which Command Center works out by itself. To get your weather forecast, it tells the National Weather Service a rough spot, rounded to about a kilometer, and nothing else. Your ZIP code stays on Command Center. Sharing plane data later needs the antenna's exact spot, which a grown-up can add then.</p></details>
+      <details><summary>What can Command Center do in the first month?</summary><p>It tracks the sky over your house: moon phases (tap for a calendar with a sparkle on the best nights: clear, with little moonlight), planets up tonight, when the space station flies over, meteor showers, eclipses and rocket launches, NASA's picture of the day, and aurora chances. On clear nights it tells you what to look for. Most of it is calculated on Command Center itself, so it keeps working without internet.</p></details>
+      <details><summary>What if we skip a month, or want to go faster?</summary><p>Either is fine. Command Center keeps every power it has, and nothing is bought until the box that needs it. Going faster, order two boxes at once and save a round of shipping. Keep the order, though: later missions use earlier gear.</p></details>
+      <details><summary>Where do we buy everything?</summary><p>The <a href="crate.html">crate guide</a> lists each box's parts by store, with links and prices checked at the store, and says how early to order. Most come from a handful of US stores; the radio parts for Missions 4, 5 and 8 come from RAK Wireless, which ships from China in about three weeks, or from Rokland in the US for a little more.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow">Mission 01 is ready</span>
+    <h2>The sky is full of signals. Go catch them.</h2>
+    <p>Build Command Center. Unlock 12 powers. Earn your call sign.</p>
+    <a class="btn" href="crate.html">Grown-ups: start with Box 1</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p>Skywave is a family project, not a product: nothing here is for sale. The parts are real and off the shelf, and the crate guide lists where to buy them. Pictures are illustrations, and screens show example data.</p></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-labelledby="fsName">
+  <div class="case">
+    <div class="scr-fit">
+      <div class="scr app">
+        <div class="app-bar"><button class="app-back" type="button" id="fsBack">◀ Command Center</button><span id="fsMeta">MISSION 02</span></div>
+        <div class="app-title"><span id="fsIcon"></span><h3 id="fsName">Plane Spotter</h3></div>
+        <div class="app-main">
+          <div class="panel app-visual" id="fsVisual"></div>
+          <div class="app-side">
+            <div class="stats3" id="fsStats"></div>
+            <div class="panel" id="fsListPanel"><span class="list-title" id="fsListTitle">LIVE</span><ul class="app-list" id="fsList"></ul></div>
+          </div>
+        </div>
+        <div class="panel app-hist" id="fsHistPanel"><span class="list-title" id="fsHistTitle">HISTORY</span><div id="fsHist"></div></div>
+        <div class="scr-pop" id="fsPop" hidden><div class="pop-bar"><span id="fsPopTitle"></span><button type="button" class="pop-close" id="fsPopClose">Close ✕</button></div><div id="fsPopBody" style="display:grid;min-height:0"></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="fs-note">Example screen, shown at the touchscreen's real shape. Tap outside or press Esc to go back.</p>
+</div>
+
+<script>
+/* ---- box illustrations: viewBox 240x140, flat style ---- */
+const K = 'stroke="#10213A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+const shadow = (cx, cy, rx) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="5" fill="#10213A" opacity=".12"/>`;
+const stick = (x, y) => `${shadow(x + 22, y + 16, 22)}<rect x="${x}" y="${y}" width="40" height="14" rx="4" fill="#C9D3DE" ${K}/><rect x="${x}" y="${y}" width="8" height="14" rx="3" fill="#10213A"/><rect x="${x + 40}" y="${y + 3}" width="9" height="8" rx="1" fill="#E5EAF0" ${K}/>`;
+const ART = {
+  1: `${shadow(80,124,64)}${shadow(190,124,36)}
+      <rect x="16" y="14" width="128" height="90" rx="12" fill="#F2581B" ${K}/>
+      <rect x="25" y="23" width="110" height="66" rx="4" fill="#0A1A2C"/>
+      <text x="80" y="66" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="30" fill="#C0392B">6:50</text>
+      <text x="80" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="7" fill="#8B3A3A">ALARM 7:00</text>
+      <rect x="66" y="104" width="28" height="18" fill="#B93E0C" ${K}/>
+      <circle cx="196" cy="34" r="22" fill="#10213A" ${K}/><circle cx="196" cy="34" r="13" fill="#2B3E5A"/>
+      ${[[-5,-5],[0,-5],[5,-5],[-5,0],[0,0],[5,0],[-5,5],[0,5],[5,5]].map(([x,y])=>`<circle cx="${196+x}" cy="${34+y}" r="1.4" fill="#8FA6C3"/>`).join("")}
+      <rect x="154" y="72" width="72" height="46" rx="5" fill="#2E8B57" ${K}/>
+      <rect x="172" y="86" width="18" height="18" rx="2" fill="#1E2A36"/>
+      <rect x="196" y="88" width="10" height="12" rx="1" fill="#C9A94A"/>
+      ${Array.from({length:12},(_,i)=>`<circle cx="${160+i*5}" cy="78" r="1.4" fill="#FFC23C"/>`).join("")}
+      <rect x="218" y="80" width="12" height="10" rx="1" fill="#C9D3DE" ${K}/><rect x="218" y="96" width="12" height="10" rx="1" fill="#C9D3DE" ${K}/>`,
+  2: `${shadow(186,130,26)}
+      <g transform="translate(14 4) rotate(40 12 12) scale(1.5)"><path fill="#3B6FD9" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></g>
+      <path d="M58 30 q8 8 0 16 M66 24 q14 14 0 28" fill="none" stroke="#3B6FD9" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="182" y="10" width="8" height="110" rx="3" fill="#10213A"/>
+      ${[0,1,2,3,4,5].map(i=>`<rect x="181" y="${12+i*18}" width="10" height="16" rx="2" fill="${i%2?'#8FA6C3':'#C87533'}" ${K}/>`).join("")}
+      <path d="M186 120 C 186 132, 150 134, 130 124" fill="none" stroke="#10213A" stroke-width="3"/>
+      ${stick(82, 116)}
+      <rect x="12" y="86" width="150" height="16" rx="2" fill="#FFC23C" ${K}/>
+      ${Array.from({length:15},(_,i)=>`<path d="M${20+i*10} 86 v${i%5?5:9}" stroke="#10213A" stroke-width="1.5"/>`).join("")}
+      <text x="88" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9" fill="#10213A">CUT AT 6.9 cm</text>
+      <path d="M216 34 l-10 10 M224 50 l-14 6 M218 70 l-12 -2" stroke="#F2581B" stroke-width="2.5" stroke-linecap="round"/>`,
+  3: `${shadow(70,130,30)}${shadow(184,112,46)}
+      ${[26,40,54,68].map(y=>`<ellipse cx="70" cy="${y}" rx="34" ry="8" fill="#FFFFFF" ${K}/>`).join("")}
+      <rect x="62" y="74" width="16" height="10" fill="#E8EDF3" ${K}/>
+      <rect x="66" y="84" width="8" height="44" fill="#8A99AE" ${K}/>
+      <path d="M112 48 q8 8 0 16 M120 42 q14 14 0 28" fill="none" stroke="#E0892B" stroke-width="3" stroke-linecap="round"/>
+      <rect x="142" y="40" width="84" height="66" rx="10" fill="#FFFFFF" ${K}/>
+      <text x="184" y="80" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="28" fill="#10213A">38°</text>
+      <rect x="156" y="88" width="56" height="8" rx="4" fill="#FFE2B8"/><rect x="156" y="88" width="30" height="8" rx="4" fill="#E0892B"/>
+      <circle cx="160" cy="54" r="6" fill="#FFC23C"/>
+      ${stick(106, 112)}
+      <rect x="196" y="48" width="22" height="12" rx="2" fill="#E5552F"/><text x="207" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="7" fill="#fff">ALERT</text>`,
+  4: `${shadow(70,124,36)}${shadow(176,120,44)}
+      <rect x="84" y="10" width="9" height="26" rx="4" fill="#10213A"/>
+      <rect x="40" y="30" width="60" height="90" rx="14" fill="#C8406A" ${K}/>
+      <rect x="50" y="42" width="40" height="32" rx="4" fill="#0A1A2C"/>
+      <rect x="55" y="48" width="26" height="4" rx="2" fill="#3FE0C5"/><rect x="55" y="56" width="18" height="4" rx="2" fill="#3FE0C5"/><rect x="55" y="64" width="22" height="4" rx="2" fill="#FFC23C"/>
+      <circle cx="70" cy="96" r="9" fill="#FFFFFF" ${K}/>
+      <path d="M112 30 h40 a8 8 0 0 1 8 8 v16 a8 8 0 0 1 -8 8 h-26 l-10 9 v-9 h-4 a8 8 0 0 1 -8 -8 v-16 a8 8 0 0 1 8 -8z" fill="#FFFFFF" ${K}/>
+      <text x="132" y="51" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="13" fill="#10213A">Hi!</text>
+      <rect x="140" y="80" width="72" height="38" rx="4" fill="#1F6FB2" ${K}/>
+      <rect x="152" y="90" width="18" height="18" rx="2" fill="#1E2A36"/>
+      ${Array.from({length:8},(_,i)=>`<circle cx="${178+i*4}" cy="112" r="1.3" fill="#FFC23C"/>`).join("")}
+      <path d="M206 80 V 20" stroke="#10213A" stroke-width="6" stroke-linecap="round"/>`,
+  5: `${shadow(82,122,58)}${shadow(182,122,32)}
+      <g transform="rotate(-5 80 70)">
+        <rect x="24" y="26" width="112" height="84" rx="4" fill="#F3E3B5" ${K}/>
+        <path d="M40 92 C 60 60, 80 100, 100 64 S 120 50, 118 44" fill="none" stroke="#B0462E" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <path d="M112 38 l10 10 M122 38 l-10 10" stroke="#E5552F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M34 40 q10 6 20 0 M60 104 q12 -6 24 0" fill="none" stroke="#7FA36A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <rect x="150" y="28" width="48" height="68" rx="11" fill="#6C4BD1" ${K}/>
+      <path d="M174 42 c-7 0-10 5-10 10 0 7 10 16 10 16s10-9 10-16c0-5-3-10-10-10z" fill="#FFFFFF"/>
+      <circle cx="174" cy="52" r="3.5" fill="#6C4BD1"/>
+      <rect x="162" y="80" width="24" height="7" rx="3.5" fill="#3FE0C5"/>
+      <path d="M190 96 v8" stroke="#10213A" stroke-width="3"/>
+      <rect x="146" y="102" width="88" height="26" rx="4" fill="#2A3446" ${K}/>
+      ${Array.from({length:27},(_,i)=>`<rect x="${151+(i%9)*9}" y="${106+Math.floor(i/9)*7}" width="7" height="5" rx="1" fill="#8FA6C3"/>`).join("")}
+      <g transform="translate(200 6)"><rect x="8" y="6" width="10" height="8" fill="#C9D3DE" ${K}/><rect x="-6" y="7" width="12" height="6" fill="#1E4E8C"/><rect x="20" y="7" width="12" height="6" fill="#1E4E8C"/></g>`,
+  7: `${shadow(76,122,56)}${shadow(186,126,40)}
+      <path d="M20 44 L 118 30 L 130 104 L 32 116 Z" fill="#1E4E8C" ${K}/>
+      <path d="M44 41 L56 113 M69 37 L81 110 M94 34 L106 107 M24 68 L122 54 M28 92 L126 79" stroke="#6E9BD6" stroke-width="1.6"/>
+      <path d="M130 98 C 150 110, 140 120, 152 114" fill="none" stroke="#10213A" stroke-width="3"/>
+      <rect x="152" y="84" width="54" height="40" rx="6" fill="#2A3446" ${K}/>
+      ${[0,1,2,3].map(i=>`<rect x="${160+i*11}" y="96" width="8" height="16" rx="1.5" fill="${i<3?'#3FE0C5':'#4F6A88'}"/>`).join("")}
+      <rect x="146" y="18" width="80" height="54" rx="6" fill="#F2581B" ${K}/>
+      <rect x="154" y="26" width="64" height="26" rx="3" fill="#0A1A2C"/>
+      <text x="186" y="45" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="17" fill="#3FE0C5">9.4 W</text>
+      ${[0,1,2,3].map(i=>`<circle cx="${160+i*8}" cy="62" r="2.6" fill="#C9A94A" ${K}/>`).join("")}
+      <path d="M200 58 h18 M200 64 h12" stroke="#10213A" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="40" cy="16" r="9" fill="#FFC23C"/>`,
+  9: `<rect x="0" y="122" width="240" height="18" fill="#CFE0C2"/>
+      <g transform="translate(168 10)"><rect x="18" y="6" width="22" height="16" rx="2" fill="#C9D3DE" ${K}/><rect x="-6" y="9" width="22" height="10" fill="#1E4E8C" ${K}/><rect x="42" y="9" width="22" height="10" fill="#1E4E8C" ${K}/></g>
+      <path d="M180 40 L 84 70" stroke="#2B8FD0" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+      <rect x="20" y="96" width="100" height="8" fill="#B98A57" ${K}/><rect x="62" y="80" width="12" height="52" fill="#8B5A2B" ${K}/>
+      <g transform="rotate(-28 68 58)">
+        <rect x="34" y="34" width="68" height="46" rx="5" fill="#E8EDF3" fill-opacity=".35" stroke="#10213A" stroke-width="2.5"/>
+        ${[0,1,2,3,4,5].map(i=>`<path d="M${43+i*10} 34 v46" stroke="#6F86A6" stroke-width="2"/>`).join("")}
+        ${[0,1,2].map(i=>`<path d="M34 ${46+i*11} h68" stroke="#6F86A6" stroke-width="1.6"/>`).join("")}
+        <path d="M68 57 V 16" stroke="#10213A" stroke-width="2.5"/><rect x="62" y="9" width="12" height="9" rx="2" fill="#F2581B" ${K}/>
+      </g>
+      <rect x="76" y="100" width="16" height="12" rx="2" fill="#FFFFFF" ${K}/>
+      <rect x="148" y="62" width="76" height="50" rx="4" fill="#2B8FD0" ${K}/>
+      <ellipse cx="172" cy="78" rx="16" ry="6" fill="#FFFFFF" opacity=".9"/><ellipse cx="200" cy="92" rx="18" ry="6" fill="#FFFFFF" opacity=".85"/>
+      <path d="M150 72 q20 10 30 -4 M190 108 q10 -10 30 -6" fill="none" stroke="#7FA36A" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      ${stick(96, 108)}`,
+  6: `<rect x="0" y="0" width="240" height="140" fill="#1B2A55" opacity=".9"/>
+      <path d="M0 22 q30 -10 60 0 t60 0 t60 0 t60 0 V 0 H0z" fill="#6C4BD1" opacity=".55"/>
+      ${[[150,40],[200,52],[226,30],[176,20],[132,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join("")}
+      <path d="M150 112 Q 186 0 222 112" fill="none" stroke="#FFC23C" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <path d="M212 116 v-16 l12 -10 12 10 v16z" fill="#FFFFFF" ${K}/>
+      <rect x="20" y="28" width="96" height="98" rx="4" fill="#2C4A7A" stroke="#E8EDF3" stroke-width="5"/>
+      <path d="M68 28 V126 M20 77 H116" stroke="#E8EDF3" stroke-width="3"/>
+      <path d="M68 30 V 42" stroke="#10213A" stroke-width="2"/>
+      <circle cx="68" cy="72" r="30" fill="none" stroke="#FFC23C" stroke-width="5"/>
+      <rect x="60" y="98" width="16" height="12" rx="2" fill="#10213A"/>
+      <path d="M68 110 V 124" stroke="#10213A" stroke-width="2.5"/>`,
+  10: `${shadow(70,126,46)}${shadow(184,128,24)}
+      <rect x="30" y="72" width="82" height="50" rx="5" fill="#7A3FB8" ${K}/>
+      <rect x="44" y="86" width="20" height="20" rx="2" fill="#1E2A36"/>
+      <rect x="74" y="84" width="26" height="12" rx="3" fill="#C9A94A"/>
+      ${[0,1,2,3,4].map(i=>`<path d="M${77+i*5} 84 v12" stroke="#8A6A1E" stroke-width="1.2"/>`).join("")}
+      ${Array.from({length:7},(_,i)=>`<circle cx="${44+i*9}" cy="116" r="1.5" fill="#FFC23C"/>`).join("")}
+      <circle cx="160" cy="40" r="18" fill="#8A99AE"/><circle cx="184" cy="30" r="22" fill="#8A99AE"/><circle cx="208" cy="42" r="16" fill="#8A99AE"/><rect x="150" y="40" width="68" height="18" rx="9" fill="#8A99AE"/>
+      <path d="M184 56 L170 86 L184 86 L174 120 L204 78 L188 78 L198 56 Z" fill="#FFC23C" ${K}/>
+      <path d="M124 70 q8 8 0 16 M132 64 q14 14 0 28" fill="none" stroke="#7A3FB8" stroke-width="3" stroke-linecap="round"/>`,
+  8: `<rect x="0" y="124" width="240" height="16" fill="#CFE0C2"/>
+      <rect x="40" y="40" width="16" height="88" fill="#8B5A2B" ${K}/>
+      <circle cx="48" cy="34" r="30" fill="#4E9A52" ${K}/><circle cx="82" cy="40" r="24" fill="#4E9A52" ${K}/><circle cx="22" cy="50" r="18" fill="#4E9A52"/>
+      <path d="M56 62 L 128 44" stroke="#8B5A2B" stroke-width="6" stroke-linecap="round"/>
+      <rect x="113" y="14" width="6" height="32" rx="3" fill="#F3F6FA" ${K}/>
+      <path d="M126 20 q8 8 0 16 M134 14 q14 14 0 28" fill="none" stroke="#5560C9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M116 46 C 126 84, 150 96, 170 96" fill="none" stroke="#10213A" stroke-width="2"/>
+      <rect x="186" y="100" width="10" height="28" fill="#8B5A2B" ${K}/>
+      <path d="M158 64 L 214 54 L 218 70 L 162 80 Z" fill="#1E4E8C" ${K}/>
+      <path d="M172 62 L176 78 M186 59 L190 75 M200 57 L204 72" stroke="#6E9BD6" stroke-width="1.4"/>
+      <rect x="166" y="84" width="48" height="30" rx="4" fill="#FFFFFF" ${K}/>
+      <circle cx="178" cy="99" r="3" fill="#3FE0C5"/><circle cx="188" cy="99" r="3" fill="#FFC23C"/><circle cx="198" cy="99" r="3" fill="#3FE0C5"/>`,
+  11: `${shadow(64,128,44)}${shadow(186,124,42)}
+      <rect x="24" y="28" width="80" height="98" rx="4" fill="#B0462E" ${K}/>
+      <rect x="24" y="28" width="12" height="98" fill="#8E3522"/>
+      <rect x="46" y="46" width="46" height="6" rx="3" fill="#FFFFFF"/><rect x="46" y="58" width="34" height="5" rx="2.5" fill="#FFD9CC"/>
+      <path d="M58 82 a10 10 0 1 1 10 10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <path d="M126 62 L 232 62" stroke="#E8EDF3" stroke-width="7" stroke-linecap="round"/>
+      <path d="M126 62 L 232 62" fill="none" stroke="#10213A" stroke-width="1.5"/>
+      ${[[140,28],[180,25],[216,22]].map(([x,h])=>`<rect x="${x-3}" y="${62-h}" width="6" height="${h*2}" rx="2" fill="#FFC23C" ${K}/>`).join("")}
+      <path d="M160 64 v30" stroke="#E8EDF3" stroke-width="8" stroke-linecap="round"/><path d="M160 64 v30" stroke="#10213A" stroke-width="1.5"/>
+      ${stick(146, 104)}
+      <g transform="rotate(-8 128 112)"><rect x="110" y="96" width="34" height="24" rx="3" fill="#FFFFFF" ${K}/><rect x="115" y="103" width="22" height="3" rx="1.5" fill="#B9D4FF"/><rect x="115" y="110" width="16" height="3" rx="1.5" fill="#B9D4FF"/></g>`,
+  12: `<rect x="0" y="118" width="240" height="22" fill="#CFE0C2"/>
+      <circle cx="186" cy="102" r="26" fill="#4E9A52" ${K}/><circle cx="214" cy="110" r="18" fill="#4E9A52" ${K}/><circle cx="162" cy="112" r="14" fill="#4E9A52"/>
+      <rect x="180" y="104" width="24" height="16" rx="3" fill="#F2581B" ${K}/>
+      <rect x="198" y="88" width="3" height="18" rx="1.5" fill="#10213A"/>
+      <path d="M212 76 q8 -8 16 0 M206 66 q14 -14 28 0" fill="none" stroke="#F2581B" stroke-width="2.5" stroke-linecap="round"/>
+      ${shadow(70,128,32)}
+      <rect x="40" y="24" width="60" height="98" rx="14" fill="#C8406A" ${K}/>
+      <rect x="84" y="6" width="8" height="22" rx="4" fill="#10213A"/>
+      <rect x="49" y="36" width="42" height="46" rx="4" fill="#0A1A2C"/>
+      <text x="70" y="54" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="13" fill="#FF6A3D">HOT!</text>
+      ${[0,1,2,3,4].map(i=>`<rect x="${54+i*7}" y="${74-i*4}" width="5" height="${4+i*4}" rx="1" fill="${i<4?'#3FE0C5':'#4F6A88'}"/>`).join("")}
+      <circle cx="70" cy="100" r="9" fill="#FFFFFF" ${K}/>
+      <path d="M108 78 h56" stroke="#10213A" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+      <path d="M158 72 l8 6 -8 6" fill="none" stroke="#10213A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`
+};
+const artSvg = (n, color) => `<svg viewBox="0 0 240 140" role="img" aria-label="Illustration of what's in mission ${n}"><rect width="240" height="140" fill="${color}" opacity=".14"/>${ART[n]}</svg>`;
+
+const POWERS = /*POWERS*/[];
+
+const ARCS = [
+  { rank: "Cadet", title: "Listen", sub: "Missions 1–3 · hear the invisible signals all around you", range: [1, 3] },
+  { rank: "Operator", title: "Talk and explore", sub: "Missions 4–6 · send messages, explore, and hear the world at night", range: [4, 6] },
+  { rank: "Ranger", title: "Outpost", sub: "Missions 7–9 · solar power, a backyard outpost, and pictures from space", range: [7, 9] },
+  { rank: "Commander", title: "Go pro", sub: "Missions 10–12 · storms, call sign, and fox hunt", range: [10, 12] }
+];
+const rankFor = m => ARCS.find(a => m >= a.range[0] && m <= a.range[1]).rank;
+const pad = n => String(n).padStart(2, "0");
+const icon = id => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- scale every 800x480 screen to its frame ---- */
+const fitScreens = () => document.querySelectorAll(".scr-fit").forEach(el => { if (el.clientWidth) el.style.setProperty("--s", el.clientWidth / 800); });
+if ("ResizeObserver" in window) { const ro = new ResizeObserver(fitScreens); document.querySelectorAll(".scr-fit").forEach(el => ro.observe(el)); }
+addEventListener("resize", fitScreens);
+
+const toast = document.getElementById("toast");
+let tt;
+function say(msg, ms) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), ms || 3000); }
+
+const tilesEl = document.getElementById("tiles");
+const slider = document.getElementById("month");
+const nextBtn = document.getElementById("next");
+let current = 5;
+
+function setMonth(m, animate) {
+  const prev = current;
+  current = m;
+  slider.value = m;
+  tilesEl.innerHTML = POWERS.map(p => {
+    const on = p.n <= m;
+    const cls = "tile" + (on ? "" : " locked") + (animate && p.n === m && m > prev ? " fresh" : "");
+    return `<button type="button" class="${cls}" data-n="${p.n}" title="${on ? "Open " + p.name + " full screen" : "Locked until mission " + p.n}">${icon(on ? p.icon : "lock")}<span>${on ? p.name : pad(p.n)}</span></button>`;
+  }).join("");
+  const p = POWERS[m - 1];
+  document.getElementById("fName").textContent = p.name;
+  document.getElementById("fVal").textContent = p.val;
+  document.getElementById("monthLabel").textContent = "MONTH " + m;
+  document.getElementById("powerCount").textContent = "POWERS " + m + "/12";
+  document.getElementById("rank").textContent = "RANK: " + rankFor(m).toUpperCase();
+  document.querySelectorAll("#leds i").forEach((led, i) => led.classList.toggle("on", m >= i * 3 + 1));
+  document.querySelectorAll(".box").forEach(b => b.classList.toggle("active", +b.dataset.n === m));
+  const hint = document.getElementById("hint");
+  if (m === 12) { hint.textContent = "All 12 powers unlocked. You're a Commander! Tap any tile to open it."; nextBtn.textContent = "Start over"; }
+  else { hint.textContent = "Tap any lit tile to open it full screen. Next up: " + POWERS[m].name + "."; nextBtn.textContent = "Open next box"; }
+  if (animate) { const f = document.getElementById("feature"); f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash"); }
+}
+
+const starSvg = '<svg class="lv-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.8 3.2 1.3-6.5-4.9-4.5 6.6-.8z" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+document.getElementById("arcs").innerHTML = ARCS.map(a => `
+  <div class="arc">
+    <div class="arc-head"><span class="rank-pill">RANK: ${a.rank.toUpperCase()}</span><h3>${a.title}</h3><span class="sub">${a.sub}</span></div>
+    <div class="boxes">
+      ${POWERS.filter(p => p.n >= a.range[0] && p.n <= a.range[1]).map(p => `
+        <button class="box" type="button" data-n="${p.n}">
+          <div class="art">${artSvg(p.n, p.color)}${p.bonus ? `<span class="bonus">${p.bonus}</span>` : ""}</div>
+          <div class="box-body">
+            <div class="box-top">
+              <span class="patch" style="--pc:${p.color}">${icon(p.icon)}</span>
+              <span class="box-id"><span class="box-no">MISSION ${pad(p.n)}</span><h4>${p.name}</h4></span>
+            </div>
+            <p class="doit">${p.doit}</p>
+            <div class="build">${icon("wrench")}<span><b>${p.label || "Build time: about " + p.mins + " min"}</b>${p.build}</span></div>
+            ${p.levels && p.levels.length ? `<ol class="lv3" aria-label="Three levels">${p.levels.map(l => `<li>${starSvg}<span><b>${l.name}</b> ${l.summary}</span></li>`).join("")}</ol>` : ""}
+            <div class="inbox"><span class="inbox-label">In the box</span><div class="inbox-items">${p.items.map(i => `<span>${i}</span>`).join("")}</div></div>
+            <p class="fact">${p.fact}</p>
+            <div class="box-foot"><span>${p.freq}</span><span>Tap to see it on screen</span></div>
+          </div>
+        </button>`).join("")}
+    </div>
+  </div>`).join("");
+document.getElementById("box1art").innerHTML = artSvg(1, POWERS[0].color);
+
+document.querySelectorAll(".box").forEach(b => b.addEventListener("click", () => {
+  setMonth(+b.dataset.n, true);
+  document.querySelector(".station").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+}));
+slider.addEventListener("input", () => setMonth(+slider.value, true));
+nextBtn.addEventListener("click", () => setMonth(current === 12 ? 1 : current + 1, true));
+
+function tick() {
+  document.getElementById("clock").textContent = "COMMAND CENTER · " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+tick(); setInterval(tick, 15000);
+
+
+
+/* ---- full-screen mission apps (example data) ---- */
+const WEEK = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
+/* Each mission's full-screen app, with example data. Every number is something the mission's own hardware (or a
+   labelled internet feed) can really produce: see docs/mission-screens.md. Daily charts open a five-week
+   calendar (3 weeks back, this week, next week) where future days take a prediction. */
+const DAYS7 = ["SUN","MON","TUE","WED","THU","FRI","TODAY"];
+const PLANES = [
+  ["SWA 1423", "Boeing 737", "34,000", "520", "31", "NE, low", "Probably Kansas City → Denver", 4],
+  ["N2341K", "Cessna 172", "2,500", "110", "4", "S, halfway up", "Private: no route", 5],
+  ["RCH 412", "C-17 (military)", "24,000", "430", "58", "E, low", "Military: no route", 2],
+  ["UPS 2891", "Boeing 767 cargo", "18,500", "390", "22", "SE, low", "Cargo: route unknown", 3],
+  ["DL 881", "Airbus A321", "12,500", "300", "9", "W, low · landing", "Probably Atlanta → Kansas City", 4],
+  ["SKW 2214", "Embraer 175", "21,000", "410", "17", "NE, low", "Probably Kansas City → Chicago", 3],
+  ["N911KC", "Helicopter", "1,200", "95", "3", "N, halfway up", "Medical: no route", 5],
+  ["UA 1777", "Boeing 737", "38,000", "540", "64", "SW, very low", "Probably Chicago → San Francisco", 2],
+  ["AAL 330", "Boeing 737", "29,000", "500", "44", "NW, low", "Probably Dallas → Kansas City", 2],
+  ["FDX 3622", "Boeing 777 cargo", "36,000", "560", "88", "E, very low", "Cargo: route unknown", 1],
+  ["N455SP", "Piper PA-28", "4,500", "120", "12", "SE, low", "Private: no route", 3],
+  ["WN 2110", "Boeing 737", "33,000", "510", "71", "S, very low", "Probably Kansas City → Phoenix", 1],
+  ["N88QD", "Drone survey", "400", "30", "2", "NW, low", "Not shown on the map", 5],
+  ["AC 541", "Airbus A220", "31,000", "505", "96", "N, very low", "Probably Denver → Toronto", 1]
+];
+const bars = n => "▮".repeat(n) + "▯".repeat(5 - n);
+/* a gentle, repeatable wobble for example data */
+const wob = (i, a) => Math.round(Math.sin(i * 2.3) * a + Math.cos(i * 1.1) * a / 2);
+/* buckets: [words, lowest, highest]. Together they cover every value, with no gaps. A past prediction is marked
+   right or wrong from the day's real value, never by hand. */
+const CAL = {
+  2: { title: "PLANES PER DAY", fmt: v => `${v}`, value: i => [190, 215, 205, 210, 230, 250, 185][i % 7] + wob(i, 14),
+       buckets: [["Fewer than 190", -Infinity, 189], ["190 to 220", 190, 220], ["221 to 250", 221, 250], ["251 or more", 251, Infinity]],
+       rival: wd => `Command Center guesses ${[190, 215, 205, 210, 230, 250, 185][wd]} (its average for that weekday)`, guessed: { 15: 1, 19: 2, 24: 2 } },
+  3: { title: "YARD HIGH / LOW", fmt: v => `${v[0]}° / ${v[1]}°`, value: i => [46 + wob(i, 4), 32 + wob(i + 3, 3)], judged: v => v[1],
+       buckets: [["Below 28°", -Infinity, 27], ["28° to 31°", 28, 31], ["32° to 35°", 32, 35], ["36° or above", 36, Infinity]],
+       rival: (wd, d) => d < 3 ? `The forecast says ${[30, 33, 31][d]}° for the low` : "No forecast that far ahead yet: it's your call",
+       guessed: { 20: 2, 25: 1 }, what: "the low" },
+  6: { title: "AM STATIONS AT 9 PM", fmt: v => `${v}`, value: i => 27 + wob(i, 4),
+       buckets: [["Fewer than 24", -Infinity, 23], ["24 to 28", 24, 28], ["29 to 32", 29, 32], ["33 or more", 33, Infinity]],
+       rival: () => "Command Center guesses 28 (your average night)", guessed: { 22: 3 } },
+  7: { title: "SUN HARVEST, WATT-HOURS", fmt: v => `${v}`, value: i => Math.max(4, 30 + wob(i, 14)),
+       buckets: [["Under 15 Wh", -Infinity, 14], ["15 to 29", 15, 29], ["30 to 44", 30, 44], ["45 or more", 45, Infinity]],
+       rival: (wd, d) => d < 3 ? `Cloudy forecast: Command Center guesses ${[12, 18, 31][d]} Wh` : "No cloud forecast that far ahead yet",
+       guessed: { 18: 0, 23: 2, 26: 1 } },
+  8: { title: "LOWEST OUTPOST VOLTAGE EACH NIGHT", fmt: v => `${v.toFixed(1)} V`, value: i => Math.round((12.35 + wob(i, 0.15)) * 10) / 10,
+       buckets: [["Below 12.0 V", -Infinity, 11.9], ["12.0 to 12.3", 12.0, 12.3], ["12.4 to 12.6", 12.4, 12.6], ["12.7 or above", 12.7, Infinity]],
+       rival: () => "Command Center guesses 12.3 V (after a cloudy day)", guessed: { 21: 2 } }
+};
+const inBucket = (c, i, k) => { const v = c.judged ? c.judged(c.value(i)) : c.value(i), [, lo, hi] = c.buckets[k]; return v >= lo && v <= hi; };
+const TODAY_I = 27;                                     /* the example "today": Sat 28 Nov 2026, in a calendar from Sun 1 Nov */
+const GUESSES = {};                                     /* predictions made on this page, by mission and day */
+function dayCal(n, pick) {
+  const c = CAL[n], start = Date.UTC(2026, 10, 1), dows = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+  const mine = GUESSES[n] || (GUESSES[n] = {});
+  let h = dows.map(d => `<span class="dow">${d}</span>`).join("");
+  for (let i = 0; i < 35; i++) {
+    const dt = new Date(start + i * 864e5), d = dt.getUTCDate(), m = dt.getUTCMonth();
+    const label = i === 0 || d === 1 ? `<small>${MON[m]}</small>${d}` : d;
+    if (i <= TODAY_I) {
+      const k = c.guessed[i], ok = k != null && inBucket(c, i, k);
+      const mark = k != null ? `<span class="gm ${ok ? "ok" : "no"}" title="You predicted ${c.buckets[k][0]}: ${ok ? "right" : "missed"}">${ok ? "✓" : "✗"}</span>` : "";
+      h += `<span class="d dv${i === TODAY_I ? " today" : ""}"><span class="dn">${label}</span><b>${c.fmt(c.value(i))}${i === TODAY_I ? "<small> so far</small>" : ""}</b>${mark}</span>`;
+    } else {
+      const g = mine[i];
+      const nice = dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+      h += `<button type="button" class="d dq${pick === i ? " on" : ""}${g != null ? " guessed" : ""}" data-day="${i}" aria-pressed="${pick === i}" aria-label="${g != null ? `Your prediction for ${nice}: ${c.buckets[g][0]}` : `Predict ${nice}`}"><span class="dn">${label}</span><b>${g != null ? c.buckets[g][0] : "?"}</b></button>`;
+    }
+  }
+  const made = Object.keys(c.guessed), right = made.filter(i => inBucket(c, +i, c.guessed[i])).length;
+  let foot = `Tap a ? to predict a day. Past predictions: ${right} right of ${made.length}.`;
+  if (pick != null) {
+    const dt = new Date(start + pick * 864e5), nice = dt.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
+    foot = `<b>${nice}${c.what ? ", " + c.what : ""}:</b> ${c.buckets.map(([b], k) => `<button type="button" class="pk${mine[pick] === k ? " on" : ""}" data-bucket="${k}" aria-pressed="${mine[pick] === k}">${b}</button>`).join("")}<span class="rival">${c.rival(dt.getUTCDay(), pick - TODAY_I - 1)}</span>`;
+  }
+  return `<div class="daycal" data-cal="${n}"><div class="cal">${h}</div><div class="cal-foot" aria-live="polite">${foot}</div></div>`;
+}
+function calClick(e) {
+  const root = e.target.closest(".daycal"); if (!root) return;
+  const n = +root.dataset.cal, day = e.target.closest("[data-day]"), b = e.target.closest("[data-bucket]");
+  if (day) {
+    root.outerHTML = dayCal(n, +day.dataset.day);
+    focusIn(`.daycal [data-day="${day.dataset.day}"]`);         /* the re-drawn button keeps keyboard focus */
+  } else if (b) {
+    const pick = +root.querySelector(".dq.on").dataset.day;
+    GUESSES[n][pick] = +b.dataset.bucket;
+    root.outerHTML = dayCal(n, pick);
+    const foot = document.querySelector(`.daycal[data-cal="${n}"] .cal-foot`);
+    foot.insertAdjacentHTML("afterbegin", `<span class="locked">Locked in at bedtime. The morning report after that day tells you how it went.</span> `);
+    focusIn(`.daycal [data-bucket="${b.dataset.bucket}"]`);
+  }
+}
+const focusIn = sel => { const el = document.querySelector("#fsPop " + sel); if (el) el.focus(); };
+function tableHtml(head, rows) {
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr>${head.map(x => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const VIEWS = {
+  planes: () => tableHtml(["FLIGHT", "TYPE", "FEET UP", "MPH", "MILES", "WHERE TO LOOK", "ROUTE (A GUESS)", "SIGNAL"],
+    PLANES.map(p => [p[0], p[1], p[2], p[3], p[4], p[5], p[6], `<span aria-label="${p[7]} of 5 bars">${bars(p[7])}</span>`])) +
+    `<p class="pop-note">Planes radio their position, height and speed, but not where they're going. Routes are looked up by flight number, so they're a good guess for airlines and missing for private, cargo and military planes.</p>`,
+  chat: tab => {
+    const fam = [["day", "YESTERDAY"], ["them", "Mom", "Bring the dog in please", "8:12 PM", 4], ["me", "", "On it!", "8:13 PM", 4, "Delivered"],
+      ["day", "TODAY"], ["them", "Dad", "Dinner in 10!", "6:02 PM", 3], ["me", "", "On my way", "6:03 PM", 2, "Delivered"]];
+    const mc = [["day", "TODAY"], ["me", "", "📡 SKY?", "6:21 PM", 4, "Delivered"],
+      ["them", "Mission Control", "Moon 74%, rises 8:52 PM. Space station 6:40 PM, look NW. Clear after 7.", "6:21 PM", 4],
+      ["me", "", "✈ PLANES?", "6:24 PM", 3, "Delivered"], ["them", "Mission Control", "14 planes now. Farthest 96 mi. Rare catch today: a military C-17.", "6:24 PM", 3],
+      ["me", "", "🌡 YARD?", "6:27 PM", 1, "Delivered"], ["them", "Mission Control", "Yard 38°F, 72% humid. Frost likely by 6 AM: hat and gloves for the bus.", "6:27 PM", 1]];
+    const rows = (tab === "mc" ? mc : fam).concat(CHAT_EXTRA[tab] || []).map(m => m[0] === "day" ? `<li class="day">${m[1]}</li>`
+      : `<li class="${m[0]}">${m[1] ? `<b>${m[1]}</b>` : ""}${m[2]}<small>${m[3]} · <span aria-label="${m[4]} of 5 bars">${bars(m[4])}</span>${m[5] ? " · " + m[5] : ""}</small></li>`).join("");
+    return `<div class="chat"><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="fam" aria-selected="${tab !== "mc"}">Family</button><button type="button" role="tab" data-tab="mc" aria-selected="${tab === "mc"}">Mission Control</button></div>
+      <ul class="bubbles">${rows}</ul>
+      <div class="send">${tab === "mc" ? ["📡 SKY?", "✈ PLANES?", "🌡 YARD?"].map(q => `<button type="button" data-ask="${q}">${q}</button>`).join("") : `<span class="typebox">Type a message…</span><button type="button" disabled>Send</button>`}</div></div>`;
+  },
+  spots: () => tableHtml(["SPOT", "MESSAGES", "USUAL SIGNAL", "WEAKEST THAT ARRIVED"],
+    [["Bedroom", "41", bars(5), bars(4)], ["Kitchen", "18", bars(4), bars(3)], ["Mailbox", "9", bars(3), bars(2)], ["Park (with a grown-up)", "4", bars(2), bars(1)], ["Friend's house", "?", "Predict it, then try", ""]]) +
+    `<p class="pop-note">Every message is logged with its signal strength, so you can see which spots your radio reaches. Walls, hills and trees all cost bars.</p>`,
+  amlog: () => tableHtml(["KHZ", "STATION", "WHERE", "MILES", "LOGGED"],
+    [["850", "KOA", "Denver, CO", "560", "Tue 9:40 PM"], ["540", "CBK", "Saskatchewan, Canada", "780", "Mon 7:15 PM"], ["1080", "KRLD", "Dallas, TX", "450", "Sun 10:02 PM"], ["640", "KFI", "Los Angeles, CA", "1,360", "Sat 11:20 PM"], ["1520", "KOKC", "Oklahoma City, OK", "300", "Fri 10:45 PM"]]) +
+    `<p class="pop-note">AM stations don't say who they are between songs, so Command Center can't name them. You identify each one (call sign at the top of the hour) and log it.</p>`,
+  hams: () => tableHtml(["CALL SIGN", "MILES", "HOW", "WHAT IT IS"],
+    [["KD0XYZ", "6", "Heard directly", "Weather station"], ["W0ABC-9", "11", "Heard directly", "Car"], ["N0DEF", "38", "Passed along by a relay", "Home station"], ["RS0ISS", "~400 up", "Heard directly", "Space Station"], ["K0LMN", "52", "Passed along by a relay", "Hiker"]]) +
+    `<p class="pop-note">A relay (digipeater) passes messages along, so a ham "52 miles away" may have reached you through one. Only "heard directly" shows how far your antenna hears.</p>`,
+  more: n => `<ul class="app-list big">${FULL[n].more.map(x => `<li>${x}</li>`).join("")}</ul>`
+};
+const CHAT_EXTRA = { mc: [] };
+const MC_REPLY = { "📡 SKY?": "Moon 74%. Saturn south at 9 PM. No space station passes until tomorrow 5:52 PM.", "✈ PLANES?": "13 planes now. Next to look for: NE, low, a 737 to Denver.", "🌡 YARD?": "Yard 37°F and falling. Frost watch tonight." };
+function chatClick(e) {
+  const tab = e.target.closest("[data-tab]"), ask = e.target.closest("[data-ask]");
+  if (!tab && !ask) return;
+  const body = document.getElementById("fsPopBody");
+  if (ask) {
+    CHAT_EXTRA.mc.push(["me", "", ask.dataset.ask, "now", 4, "Delivered"], ["them", "Mission Control", MC_REPLY[ask.dataset.ask], "now", 4]);
+    body.innerHTML = VIEWS.chat("mc");
+    focusIn(`[data-ask="${ask.dataset.ask}"]`);
+  } else {
+    body.innerHTML = VIEWS.chat(tab.dataset.tab);
+    focusIn(`[data-tab="${tab.dataset.tab}"]`);
+  }
+  const list = body.querySelector(".bubbles"); list.scrollTop = list.scrollHeight;
+}
+/* the big visual matches what the hardware knows: a map only where there's direction, otherwise a link or a meter */
+function mapHtml(dots, label) {
+  return `<div class="radar map" aria-hidden="true"><span class="north">N</span>${dots.map(([x, y, cls]) => `<i class="blip${cls ? " " + cls : ""}" style="left:${x}%;top:${y}%"></i>`).join("")}</div><span class="big-label">${label}</span>`;
+}
+const SIG = (x, y, n) => [0, 1, 2, 3, 4].map(k => `<rect x="${x + k * 7}" y="${y - 4 - k * 4}" width="5" height="${4 + k * 4}" rx="1" fill="${k < n ? "#3FE0C5" : "#24344C"}"/>`).join("");
+const VISUAL = {
+  link: () => `<svg viewBox="0 0 230 130" role="img" aria-label="Command Center hears the messenger with 4 of 5 bars, 2 minutes ago">
+    <rect x="8" y="46" width="70" height="46" rx="8" fill="#0E2340" stroke="#3FE0C5"/><text x="43" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#D8EEFF">COMMAND</text><text x="43" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#D8EEFF">CENTER</text>
+    <rect x="168" y="50" width="44" height="40" rx="8" fill="#0E2340" stroke="#FFC23C"/><text x="190" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#D8EEFF">YOURS</text>
+    <line x1="80" y1="69" x2="166" y2="69" stroke="#3FE0C5" stroke-width="2" stroke-dasharray="5 5"/>${SIG(106, 58, 4)}
+    <text x="123" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#9FC4E4">LAST HEARD 2 MIN AGO</text></svg><span class="big-label">MESSENGER LINK</span>`,
+  chain: () => `<svg viewBox="0 0 230 130" role="img" aria-label="Command Center to the tree antenna, 4 bars; tree antenna to the messenger, 2 bars">
+    <rect x="4" y="52" width="52" height="34" rx="6" fill="#0E2340" stroke="#3FE0C5"/><text x="30" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#D8EEFF">HOME</text>
+    <path d="M115 20 L95 62 H135 Z" fill="#2F6B3A" stroke="#7FD18B"/><rect x="112" y="62" width="6" height="24" fill="#7A5A3A"/><circle cx="115" cy="18" r="3" fill="#FFC23C"/>
+    <rect x="176" y="54" width="48" height="32" rx="6" fill="#0E2340" stroke="#FFC23C"/><text x="200" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#D8EEFF">YOURS</text>
+    <line x1="58" y1="69" x2="96" y2="50" stroke="#3FE0C5" stroke-width="2" stroke-dasharray="4 4"/><line x1="134" y1="50" x2="174" y2="69" stroke="#3FE0C5" stroke-width="2" stroke-dasharray="4 4"/>
+    ${SIG(52, 112, 4)}${SIG(150, 112, 2)}</svg><span class="big-label">OUTPOST ONLINE · RELAYING</span>`,
+  meter: () => `<svg viewBox="0 0 230 130" role="img" aria-label="Fox signal: hot, 4 of 5 bars">
+    <defs><linearGradient id="hc" x1="0" x2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset=".5" stop-color="#FFC23C"/><stop offset="1" stop-color="#E5552F"/></linearGradient></defs>
+    <path d="M30 110 A85 85 0 0 1 200 110" fill="none" stroke="url(#hc)" stroke-width="16" stroke-linecap="round"/>
+    <line x1="115" y1="110" x2="172" y2="52" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="115" cy="110" r="7" fill="#fff"/>
+    <text x="22" y="128" font-family="JetBrains Mono, monospace" font-size="10" fill="#9FC4E4">COLD</text><text x="208" y="128" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#9FC4E4">HOT</text></svg><span class="big-label">FOX SIGNAL: HOT</span>`,
+  band: () => { let p = ""; for (let k = 0; k < 107; k++) { const h = (k * 37) % 11 > 6 ? 8 + ((k * 53) % 70) : 2 + (k % 4); p += `<rect x="${10 + k * 2}" y="${100 - h}" width="1.4" height="${h}" fill="${h > 40 ? "#FFC23C" : "#3FE0C5"}"/>`; }
+    return `<svg viewBox="0 0 230 130" role="img" aria-label="The AM band right now: 31 stations on the air">${p}<line x1="10" y1="100" x2="224" y2="100" stroke="#3B5374"/>
+      <text x="10" y="116" font-family="JetBrains Mono, monospace" font-size="9" fill="#9FC4E4">530 KHZ</text><text x="224" y="116" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#9FC4E4">1700</text></svg><span class="big-label">31 AM STATIONS ON THE AIR</span>`; }
+};
+const FULL = {
+  1: { apod: true, bigLabel: "NASA PICTURE OF THE DAY", stats: [["Clear","FORECAST · 8 PM"],["Quiet","SUN · AURORA LOW"],["29°F","FORECAST: HAT, GLOVES"]],
+       listTitle: "COMING UP · TAP FOR ALL", list: ["Saturn: southeast, 7 to 11 PM", "Space station: 6:40 PM from the NW", "Rocket launch from Florida: Thu 6:10 AM"],
+       more: ["Saturn: southeast, 7 to 11 PM", "Space station: tonight 6:40 PM from the NW, very bright", "Space station: Sun 5:52 PM from the NW", "Rocket launch from Florida: Thu 6:10 AM", "Rocket launch from California: Thu Dec 10", "Geminid meteors peak Mon Dec 14 (moon: good)"],
+       hist: { title: "MOON PHASES · TAP FOR CALENDAR", type: "moons" } },
+  2: { map: [[30, 28], [64, 36], [44, 70], [72, 64], [55, 22], [22, 58], [80, 44]], bigLabel: "14 PLANES · NORTH UP",
+       stats: [["14","PLANES NOW"],["96 mi","FARTHEST TODAY"],["NE, low","NEXT TO LOOK FOR"]],
+       listTitle: "OVERHEAD NOW · TAP FOR ALL 14", list: PLANES.slice(0, 3).map(p => `${p[0]} · ${p[2]} ft · ${p[4]} mi · look ${p[5]}`), view: "planes",
+       hist: { title: "PLANES PER DAY · TAP FOR CALENDAR", type: "bars", labels: DAYS7, data: [205, 232, 198, 217, 226, 251, 188] }, cal: 2 },
+  3: { big: "38°", bigLabel: "YARD · HEARD 12 S AGO", stats: [["72%","HUMIDITY"],["29°F","LAST NIGHT'S LOW"],["+3°","YARD VS FORECAST"]],
+       listTitle: "WEATHER LOG · TAP FOR ALL", list: ["Yard: frost at 6:10 AM", "Weather balloon heard: 62,000 ft, 38 mi", "Storm alerts: none (internet feed)"],
+       more: ["Yard: frost at 6:10 AM", "Weather balloon heard: 62,000 ft and rising, 38 mi away", "Storm alerts: none (from the internet; your receiver is on the yard band)", "Neighbors' weather sensors heard: 3", "Coldest this week: 29°F Tuesday", "Your record low: 21°F"],
+       hist: { title: "YARD TEMPERATURE · LAST 24 HOURS · TAP FOR CALENDAR", type: "line", labels: ["8A","12P","4P","8P","12A","4A","NOW"], data: [36,44,49,45,38,31,29,30,37], unit: "°" }, cal: 3 },
+  4: { visual: "link", stats: [["4 bars","LAST SIGNAL"],["3","MISSION CONTROL REPLIES"],["1 bar","WEAKEST THAT ARRIVED"]],
+       listTitle: "CHAT · TAP TO OPEN", list: ["Mission Control: Yard 38°F, frost by 6 AM", "You: 🌡 YARD?", "Dad: Dinner in 10!"], view: "chat",
+       hist: { title: "SIGNAL OF EVERY MESSAGE · TAP FOR YOUR SPOTS", type: "dots", labels: DAYS7, max: 5,
+               data: [[.1,5],[.4,4],[.9,4],[1.3,3],[1.5,5],[2.2,2],[2.6,4],[3.1,5],[3.4,1],[3.8,3],[4.2,4],[4.6,5],[5.1,3],[5.5,2],[5.9,4],[6.2,4],[6.5,3],[6.8,1]] }, histView: "spots" },
+  5: { map: [[50, 50, "home"], [63, 34]], bigLabel: "YOU, LIVE · NOT SAVED", stats: [["9","GPS SATELLITES"],["2 min","LAST CHECK-IN"],["3 bars","SIGNAL THEN"]],
+       listTitle: "CHECK-INS", list: ["Typed: found the creek!", "Check-in: 0.8 mi NE · 3 bars", "Range test with a grown-up: 2 bars at the park"],
+       hist: { title: "YOUR REACH · SIGNAL BY DISTANCE", type: "dots", labels: ["0 MI", "0.5", "1", "1.5", "2 MI"], max: 5, xmax: 4,
+               data: [[0.1,5],[.4,5],[.8,4],[1.2,4],[1.6,3],[2,3],[2.4,2],[2.9,2],[3.3,1],[3.7,1]] } },
+  6: { visual: "band", stats: [["31","ON THE AIR NOW"],["1,360 mi","FARTHEST YOU LOGGED"],["10 MHz","BEST TIME SIGNAL NOW"]],
+       listTitle: "YOUR LISTENING LOG · TAP FOR ALL", list: ["You logged KOA, Denver · 560 mi", "You logged CBK, Saskatchewan · Canada", "WWV time signal: strong on 10 MHz"], view: "amlog",
+       hist: { title: "STATIONS ON THE AIR BY HOUR · SUNSET 4:59 PM · TAP FOR NIGHTS", type: "bars", labels: ["2P","4P","6P","8P","10P","12A","2A"], data: [6,9,18,27,31,30,24] }, cal: 6 },
+  7: { big: "12.6 V", bigLabel: "BATTERY · FULL", stats: [["24 W","PANEL NOW"],["10 W","COMMAND CENTER USES"],["41 Wh","SUN TODAY"]],
+       listTitle: "POWER LOG", list: ["Blackout mode: ready", "Sun today: 41 Wh, best this week", "Longest run off-grid: 6 h 40 min"],
+       hist: { title: "SUN HARVEST PER DAY · TAP FOR CALENDAR", type: "bars", labels: DAYS7, data: [33, 12, 38, 27, 8, 29, 41] }, cal: 7 },
+  8: { visual: "chain", stats: [["12.8 V","OUTPOST BATTERY"],["9","DAYS ON SUN"],["14/14","WAKE-UPS ANSWERED"]],
+       listTitle: "WAKE-UP LOG", list: ["Next wake-up: 2:00 PM", "8:00 AM: answered in 3 s · 4 bars", "Tree antenna relayed your messenger: 2 bars"],
+       hist: { title: "LOWEST OUTPOST VOLTAGE EACH NIGHT · TAP FOR CALENDAR", type: "line", labels: DAYS7, data: [12.4,12.3,12.5,12.2,12.1,12.4,12.5], unit: " V" }, cal: 8 },
+  9: { big: "4", bigLabel: "EARTH PICTURES TODAY", stats: [["62%","PAINTING IN"],["Good","SIGNAL QUALITY"],["2:00 PM","NEXT WAKE-UP"]],
+       listTitle: "SPACE LOG", list: ["Picture 5 painting in, block by block", "Weather service note: storms over the Plains", "Your caption: a cloud swirl over us!"],
+       hist: { title: "EARTH PICTURES FROM THE OUTPOST", type: "gallery", labels: ["MON 2P","TUE 8A","TUE 2P","WED 8A","WED 2P","TODAY 8A"] } },
+  10: { big: "840 mi", bigLabel: "NEAREST LIGHTNING ANYWHERE · INTERNET", stats: [["None","WITHIN 25 MI · YOUR SENSOR"],["37","HOUSE ZAPS TODAY"],["Low","RADIO NOISE NOW"]],
+       listTitle: "STORM LOG · TAP FOR ALL", list: ["Your sensor: quiet all night", "Lightning now: Gulf of Mexico, 840 mi (internet)", "House zap at 6:42 PM: the microwave?"],
+       more: ["Your sensor: quiet all night", "Lightning now: Gulf of Mexico, 840 mi (from the internet)", "House zap at 6:42 PM: the microwave?", "Grill-lighter test: counted as a zap at 1 m, not at 3 m", "Last real storm your sensor heard: Aug 14, 9 mi", "It tells how far, never which way"],
+       hist: { title: "RADIO NOISE AT HOME · ZAPS PER HOUR", type: "bars", labels: ["6A","9A","12P","3P","6P","9P","12A"], data: [2,5,8,6,12,4,1] } },
+  11: { map: [[36, 30], [58, 42], [70, 70, "far"], [28, 62], [50, 18, "far"]], bigLabel: "HAMS NEARBY · NORTH UP", stats: [["9","HEARD DIRECTLY TODAY"],["32/35","LAST PRACTICE TEST"],["Mar 8","EXAM DAY"]],
+       listTitle: "HAM MAP · TAP FOR ALL", list: ["KD0XYZ · 6 mi · weather station", "Space Station radio: pass at 8:41 PM", "Tape antenna pointed north: 3 hams"], view: "hams",
+       hist: { title: "PRACTICE TEST SCORES · 26 TO PASS", type: "line", labels: ["T1","T3","T5","T7","T9"], data: [18,21,24,23,27,29,30,31,32], unit: "" } },
+  12: { visual: "meter", stats: [["4 of 5","SIGNAL BARS"],["3:41","HUNT CLOCK"],["2:10","YOUR RECORD"]],
+       listTitle: "FOX HUNT", list: ["Hotter! Up a bar since your last step", "Solo lab: foil blocked 3 bars, your body 1", "Your own tile is live: ISS tonight?"],
+       hist: { title: "HUNT TIMES · MINUTES", type: "bars", labels: ["H1","H2","H3","H4","H5","H6"], data: [14,11,9,7,5,4] } }
+};
+function histSvg(h) {
+  const W = 740, H = 104, L = 8, R = 8, T = 16, B = 18, pw = W - L - R, ph = H - T - B;
+  const txt = (x, y, t, o) => `<text x="${x}" y="${y}" text-anchor="${(o && o.a) || "middle"}" font-family="JetBrains Mono, monospace" font-size="${(o && o.s) || 11}" font-weight="${(o && o.w) || 500}" fill="${(o && o.c) || "#9FC4E4"}">${t}</text>`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${h.title}">`;
+  s += [0, .5, 1].map(f => `<line x1="${L}" x2="${W - R}" y1="${T + ph * f}" y2="${T + ph * f}" stroke="#1B3452" stroke-width="1"/>`).join("");
+  const axis = () => h.labels.forEach((t, i) => { const n = h.labels.length; s += txt(L + pw * i / (n - 1), H - 3, t, { a: i === 0 ? "start" : i === n - 1 ? "end" : "middle", s: 10 }); });
+  if (h.type === "bars") {
+    const max = Math.max(...h.data), n = h.data.length, bw = pw / n * .6;
+    h.data.forEach((v, i) => {
+      const bh = Math.max(2, ph * v / max), cx = L + pw * (i + .5) / n, last = i === n - 1;
+      s += `<rect x="${cx - bw / 2}" y="${T + ph - bh}" width="${bw}" height="${bh}" rx="3" fill="${last ? "#FFC23C" : "#3FE0C5"}" opacity="${last ? 1 : .8}"/>`;
+      s += txt(cx, T + ph - bh - 3, v, { s: 10, w: 700, c: "#D8EEFF" });
+      s += txt(cx, H - 3, h.labels[i], { s: 10 });
+    });
+  } else if (h.type === "line") {
+    const lo = Math.min(...h.data), hi = Math.max(...h.data), n = h.data.length;
+    const pts = h.data.map((v, i) => [L + pw * i / (n - 1), T + ph - ph * (v - lo) / (hi - lo || 1)]);
+    s += `<path d="M${pts.map(p => p.join(" ")).join(" L")} L${W - R} ${T + ph} L${L} ${T + ph} Z" fill="#3FE0C5" opacity=".15"/>`;
+    s += `<path d="M${pts.map(p => p.join(" ")).join(" L")}" fill="none" stroke="#3FE0C5" stroke-width="3" stroke-linejoin="round"/>`;
+    const e = pts[n - 1];
+    s += `<circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#FFC23C"/>` + txt(e[0] - 10, Math.max(12, e[1] - 6), h.data[n - 1] + h.unit, { a: "end", s: 12, w: 700, c: "#FFC23C" });
+    const mp = pts[h.data.indexOf(lo)];
+    s += txt(mp[0], mp[1] - 6, "low " + lo + h.unit, { s: 10 });
+    axis();
+  } else if (h.type === "dots") {
+    const xmax = h.xmax || h.labels.length - 1;
+    [1, 2, 3, 4, 5].forEach(k => { s += txt(L, T + ph - ph * k / h.max + 4, k, { a: "start", s: 9 }); });
+    h.data.forEach(([x, y]) => { s += `<circle cx="${L + 14 + (pw - 20) * x / xmax}" cy="${T + ph - ph * y / h.max}" r="5" fill="${y <= 1 ? "#FFC23C" : "#3FE0C5"}" opacity=".9"/>`; });
+    axis();
+  } else if (h.type === "gallery") {
+    const n = h.labels.length, gw = pw / n - 8, gh = ph;
+    h.labels.forEach((t, i) => {
+      const x0 = L + i * (gw + 8) + 4, y0 = T - 10;
+      s += `<rect x="${x0}" y="${y0}" width="${gw}" height="${gh + 6}" rx="6" fill="#1D4E7A" stroke="#3FE0C5" stroke-opacity=".4"/>`;
+      s += `<ellipse cx="${x0 + gw * (.3 + (i % 3) * .15)}" cy="${y0 + gh * .35}" rx="${gw * .28}" ry="${gh * .11}" fill="#fff" opacity=".85"/>`;
+      s += `<ellipse cx="${x0 + gw * (.6 - (i % 2) * .2)}" cy="${y0 + gh * .7}" rx="${gw * .32}" ry="${gh * .1}" fill="#fff" opacity=".7"/>`;
+      s += txt(x0 + gw / 2, H - 3, t, { s: 10 });
+    });
+  }
+  return s + `</svg>`;
+}
+/* ---- Sky Command: moon phases, NASA picture, calendar (example data) ---- */
+function moonSvg(k, waxing) {
+  const r = 20, c = 22, rx = (r * Math.abs(1 - 2 * k)).toFixed(2), gib = k > .5;
+  const a = waxing ? 1 : 0, b = waxing ? (gib ? 1 : 0) : (gib ? 0 : 1);
+  const lit = k > .995 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="#F4ECD0"/>` : k < .005 ? "" :
+    `<path d="M${c} ${c - r} A${r} ${r} 0 0 ${a} ${c} ${c + r} A${rx} ${r} 0 0 ${b} ${c} ${c - r} Z" fill="#F4ECD0"/>`;
+  return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#24344C" stroke="#3B5374" stroke-width="1"/>${lit}</svg>`;
+}
+const MOON_ROW = [[.8, 1, "Waxing gibbous", "Nov 20"], [1, 1, "Full moon", "Nov 24"], [.84, 0, "Waning gibbous", "Today · 84%", 1], [.5, 0, "Last quarter", "Dec 1"], [.2, 0, "Waning crescent", "Dec 5"]];
+const NEB = `<svg class="neb" viewBox="0 0 250 206" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+  <radialGradient id="nb1" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#FFB46B"/><stop offset=".35" stop-color="#D2477A" stop-opacity=".85"/><stop offset=".7" stop-color="#3A2A7A" stop-opacity=".6"/><stop offset="1" stop-color="#050A18" stop-opacity="0"/></radialGradient>
+  <radialGradient id="nb2" cx="70%" cy="35%" r="45%"><stop offset="0" stop-color="#7FE3FF" stop-opacity=".8"/><stop offset="1" stop-color="#050A18" stop-opacity="0"/></radialGradient></defs>
+  <rect width="250" height="206" fill="#050A18"/><ellipse cx="112" cy="96" rx="120" ry="84" fill="url(#nb1)"/><ellipse cx="176" cy="72" rx="80" ry="60" fill="url(#nb2)"/>
+  <path d="M40 150 C70 120 90 140 110 110 C125 88 150 100 160 130 C150 150 120 150 100 170 C80 180 55 175 40 150 Z" fill="#1A0E2A" opacity=".75"/>
+  ${[[30,30,1.4],[210,40,1.8],[180,160,1.2],[60,90,1],[140,30,1.1],[230,120,1.5],[90,60,2.2],[200,190,1],[20,180,1.3],[160,100,2.6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join("")}</svg>`;
+const EV_ICON = {
+  rocket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3.2 2.2 4.5 5.8 4 10.5l-1.8 3.5H9.8L8 12.5C7.5 7.8 8.8 4.2 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M8.2 12.5 5 15.5v3l3.6-2.4M15.8 12.5l3.2 3v3l-3.6-2.4M10.5 19.5 12 22l1.5-2.5"/></svg>`,
+  meteor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.5 9.5 1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="currentColor"/><path d="M3 3l8 6M5 9.5l5 3.5M9 2.5l3.5 5"/></svg>`
+};
+/* the best nights for stars, as Command Center works them out for this week (sky.calendar + the forecast;
+   tests/test_tools.py checks they still match): little moonlight in the evening, and a clear forecast */
+const SKY_NIGHTS = {"2026-11-29": "best", "2026-11-30": "cloudy", "2026-12-01": "best", "2026-12-02": "cloudy", "2026-12-03": "cloudy", "2026-12-04": "maybe", "2026-12-05": "maybe", "2026-12-06": "maybe", "2026-12-07": "maybe", "2026-12-08": "maybe", "2026-12-09": "maybe", "2026-12-10": "maybe", "2026-12-11": "maybe", "2026-12-12": "maybe", "2026-12-13": "maybe", "2026-12-14": "maybe"};
+const SKY_MARK = {
+  best: ["Best night for stars: clear, little moonlight", `<svg class="mk best" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5l1.9 6.6 6.6 1.9-6.6 1.9L10 19.5l-1.9-6.6L1.5 11l6.6-1.9z" fill="currentColor"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg>`],
+  maybe: ["Little moonlight; clouds not forecast yet", `<svg class="mk maybe" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5l1.9 6.6 6.6 1.9-6.6 1.9L10 19.5l-1.9-6.6L1.5 11l6.6-1.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`],
+  cloudy: ["Little moonlight, but cloudy", `<svg class="mk cloudy" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.4A3.4 3.4 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`]
+};
+/* example events: launches from Florida and California, the December meteor shower */
+const SKY_EVENTS = { "2026-11-19": ["rocket"], "2026-12-03": ["rocket"], "2026-12-10": ["rocket"], "2026-12-13": ["meteor"], "2026-12-14": ["meteor"], "2026-12-17": ["rocket"] };
+const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function calendarHtml() {
+  /* always five weeks: last week, this week, and the next three */
+  const ref = Date.UTC(2000, 0, 6, 18, 14), S = 29.530588853, dows = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+  const today = Date.UTC(2026, 10, 28), start = today - (new Date(today).getUTCDay() + 7) * 864e5;
+  let h = dows.map(d => `<span class="dow">${d}</span>`).join("");
+  for (let n = 0; n < 35; n++) {
+    const t = start + n * 864e5, dt = new Date(t), d = dt.getUTCDate(), m = dt.getUTCMonth();
+    const age = ((t + 4 * 36e5 - ref) / 864e5) % S, k = (1 - Math.cos(2 * Math.PI * age / S)) / 2;
+    const key = dt.toISOString().slice(0, 10), mk = SKY_NIGHTS[key], night = mk ? `<span class="ev" title="${SKY_MARK[mk][0]}">${SKY_MARK[mk][1]}</span>` : "", ev = night + (SKY_EVENTS[key] || []).map(e => `<span class="ev ${e}" title="${e === "rocket" ? "Rocket launch" : "Meteor shower"}">${EV_ICON[e]}</span>`).join("");
+    const cls = ["d", mk, t < today && "past", t === today && "today"].filter(Boolean).join(" ");
+    const label = n === 0 || d === 1 ? `<small>${MON[m]}</small>${d}` : d;
+    h += `<span class="${cls}">${moonSvg(k, age < S / 2)}<span class="dn">${label}</span><span class="evs">${ev}</span></span>`;
+  }
+  return `<div style="display:grid;grid-template-rows:1fr auto;gap:8px;min-height:0"><div class="cal">${h}</div><div class="cal-key"><span class="k">${SKY_MARK.best[1]} Clear and dark: best for stars</span><span class="k">${SKY_MARK.maybe[1]} Dark, clouds not forecast yet</span><span class="k">${SKY_MARK.cloudy[1]} Dark but cloudy</span><span class="k">${EV_ICON.meteor} Meteors</span><span class="k">${EV_ICON.rocket} Rocket</span></div></div>`;
+}
+const fs = document.getElementById("fs");
+let lastFocus = null;
+function openFull(n) {
+  const p = POWERS[n - 1], f = FULL[n];
+  document.getElementById("fsName").textContent = p.name;
+  document.getElementById("fsIcon").innerHTML = icon(p.icon);
+  document.getElementById("fsMeta").textContent = "MISSION " + pad(n) + " · " + p.freq.toUpperCase();
+  document.getElementById("fsVisual").innerHTML = f.map ? mapHtml(f.map, f.bigLabel)
+    : f.visual ? VISUAL[f.visual]()
+    : f.apod ? `${NEB}<span class="apod-cap"><span class="big-label">${f.bigLabel}</span><b>A star nursery, 1,300 light-years away</b></span>`
+    : `<span class="big-label">${f.bigLabel}</span><span class="big">${f.big}</span>`;
+  const vis = document.getElementById("fsVisual"), histP = document.getElementById("fsHistPanel");
+  vis.classList.toggle("apod", !!f.apod); vis.onclick = f.apod ? () => pop("NASA PICTURE OF THE DAY", `<div class="pop-img">${NEB.replace('viewBox="0 0 250 206"', 'viewBox="0 0 250 120"')}<span class="apod-cap"><b>A star nursery, 1,300 light-years away</b><span>New stars are lighting up the gas cloud they formed from. Picked by NASA, downloaded this morning.</span></span></div>`, true) : null;
+  vis.tabIndex = f.apod ? 0 : -1; vis.setAttribute("role", f.apod ? "button" : "img");
+  const drawn = vis.querySelector("svg[aria-label]");      /* every big visual says what it shows */
+  vis.setAttribute("aria-label", f.apod ? "Open NASA's picture of the day" : drawn ? drawn.getAttribute("aria-label")
+    : f.map ? `Map, north up: ${f.bigLabel.toLowerCase()}` : `${f.bigLabel.toLowerCase()}: ${f.big}`);
+  const moons = f.hist.type === "moons", opens = moons || f.cal || f.histView;
+  histP.classList.toggle("tappable", !!opens); histP.tabIndex = opens ? 0 : -1;
+  histP.setAttribute("role", opens ? "button" : "group");
+  histP.onclick = moons ? () => pop("SKY CALENDAR · NOV 15 – DEC 19", calendarHtml(), true)
+    : f.cal ? () => pop(CAL[f.cal].title + " · 3 WEEKS BACK, THIS WEEK, NEXT WEEK", dayCal(f.cal))
+    : f.histView ? () => pop(f.hist.title.split(" · ")[0], VIEWS[f.histView]()) : null;
+  const listP = document.getElementById("fsListPanel"), full = f.view || f.more;
+  listP.classList.toggle("tappable", !!full); listP.tabIndex = full ? 0 : -1;
+  listP.setAttribute("role", full ? "button" : "group");
+  listP.onclick = full ? () => pop(f.listTitle.split(" · ")[0], f.view ? VIEWS[f.view]() : VIEWS.more(n)) : null;
+  document.getElementById("fsPop").hidden = true;
+  document.getElementById("fsStats").innerHTML = f.stats.map(([v, l]) => `<div class="stat3"><b>${v}</b><span>${l}</span></div>`).join("");
+  document.getElementById("fsListTitle").textContent = f.listTitle;
+  document.getElementById("fsList").innerHTML = f.list.slice(0, 3).map(x => `<li>${x}</li>`).join("");
+  document.getElementById("fsHistTitle").textContent = f.hist.title;
+  document.getElementById("fsHist").innerHTML = f.hist.type === "moons"
+    ? `<div class="moons">${MOON_ROW.map(([k, w, t, d, today]) => `<span class="moon-day${today ? " today" : ""}">${moonSvg(k, w)}<b>${t}</b>${d}</span>`).join("")}</div>`
+    : histSvg(f.hist);
+  lastFocus = document.activeElement;
+  fs.hidden = false;
+  fitScreens();
+  document.getElementById("fsBack").focus();
+}
+let popOpener = null;
+function closePop() {
+  document.getElementById("fsPop").hidden = true;
+  if (popOpener && popOpener.focus) popOpener.focus();
+}
+function pop(title, html, simple) {
+  const el = document.getElementById("fsPop");
+  document.getElementById("fsPopTitle").textContent = title;
+  document.getElementById("fsPopBody").innerHTML = html;
+  el.classList.toggle("simple", !!simple);             /* a picture or the sky calendar: a tap anywhere closes it */
+  popOpener = document.activeElement;
+  el.hidden = false;
+  document.getElementById("fsPopClose").focus();
+  const list = el.querySelector(".bubbles"); if (list) list.scrollTop = list.scrollHeight;
+}
+document.getElementById("fsPop").addEventListener("click", e => {
+  const el = e.currentTarget;
+  if (e.target.closest("#fsPopClose") || el.classList.contains("simple")) { closePop(); return; }
+  calClick(e); chatClick(e);                           /* views you use stay open until Close */
+});
+["fsVisual", "fsHistPanel", "fsListPanel"].forEach(id => document.getElementById(id).addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.currentTarget.onclick) { e.preventDefault(); e.currentTarget.onclick(); } }));
+function closeFull() { fs.hidden = true; if (lastFocus) lastFocus.focus(); }
+document.getElementById("fsBack").addEventListener("click", closeFull);
+fs.addEventListener("click", e => { if (e.target === fs) closeFull(); });
+document.addEventListener("keydown", e => { if (e.key !== "Escape" || fs.hidden) return; const pp = document.getElementById("fsPop"); if (!pp.hidden) closePop(); else closeFull(); });
+tilesEl.addEventListener("click", e => {
+  const t = e.target.closest(".tile"); if (!t) return;
+  const n = +t.dataset.n;
+  if (n <= current) openFull(n); else say("Locked! Open box " + n + " to get " + POWERS[n - 1].name + ".", 2600);
+});
+document.getElementById("feature").addEventListener("click", () => openFull(current));
+
+/* ---- sunrise alarm demo ---- */
+(function alarmDemo() {
+  const scr = document.getElementById("alarmScr"), time = document.getElementById("alarmTime"), sub = document.getElementById("alarmSub");
+  const clockEl = document.getElementById("alarmClock"), ring = document.getElementById("alarmRing"), report = document.getElementById("report");
+  const stateEl = document.getElementById("alarmState"), play = document.getElementById("playSunrise");
+  const STOPS = [[0, [5, 5, 10]], [.35, [42, 22, 64]], [.6, [196, 84, 58]], [.8, [246, 166, 90]], [1, [159, 211, 255]]];
+  const mix = t => { for (let i = 1; i < STOPS.length; i++) { const [t1, c1] = STOPS[i], [t0, c0] = STOPS[i - 1]; if (t <= t1) { const k = (t - t0) / (t1 - t0); return c0.map((v, j) => Math.round(v + (c1[j] - v) * k)); } } return STOPS[STOPS.length - 1][1]; };
+  let raf = null, audio = null, beeper = null;
+  function paint(t) {
+    const c = mix(t); scr.style.backgroundColor = `rgb(${c.join(",")})`;
+    const mins = Math.min(10, Math.floor(t * 10));
+    time.textContent = "6:5" + mins; if (mins === 10) time.textContent = "7:00";
+    const fg = t < .55 ? `rgb(${Math.round(192 + t * 110)},${Math.round(57 + t * 100)},${Math.round(43 + t * 60)})` : "#10213A";   // night red stays readable: 3:1 or better
+    time.style.color = fg; sub.style.color = fg;
+    sub.textContent = t <= 0 ? "ALARM 7:00" : "WAKING UP · ALARM 7:00";
+  }
+  function reset() { cancelAnimationFrame(raf); stopBeep(); clockEl.hidden = false; ring.hidden = true; report.hidden = true; paint(0); stateEl.textContent = "NIGHT"; }
+  function beep() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = audio.currentTime;
+      [0, .25, .5].forEach(dt => { const o = audio.createOscillator(), g = audio.createGain(); o.type = "sine"; o.frequency.value = 880; g.gain.setValueAtTime(0.0001, t0 + dt); g.gain.exponentialRampToValueAtTime(0.15, t0 + dt + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + .18); o.connect(g).connect(audio.destination); o.start(t0 + dt); o.stop(t0 + dt + .2); });
+    } catch (e) {}
+  }
+  function chime(vol) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.value = 523; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(Math.max(.002, vol), t0 + .05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
+      o.connect(g).connect(audio.destination); o.start(t0); o.stop(t0 + 1.2);
+    } catch (e) {}
+  }
+  function stopBeep() { clearInterval(beeper); beeper = null; }
+  function ringNow() { clockEl.hidden = true; ring.hidden = false; stateEl.textContent = "ALARM"; beep(); beeper = setInterval(beep, 1400); document.getElementById("silence").focus({ preventScroll: true }); }
+  play.addEventListener("click", () => {
+    reset(); stateEl.textContent = "WAKING UP";
+    if (reduce) { paint(1); ringNow(); return; }
+    const dur = 7000, start = performance.now();
+    let lastChime = -1;
+    const step = now => { const t = Math.min(1, (now - start) / dur); paint(t); const c = Math.floor(t * 6); if (c > lastChime && t < 1) { lastChime = c; chime(.01 + .06 * t); } if (t < 1) raf = requestAnimationFrame(step); else ringNow(); };
+    raf = requestAnimationFrame(step);
+    play.textContent = "Play it again";
+  });
+  document.getElementById("silence").addEventListener("click", () => { stopBeep(); ring.hidden = true; report.hidden = false; stateEl.textContent = "GOOD MORNING"; });
+  paint(0);
+})();
+
+/* ---- spectrum chart: log scale, 100 kHz to 10 GHz ---- */
+(function drawSpectrum() {
+  const X0 = 40, PX = 184, AX = 178;
+  const x = hz => X0 + (Math.log10(hz) - 5) * PX;
+  const top = [
+    { name: "AM radio", f: "530–1700 kHz", lo: 5.3e5, hi: 1.7e6, lx: 205, row: 1, m: 6 },
+    { name: "FM music", f: "88–108 MHz", lo: 88e6, hi: 108e6, lx: 450, row: 0, m: 2 },
+    { name: "Space Station", f: "145.8 MHz", lo: 145.8e6, hi: 145.83e6, lx: 600, row: 1, m: 11 },
+    { name: "NOAA storm alerts", f: "162 MHz", lo: 162.4e6, hi: 162.55e6, lx: 735, row: 0, m: 3 },
+    { name: "Family messengers", f: "915 MHz", lo: 902e6, hi: 928e6, lx: 850, row: 1, m: 4 },
+    { name: "GPS satellites", f: "1575 MHz", lo: 1575e6, hi: 1576e6, lx: 975, row: 0, m: 5 }
+  ];
+  const bottom = [
+    { name: "Lightning", f: "500 kHz", lo: 4.9e5, hi: 5.1e5, lx: 105, row: 0, m: 10 },
+    { name: "Shortwave", f: "3–30 MHz", lo: 3e6, hi: 30e6, lx: 330, row: 1, m: 6 },
+    { name: "Pilots talking", f: "118–137 MHz", lo: 118e6, hi: 137e6, lx: 480, row: 0, m: 2 },
+    { name: "Ham radio 2 m", f: "144–148 MHz", lo: 144e6, hi: 148e6, lx: 610, row: 1, m: 11 },
+    { name: "Weather sensors", f: "433 MHz", lo: 433e6, hi: 435e6, lx: 735, row: 0, m: 3 },
+    { name: "Planes' location", f: "1090 MHz", lo: 1089e6, hi: 1091e6, lx: 860, row: 1, m: 2 },
+    { name: "Earth pictures", f: "1694 MHz", lo: 1690e6, hi: 1698e6, lx: 985, row: 0, m: 9 }
+  ];
+  const colorOf = m => POWERS[m - 1].color;
+  let s = `<svg viewBox="0 0 1060 400" role="img" aria-label="Radio spectrum from 100 kilohertz to 10 gigahertz with the signals Skywave missions use">`;
+  s += `<defs><linearGradient id="specGrad" x1="0" x2="1"><stop offset="0" stop-color="#C9B6FF"/><stop offset=".5" stop-color="#9EE6DA"/><stop offset="1" stop-color="#FFD66B"/></linearGradient></defs>`;
+  s += `<rect x="${X0}" y="${AX - 10}" width="${5 * PX}" height="20" rx="10" fill="url(#specGrad)" stroke="#10213A" stroke-width="2"/>`;
+  const sdrEnd = x(1.75e9);
+  s += `<rect x="${X0}" y="${AX - 30}" width="${sdrEnd - X0}" height="12" rx="6" fill="#F2581B"/>`;
+  s += `<text x="${X0 + 10}" y="${AX - 21}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9" fill="#fff" letter-spacing="1">YOUR RECEIVER STICKS HEAR ALL OF THIS: 100 kHz – 1.75 GHz</text>`;
+  [[1e5,"100 kHz","3 km waves"],[1e6,"1 MHz","300 m"],[1e7,"10 MHz","30 m"],[1e8,"100 MHz","3 m"],[1e9,"1 GHz","30 cm"],[1e10,"10 GHz","3 cm"]].forEach(([hz, a, b]) => {
+    const tx = x(hz);
+    s += `<line x1="${tx}" y1="${AX + 10}" x2="${tx}" y2="${AX + 16}" stroke="#10213A" stroke-width="2"/>`;
+    s += `<text x="${tx}" y="${AX + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10" fill="#10213A">${a}</text>`;
+    s += `<text x="${tx}" y="${AX + 40}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4E6180">${b}</text>`;
+  });
+  [...top, ...bottom].forEach(c => { const a = x(c.lo), b = Math.max(x(c.hi), a + 3); s += `<rect x="${a}" y="${AX - 10}" width="${b - a}" height="20" fill="${colorOf(c.m)}" opacity=".9"/>`; });
+  const label = (c, ly, anchorY, elbowY) => {
+    const tx = (x(c.lo) + x(c.hi)) / 2, col = colorOf(c.m), ey = elbowY < AX ? AX - 10 : AX + 10;
+    return `<polyline points="${c.lx},${anchorY} ${c.lx},${elbowY} ${tx},${ey}" fill="none" stroke="${col}" stroke-width="2"/>` +
+      `<circle cx="${tx}" cy="${ey}" r="3.5" fill="${col}" stroke="#10213A" stroke-width="1.5"/>` +
+      `<text x="${c.lx}" y="${ly}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="15" fill="#10213A">${c.name}</text>` +
+      `<text x="${c.lx}" y="${ly + 15}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="${col}">${c.f}</text>`;
+  };
+  top.forEach(c => { const ly = c.row === 0 ? 24 : 78; s += label(c, ly, ly + 22, AX - 44); });
+  bottom.forEach(c => { const ly = c.row === 0 ? 262 : 318; s += label(c, ly, ly - 16, AX + 50); });
+  let d = "", ph = 0;
+  for (let px = X0; px <= X0 + 5 * PX; px += 1) { const lam = 140 * Math.pow(7 / 140, (px - X0) / (5 * PX)); ph += 2 * Math.PI / lam; d += (px === X0 ? "M" : "L") + px + " " + (372 + 10 * Math.sin(ph)).toFixed(1); }
+  s += `<path d="${d}" fill="none" stroke="#3B6FD9" stroke-width="2.5"/>`;
+  s += `<text x="${X0}" y="398" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#4E6180">Long waves</text>`;
+  s += `<text x="${X0 + 5 * PX}" y="398" text-anchor="end" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#4E6180">Short waves</text>`;
+  s += `<text x="${X0 + 5 * PX + 12}" y="${AX + 4}" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#4E6180">→ light</text>`;
+  document.getElementById("spectrum").innerHTML = s + `</svg>`;
+})();
+
+setMonth(5, false);
+fitScreens();
+</script>

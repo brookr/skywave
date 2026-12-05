@@ -1,0 +1,27 @@
+mission: 2
+name: Plane Spotter
+icon: plane
+color: '#1E9E8C'
+freq: 1090 MHz · FM
+build_minutes: 50
+page:
+  tile: 14 planes overhead
+  pitch: >-
+    Build your own plane antenna, then see every plane overhead on a live map. It's an FM radio too.
+  build: >-
+    Measure and trim a plane antenna to exactly the size of the radio wave, then hang it in a window. Plug receiver
+    stick #1 into Command Center and mount it on the back.
+  box_items:
+  - 'Receiver stick #1'
+  - Plane antenna kit
+  - Measuring guide
+  - Trim cutters
+  - Window mount
+  bonus: 'Bonus: FM radio'
+  fact: >-
+    Planes shout out where they are about twice every second. Your antenna is cut to catch exactly that wave.
+features:
+- mission-02
+guide:
+  status: not-written
+  steps: []

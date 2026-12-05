@@ -1,0 +1,101 @@
+# The logbook: what a kid collects all year. Command Center keeps every catch in an event log on the device
+# and works these out from it, so changing a milestone here never loses history.
+#
+# yours:   things the kid did. Each has milestones and a ring. Never `device` evidence: a total that grows while
+#          the kid sleeps isn't the kid's.
+# station: what the station hears by itself, for as long as it's kept online. Running totals, no milestones.
+# records: best-of highlights, shown in the morning report when one is broken.
+# firsts:  once each, as a surprise.
+#
+# once_per says what counts as one: a second moon sighting the same night, or a plane heard all afternoon, is
+# still one. status follows features.yaml: planned until the app counts it.
+yours:
+- id: moonspotting
+  mission: 1
+  name: Moonspotting
+  counts: nights or mornings you spotted the moon
+  evidence: checked
+  once_per: night
+  milestones: [3, 15, 50]
+  status: built
+  bench: [test_moonspotting_counts_once_a_night]
+- id: station-sightings
+  mission: 1
+  name: Space station sightings
+  counts: space station passes you saw and logged
+  evidence: checked
+  once_per: pass
+  same_within_minutes: 10          # a pass's listed start can move a few minutes; it's still one pass
+  milestones: [1, 5, 20]
+  status: built
+  bench: [test_station_sightings_count_once_a_pass]
+- id: planets-seen
+  mission: 1
+  name: Planets seen
+  counts: different planets you found
+  evidence: checked
+  once_per: planet
+  milestones: [1, 3, 5]
+  status: built
+  bench: [test_planets_seen_count_each_planet_once]
+- id: planes-spotted
+  mission: 2
+  name: Planes spotted
+  counts: planes you picked on the map, then saw from the window
+  evidence: honor
+  once_per: plane a day
+  milestones: [1, 25, 100]
+  status: planned
+- id: am-stations
+  mission: 6
+  name: AM stations logged
+  counts: stations you identified by frequency and call sign
+  evidence: checked
+  once_per: call sign
+  milestones: [5, 20, 50]
+  status: planned
+- id: states-heard
+  mission: 6
+  name: States and provinces
+  counts: different places your AM stations came from
+  evidence: derived
+  once_per: state or province
+  milestones: [3, 10, 25]
+  status: planned
+- id: foxes-found
+  mission: 12
+  name: Foxes found
+  counts: fox hunts you finished
+  evidence: checked
+  once_per: hunt
+  milestones: [1, 5, 20]
+  status: planned
+station:
+- id: days-online
+  mission: 1
+  name: Days online
+  counts: days Command Center was running
+  once_per: day
+  status: built
+  bench: [test_days_online_counts_once_a_day]
+- {id: planes-heard, mission: 2, name: Planes heard, counts: planes your station decoded, once_per: plane, status: planned}
+- {id: balloons-heard, mission: 3, name: Weather balloons heard, counts: balloons your station decoded, once_per: balloon, status: planned}
+- {id: sun-power, mission: 7, name: Sun power, counts: watt-hours from the solar panel, once_per: reading, status: planned}
+- {id: earth-pictures, mission: 9, name: Earth pictures, counts: whole-Earth pictures received, once_per: picture, status: planned}
+- {id: lightning-strikes, mission: 10, name: Lightning strikes, counts: strikes the sensor detected, once_per: strike, status: planned}
+- {id: hams-heard, mission: 11, name: Hams heard, counts: different call signs heard, once_per: call sign, status: planned}
+records:
+- {id: farthest-plane, mission: 2, name: Farthest plane, status: planned}
+- {id: highest-plane, mission: 2, name: Highest plane, status: planned}
+- {id: coldest-night, mission: 3, name: Coldest night in the yard, status: planned}
+- {id: highest-balloon, mission: 3, name: Highest balloon heard, status: planned}
+- {id: farthest-am-station, mission: 6, name: Farthest AM station, status: planned}
+- {id: most-sun-in-a-day, mission: 7, name: Most sun power in a day, status: planned}
+firsts:
+- {id: first-plane, mission: 2, name: First plane, status: planned}
+- {id: first-military-plane, mission: 2, name: First military plane, status: planned}
+- {id: first-balloon-heard, mission: 3, name: First weather balloon heard, status: planned}
+- {id: first-balloon-found, mission: 3, name: First weather balloon found, status: planned}
+- {id: first-foreign-station, mission: 6, name: First station from another country, status: planned}
+- {id: first-earth-picture, mission: 9, name: First whole-Earth picture, status: planned}
+- {id: first-ham, mission: 11, name: First ham heard, status: planned}

@@ -1,0 +1,179 @@
+# Everything the kit promises a kid or parent it can do.
+# status: planned -> built (code exists) -> bench-tested -> family-tested.
+# The app's mission manifests claim these ids; tools/check.py keeps the two in step.
+features:
+- id: moon-phases
+  mission: 1
+  title: Moon phases with names and a 5-week sky calendar
+  status: built
+- id: planets-tonight
+  mission: 1
+  title: Planets up tonight with direction
+  status: built
+- id: space-station-passes
+  mission: 1
+  title: Space station passes over your house
+  status: built
+- id: meteor-showers
+  mission: 1
+  title: Meteor showers rated by moonlight
+  status: built
+- id: rocket-launches
+  mission: 1
+  title: Rocket launches with countdowns
+  status: built
+- id: nasa-picture
+  mission: 1
+  title: NASA picture of the day, tap for full screen
+  status: built
+- id: aurora-chance
+  mission: 1
+  title: Sun activity and aurora chance
+  status: built
+- id: sunrise-alarm
+  mission: 1
+  title: Alarm at any time, with a 10-minute sunrise glow and rising sound
+  status: built
+- id: setup-screen
+  mission: 1
+  title: First-start setup screen for a grown-up (ZIP code, outside times, runs cold or warm)
+  status: built
+- id: alarm-settings
+  mission: 1
+  title: Alarm settings on the touchscreen (time, days, glow length)
+  status: built
+- id: mission-levels
+  mission: 1
+  title: Three levels in every mission, with stars on the home screen
+  status: built
+- id: logbook
+  mission: 1
+  title: Logbook of your catches, with milestones, station totals, records and firsts
+  status: built
+- id: grown-up-summary
+  mission: 1
+  title: Grown-up summary, mark-done, new explorer, and logbook backup to a USB stick
+  status: built
+- id: overnight-report
+  mission: 1
+  title: Wake-up report
+  status: planned
+- id: share-with-science
+  mission: 1
+  title: Share with science networks, off until a grown-up confirms each one
+  status: planned
+- id: sky-tiles
+  mission: 1
+  title: Sky tiles
+  status: built
+  source: Software · Skyfield + JPL DE421 ephemeris on the Pi
+  does: >-
+    Moon (tap for a calendar of phases and dark nights), sun and day length, planets up tonight with direction,
+    space station and bright satellite passes with a 2-minute alert, meteor showers rated by moonlight, eclipses
+  note: >-
+    Calculated on the Pi, so it works offline; satellite orbit data (CelesTrak) refreshes weekly. Location comes
+    from a ZIP code entered at setup and converted with a ZIP table stored on the Pi; an IP-based guess may prefill
+    the box
+  link: https://rhodesmill.org/skyfield/
+- id: internet-sky-tiles
+  mission: 1
+  title: Internet sky tiles
+  status: built
+  source: Software · public feeds
+  does: >-
+    Clear-night prompt from the NWS hourly forecast; rocket launches (Launch Library 2); NASA Astronomy Picture
+    of the Day (NASA's APOD feed at science.nasa.gov); aurora chance from NOAA SWPC
+  note: >-
+    Each feed's free-tier limits and commercial-use terms to confirm before the kit is shared widely. Tiles hide when offline
+  link: https://science.nasa.gov/apod/
+- id: gear-up
+  mission: 1
+  title: Gear up
+  status: built
+  source: Software
+  does: >-
+    How to gear up today, on the wake-up report and the home screen: t-shirt, hoodie, jacket, winter coat with hat
+    and gloves, raincoat, boots, sun hat
+  note: >-
+    NWS hourly forecast for the ZIP code at the times the kid is outside (bus time, recess, after school, set by
+    a grown-up), corrected by the Mission 3 backyard sensor from then on. A runs cold / runs warm setting shifts
+    the thresholds
+- id: noaa-check
+  mission: 3
+  title: NOAA check
+  status: planned
+  source: 'Software · stick #2 time-share'
+  does: >-
+    Check for NOAA button: scans the 7 weather radio channels (162.400–162.550 MHz), shows the strongest station
+    with signal bars and plays it; auto-switches on NWS warnings for the home county, then returns to the yard sensor
+  note: >-
+    The yard sensor pauses while NOAA plays (it repeats every ~16 s, so short checks lose little). The 433 whip
+    is off-tune at 162 MHz, so test how far from a transmitter it still works
+- id: balloon-tracking
+  mission: 3
+  title: Weather balloon tracking
+  status: planned
+  source: radiosonde_auto_rx, scheduled around the 00Z/12Z launches
+  does: >-
+    Stick 2 tracks National Weather Service radiosondes (400–406 MHz) on the 433 whip, then goes back to the backyard
+    sensor
+  note: Pi 5 support and scheduling to confirm
+  link: https://github.com/projecthorus/radiosonde_auto_rx
+- id: goes-pictures
+  mission: 9
+  title: Software
+  status: planned
+  source: goestools or SatDump, then SSDV
+  does: Catch one picture, shrink it, and send it as SSDV packets that paint in block by block
+  note: GOES decoding on a 1 GB Pi 4 to confirm
+  link: https://github.com/pietern/goestools
+- id: mission-02
+  mission: 2
+  title: >-
+    Build your own plane antenna, then see every plane overhead on a live map. It's an FM radio too.
+  status: planned
+- id: mission-03
+  mission: 3
+  title: >-
+    Build a backyard weather mast, get storm alerts, and track real weather balloons as they fly.
+  status: planned
+- id: mission-04
+  mission: 4
+  title: >-
+    Get secret messages on your own pocket messenger from Command Center, or from Mom and Dad's phones at home,
+    and answer with quick replies.
+  status: planned
+- id: mission-05
+  mission: 5
+  title: Level up your messenger to type messages back and show up on Command Center's map.
+  status: planned
+- id: mission-06
+  mission: 6
+  title: Hear AM radio from 1,000 miles away at night, and shortwave from around the world.
+  status: planned
+- id: mission-07
+  mission: 7
+  title: Build a solar power station that keeps Command Center running when the power goes out.
+  status: planned
+- id: mission-08
+  mission: 8
+  title: >-
+    Set up a solar outpost in the yard that talks to Command Center by radio, with a relay antenna high in a tree.
+  status: planned
+- id: mission-09
+  mission: 9
+  title: Catch pictures of the whole Earth from a weather satellite 22,000 miles up.
+  status: planned
+- id: mission-10
+  mission: 10
+  title: Know when lightning is getting closer, and how far away it is.
+  status: planned
+- id: mission-11
+  mission: 11
+  title: >-
+    Build an antenna you can point, find real ham radio operators, and study for your own license.
+  status: planned
+- id: mission-12
+  mission: 12
+  title: Build a hidden beacon, hide it, and race to track it down. Then code a power of your own.
+  status: planned

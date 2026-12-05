@@ -1,0 +1,28 @@
+[project]
+name = "skywave"
+version = "0.1.0"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0.4",
+    "skyfield>=1.55",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.23",
+    "mutmut>=3.9.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-timeout>=2.4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["bench", "tests"]
+timeout = 120
+filterwarnings = ["ignore::DeprecationWarning:skyfield.*"]
+
+
+[tool.coverage.run]
+# helper scripts that only talk to the internet or run other tools; everything the kit and app depend on is measured
+omit = ["tools/fetch_zcta.py", "tools/refresh_demo_data.py", "tools/mutation.py"]

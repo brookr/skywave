@@ -1,0 +1,23 @@
+Skywave kit content license
+
+The kit content is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Copyright (c) 2026 The Skywave contributors
+
+Kit content means everything under kit/ (parts lists, missions, guide steps, levels,
+concepts, logbook), the page templates under site/templates/, the docs under docs/, and
+the site, build guides and printable mission books generated from them.
+
+You may share and adapt it for any purpose, including commercially, as long as you
+credit "The Skywave contributors" with a link to https://github.com/brookr/skywave,
+say if you changed it, and share what you make from it under the same license.
+
+Everything else in this repository (the Command Center app, tools, tests) is software
+under the MIT License in LICENSE.
+
+Not covered by either license: the recorded feed samples in apps/demo-data/ belong to
+their sources (NASA, NOAA, the National Weather Service, The Space Devs, the US Census
+Bureau) and are included only as test data. The one Astronomy Picture of the Day entry
+credits its own image makers (NASA and Erik van Meijgaarden); no images are included.

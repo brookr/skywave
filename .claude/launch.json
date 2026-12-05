@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "center-demo",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd apps/center && SKYWAVE_DEMO=1 SKYWAVE_NOW=$(cat ../demo-data/now.txt) SKYWAVE_DATA=../../.data SKYWAVE_PORT=8090 uv run --project ../.. python -m skywave_center.server"],
+      "port": 8090
+    }
+  ]
+}
