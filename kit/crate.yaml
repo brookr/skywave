@@ -12,7 +12,7 @@ status: live
 maintainer: brookr
 accent: '#B83E0C'
 facts: [US stores]
-data: Only a rounded location leaves the house, for the weather forecast; sharing anything else stays off until a grown-up turns it on.
+data: Only a rounded location leaves the house, for the weather forecast, plus ordinary web requests (such as NASA's picture of the day, which loads straight from NASA), so those sites see the home's internet address; sharing anything else stays off until a grown-up turns it on.
 unit: {name: Mission}
 licenses: {code: MIT, content: CC-BY-SA-4.0}
 rules:
