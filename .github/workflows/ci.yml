@@ -33,6 +33,10 @@ jobs:
         run: uv run --locked pytest --cov=skywave_center --cov=tools --cov-report=term-missing:skip-covered --cov-fail-under=90
       - name: Build the public site
         run: uv run --locked python tools/build_site.py
+      - name: Write the crate card the hub shows, and scan the built site for private words
+        run: |
+          uv run --locked opencrate card --out site/dist/crate.json
+          uv run --locked opencrate scan --site site/dist
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

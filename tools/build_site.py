@@ -17,6 +17,10 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import yaml
+from opencrate.disclaimer import disclaimer_html as _disclaimer_html
+from opencrate.kit import load as _load_kit
+from opencrate.review import review_source as _review_source
+from opencrate.review import with_review_loader as _with_review_loader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from theme import with_theme  # noqa: E402  (light/dark on every page; see tools/theme.py)
@@ -455,8 +459,10 @@ def order_table(rows, stores) -> str:
 
 def disclaimer_html() -> str:
     """The fine print beside the shopping lists, from kit/disclaimer.yaml (the one place its words live)."""
-    d = yaml.safe_load((KIT / "disclaimer.yaml").read_text())
-    return f'<p class="fine">{e(d["text"].format(age=d["age"]))}</p>'
+    html_ = _disclaimer_html(ROOT)
+    if not html_:
+        raise FileNotFoundError("kit/disclaimer.yaml: every crate guide shows the fine print")
+    return html_
 
 
 def crate_page(parts_doc, features, missions, books: set[int] | None = None) -> str:
@@ -573,45 +579,19 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None) -> 
         tpl = tpl.replace(f"<!--{k}-->", v)
     return tpl
 
-# Review mode ("Review mode" in the opencrates.github.io README): every page carries this small loader. It does
-# nothing unless someone opened a page with ?edit, which turns review mode on in that browser; only then does it
-# load the hub's review.js, which lets the owner queue notes on words or blocks and file them as one GitHub issue.
-# It tells review.js which kit file a page's words come from, so fixes land in kit/ and never in site/dist.
-REVIEW_JS = "https://opencrates.org/review.js"
-REVIEW_REPO = "opencrates/skywave"
-REVIEW_IDS = [["^box-(\\d+)$", "kit/parts.yaml, box $1 (its mission words: kit/missions/$01-*.yaml)"],
-              ["^m(\\d+)-s(\\d+)$", "kit/missions/$1-*.yaml, guide step $2"]]
-REVIEW_LOADER = ('<script>(function(){try{var q=new URLSearchParams(location.search),k="oc-review";'
-                 'if(q.has("edit")){if(/^(off|0|false|no)$/i.test(q.get("edit")))localStorage.removeItem(k);'
-                 'else localStorage.setItem(k,"1")}'
-                 'if(localStorage.getItem(k)!=="1")return;var c=CONFIG,s=document.createElement("script");'
-                 's.src=c.src;s.dataset.ocReview="";s.dataset.repo=c.repo;s.dataset.kit=c.kit;s.dataset.kitIds=c.ids;'
-                 'document.head.appendChild(s)}catch(e){}})()</script>')
-
-
+# Review mode (hub README): every page carries a small loader that stays off for visitors. It lives in the Open Crate
+# format (opencrate.review); the repo it files notes on is `repo` in kit/crate.yaml.
 def review_source(rel: str) -> str:
     """Where the words on a generated page come from, for review notes."""
-    m = re.fullmatch(r"guide/m(\d\d)(-book)?\.html", rel)
-    if m:
-        found = sorted(KIT.glob(f"missions/{m[1]}-*.yaml"))
-        return (found[0].relative_to(ROOT).as_posix() if found else "kit/missions/") + (", levels (its parts list: kit/parts.yaml)" if m[2] else ", guide")
-    return {"index.html": "kit/missions/ and kit/features.yaml; page words in site/templates/kid.html",
-            "crate.html": "kit/parts.yaml; page words in site/templates/crate.html",
-            "guide/index.html": "kit/missions/; page words in tools/build_site.py"}.get(rel, "kit/")
+    return _review_source(rel, ROOT)
 
 
-def with_review_loader(rel: str, page: str) -> str:
+def with_review_loader(rel: str, page: str, kit=None) -> str:
     """The page with the review-mode loader just before its last </body> (or </html>)."""
-    cfg = json.dumps({"src": REVIEW_JS, "repo": REVIEW_REPO, "kit": review_source(rel), "ids": json.dumps(REVIEW_IDS)})
-    tag = REVIEW_LOADER.replace("CONFIG", cfg.replace("<", "\\u003c"))
-    for end in ("</body>", "</html>"):
-        head, sep, tail = page.rpartition(end)
-        if sep:
-            return head + tag + sep + tail
-    return page + tag
+    return _with_review_loader(rel, page, ROOT, kit)
 
 
-GENERATED = {".nojekyll", "index.html", "crate.html", "guide"}
+GENERATED = {".nojekyll", "index.html", "crate.html", "crate.json", "guide"}
 IGNORED = {".DS_Store", "Thumbs.db"}                     # left by the computer's file browser; safe to remove
 
 
@@ -622,7 +602,7 @@ def build(out: Path) -> None:
             rel = p.relative_to(out)
             if p.name in IGNORED or p.is_dir():
                 return True
-            return str(rel) in (".nojekyll", "index.html", "crate.html") or (rel.parts[0] == "guide" and len(rel.parts) == 2 and p.suffix == ".html")
+            return str(rel) in (".nojekyll", "index.html", "crate.html", "crate.json") or (rel.parts[0] == "guide" and len(rel.parts) == 2 and p.suffix == ".html")
         unexpected = sorted(str(p.relative_to(out)) for p in out.rglob("*") if not ours(p))
         if unexpected:
             raise SystemExit(f"{out} has files this script didn't make ({', '.join(unexpected)}); not wiping it")
@@ -638,11 +618,13 @@ def build(out: Path) -> None:
             if m.get("levels"):
                 pages[f"guide/m{m['mission']:02d}-book.html"] = book_page(m, parts, missions)
     pages = {rel: with_theme(text) if rel.endswith(".html") else text for rel, text in pages.items()}
+    kit = _load_kit(ROOT)                      # read once, and before anything is deleted: a bad kit leaves the old site
+    pages = {rel: with_review_loader(rel, text, kit) if rel.endswith(".html") else text for rel, text in pages.items()}
     if out.exists():
         shutil.rmtree(out)
     (out / "guide").mkdir(parents=True)
     for rel, text in pages.items():
-        (out / rel).write_text(with_review_loader(rel, text) if rel.endswith(".html") else text)
+        (out / rel).write_text(text)
 
 
 def main():
