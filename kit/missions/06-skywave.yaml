@@ -4,6 +4,10 @@ icon: wave
 color: '#4A3FA0'
 freq: AM · shortwave
 build_minutes: 60
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 65
+  timed: false                        # true once a family has timed it
+  what: Place 3 orders, one hardware-store trip (or use what you have), print and fold the mission book, pack the box.
 page:
   tile: AM · 31 stations on the air
   pitch: Hear AM radio from 1,000 miles away at night, and shortwave from around the world.

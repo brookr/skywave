@@ -4,6 +4,10 @@ icon: tree
 color: '#4E8A3E'
 freq: 915 MHz
 build_minutes: 180
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 120
+  timed: false                        # true once a family has timed it
+  what: Place 7 orders, one hardware-store trip (or use what you have), print and fold the mission book, set up the outpost's memory card, pick the fence post and the branch, pack the box.
 page:
   tile: Outpost online · 12.8 V
   pitch: >-

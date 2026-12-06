@@ -4,6 +4,10 @@ icon: dish
 color: '#2B8FD0'
 freq: 1694 MHz
 build_minutes: 120
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 75
+  timed: false                        # true once a family has timed it
+  what: Place 3 orders, one hardware-store trip (or use what you have), print and fold the mission book, check the dish's spot at the outpost, pack the box.
 page:
   tile: Earth picture 62% painted
   pitch: Catch pictures of the whole Earth from a weather satellite 22,000 miles up.

@@ -48,8 +48,9 @@ test("kid page shows all twelve missions and leads grown-ups to the crate guide,
 test("crate guide: each box is an order per store with how early to order", async ({ page }) => {
   await page.goto("/crate.html#box-6");
   await expect(page.locator("#box-6")).toHaveAttribute("open", "");
-  await expect(page.locator("#box-6 .sum-r span")).toHaveText("order 8 weeks ahead");   // the shortwave stick ships from China
-  await expect(page.locator("#box-4 .sum-r span")).toHaveText("order 3 weeks ahead");
+  await expect(page.locator("#box-6 .sum-r .ahead")).toHaveText("order 8 weeks ahead");   // the shortwave stick ships from China
+  await expect(page.locator("#box-4 .sum-r .ahead")).toHaveText("order 3 weeks ahead");
+  await expect(page.locator("#box-6 .sum-r .prep")).toHaveText(/^about \d+ min of prep$/);
   await expect(page.locator("#box-1 .printlist a")).toHaveText(["Mission book and patch", "Grown-up build guide"]);
   await expect(page.locator("#box-2 .printlist")).toContainText("still being written");
 });
@@ -81,13 +82,80 @@ test("Mission 1 guide: parts, steps, checks and feedback links", async ({ page }
   await expect(page.locator("h1").first()).toHaveText("Sky Command: mission book");
 });
 
-test("the kid page shows Sky Command's three levels", async ({ page }) => {
+test("the kid page shows Sky Command's three levels when its card opens", async ({ page }) => {
   await page.goto("/");
   const card = page.locator(".box").first();
   await expect(card.locator(".lv3 li")).toHaveCount(3);
+  await expect(card.locator(".lv3")).toBeHidden();                                  // folded away until asked for
+  await card.getByText("The build, the stars, the box").click();
+  await expect(card.locator(".lv3 li").first()).toBeVisible();
   await expect(card.locator(".lv3 li").first()).toContainText("Get it working Build it, set your alarm");
+  await expect(card.locator(".prep-note")).toContainText(/Your grown-up's prep for this box: about \d+ min/);
   await expect(page.locator(".box").nth(1).locator(".lv3")).toHaveCount(0);
+  await expect(page.locator(".box").nth(1).locator(".lv-soon")).toHaveCount(1);
 });
+
+test("every mission card shows its three stars, and the patch strip jumps to a card and opens it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".box")).toHaveCount(12);
+  for (const box of await page.locator(".box").all()) await expect(box.locator(".stars .lv-star")).toHaveCount(3);
+  await expect(page.locator(".box details.more[open]")).toHaveCount(0);
+  const cardHeights = await page.locator(".box").evaluateAll(bs => bs.map(b => b.getBoundingClientRect().height));
+  expect(Math.max(...cardHeights)).toBeLessThan(760);                                  // Mission 1 used to run past 1,000px
+  await page.locator("#jump").getByRole("link", { name: /Fox Hunt/ }).click();
+  await expect(page).toHaveURL(/#mission-12$/);
+  await expect(page.locator("#mission-12 details.more")).toHaveAttribute("open", "");
+  await expect(page.locator("#mission-12")).toBeInViewport();
+  const targets = await page.locator("#jump a").evaluateAll(as => as.map(a => !!document.querySelector(`article${a.getAttribute("href")}`)));
+  expect(targets).toEqual(Array(12).fill(true));                                       // every link lands on a card
+  await page.locator("#mission-12 details.more > summary").click();                    // close it, then the same link again
+  await expect(page.locator("#mission-12 details.more")).not.toHaveAttribute("open", "");
+  await page.locator("#jump").getByRole("link", { name: /Fox Hunt/ }).click();
+  await expect(page.locator("#mission-12 details.more")).toHaveAttribute("open", "");
+  await page.getByRole("button", { name: "See Weather Watcher on screen" }).click();    // the screen demo still works
+  await expect(page.locator("#fName")).toHaveText("Weather Watcher");
+});
+
+test("a mission link opens that card on arrival", async ({ page }) => {
+  await page.goto("/#mission-4");
+  await expect(page.locator("#mission-4 details.more")).toHaveAttribute("open", "");
+  await expect(page.locator("#mission-1 details.more")).not.toHaveAttribute("open", "");
+});
+
+// ---------- light and dark ----------
+test("pages follow the device, a pick sticks across pages, and picking it again goes back to the device", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const dark = await bg();
+  await expect(page.locator(".oc-theme button[aria-pressed=true]")).toHaveCount(0);   // nothing picked: following the device
+  await page.getByRole("button", { name: "Light" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "true");
+  expect(await bg()).not.toBe(dark);
+  await page.goto("/crate.html");                                                      // the pick carries to other pages
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Light" }).click();                           // click it again: back to the device
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
+  expect(await page.evaluate(() => localStorage.getItem("oc-theme"))).toBeNull();
+  await page.goto("/");
+  expect(await bg()).toBe(dark);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByRole("button", { name: "Dark" }).click();
+  expect(await bg()).toBe(dark);
+});
+
+for (const path of PAGES) {
+  test(`${path} in dark has no serious accessibility problems`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto(path);
+    await page.locator(".box details.more").evaluateAll(ds => ds.forEach(d => { d.open = true; }));
+    await page.locator("details.box").evaluateAll(ds => ds.forEach(d => { d.open = true; }));
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    const serious = violations.filter(v => ["serious", "critical"].includes(v.impact));
+    expect(serious.map(v => `${v.id}: ${v.nodes.length} × ${v.nodes[0].target}`)).toEqual([]);
+  });
+}
 
 // ---------- the full-screen mission demos on the kid page ----------
 async function openMission(page, n) {

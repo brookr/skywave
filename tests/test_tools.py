@@ -3,6 +3,7 @@
 Each sync rule in the README gets a test that breaks a copy of the real kit in exactly that way and
 checks the error is raised. A rule with no test here is a rule that can quietly stop working.
 """
+import html
 import importlib.util
 import json
 import re
@@ -977,3 +978,117 @@ def test_review_loader_goes_before_the_end_of_any_page():
     assert build_site.review_source("guide/m01-book.html").endswith(", levels (its parts list: kit/parts.yaml)")
     assert build_site.review_source("guide/m99.html") == "kit/missions/, guide"
     assert build_site.review_source("other.html") == "kit/"
+
+
+# ---------- grown-up prep time (kit/missions prep:) ----------
+
+def _missions():
+    return build_site.load()[2]
+
+
+def test_every_box_says_how_long_the_grown_ups_prep_takes():
+    """prep: is the one place a box's prep time lives: whole minutes, honest about being an estimate, plain words."""
+    missions = _missions()
+    assert len(missions) == 12
+    for m in missions:
+        p = m.get("prep")
+        assert isinstance(p, dict), m["mission"]
+        assert isinstance(p["minutes"], int) and 5 <= p["minutes"] <= 240, m["mission"]
+        assert isinstance(p["timed"], bool), m["mission"]
+        assert p["what"].strip().endswith(".") and not re.search(r"[<>`]", p["what"]), m["mission"]
+        assert re.search(r"\border\b|\borders\b", p["what"]) and "pack the box" in p["what"], m["mission"]
+
+
+def test_prep_shows_as_an_estimate_until_a_family_times_it():
+    m = {"prep": {"minutes": 45, "timed": False, "what": "x."}}
+    assert build_site.prep_time(m) == "about 45 min (estimate)"
+    m["prep"]["timed"] = True
+    assert build_site.prep_time(m) == "about 45 min"
+    assert build_site.prep_average([{"prep": {"minutes": 40}}, {"prep": {"minutes": 52}}]) == 45   # 46 → nearest 5
+    assert build_site.prep_average([{"prep": {"minutes": 60}}, {"prep": {"minutes": 70}}]) == 65
+
+
+def test_the_pages_show_each_boxs_prep_exactly_as_the_kit_says(site):
+    """The drift check: change a box's prep in kit/missions and every page that shows it changes with it."""
+    missions = _missions()
+    crate = (site / "crate.html").read_text()
+    kid = (site / "index.html").read_text()
+    for m in missions:
+        n, p = m["mission"], m["prep"]
+        box = crate[crate.index(f'id="box-{n}"'):]
+        box = box[:box.index("</details>")]
+        assert f"about {p['minutes']} min of prep" in box, n
+        assert html.escape(p["what"]) in box and build_site.prep_time(m) in box, n
+        powers = json.loads(re.search(r"const POWERS = (\[.*?\]);\n", kid)[1])
+        assert powers[n - 1]["n"] == n and powers[n - 1]["prep"] == html.escape(build_site.prep_time(m)), n
+        guide = site / f"guide/m{n:02d}.html"
+        if guide.exists():
+            assert html.escape(p["what"]) in guide.read_text(), n
+    avg = build_site.prep_average(missions)
+    assert f"<b>{avg} min</b><span>your prep for a typical box" in crate
+
+
+# ---------- light and dark (tools/theme.py) ----------
+
+def test_every_page_has_one_theme_toggle_and_its_script_in_the_head(site):
+    pages = sorted(site.rglob("*.html"))
+    assert pages
+    for f in pages:
+        text = f.read_text()
+        assert "<!--THEME-->" not in text, f
+        assert text.count('class="oc-theme"') == 1, f
+        assert text.count('value="light"') == 1 and text.count('value="dark"') == 1, f
+        head = text[:text.index("<title")]
+        assert 'localStorage.getItem(k)' in head and '"oc-theme"' in head, f      # runs before anything is drawn
+
+
+def test_every_page_has_dark_colors_for_the_device_and_for_a_pick(site):
+    for f in sorted(site.rglob("*.html")):
+        text = f.read_text()
+        assert re.search(r"prefers-color-scheme: ?dark\) ?\{ ?:root:not\(\[data-theme=light\]\)", text), f
+        assert re.search(r":root\[data-theme=dark\] ?\{", text), f
+
+
+def test_with_theme_needs_one_mark_and_a_title():
+    theme = _load("theme")
+    good = "<html><head><title>t</title></head><body><!--THEME--></body></html>"
+    out = theme.with_theme(good)
+    assert out.index(theme.HEAD) < out.index("<title") and theme.TOGGLE in out
+    for bad in ("<title>t</title>no mark", "<title>t</title><!--THEME--><!--THEME-->", "<!--THEME--> but no title"):
+        with pytest.raises(ValueError):
+            theme.with_theme(bad)
+
+
+# ---------- mission cards: short, with more on demand, and a list to jump to any of them ----------
+
+def test_each_mission_has_a_card_to_jump_to_with_its_details_folded_away(site):
+    kid = (site / "index.html").read_text()
+    missions = _missions()
+    assert '<a href="#mission-${p.n}">' in kid and 'id="mission-${p.n}"' in kid   # drawn by the page's script; e2e checks all 12
+    assert 'class="more"' in kid and "location.hash" in kid
+
+
+def test_each_boxs_prep_counts_the_orders_its_parts_list_really_needs():
+    """'Place 3 orders' has to stay true when kit/parts.yaml changes: one order per store with nothing local about it
+    (a hardware-store trip, your printer, things already at home and fees are not orders)."""
+    local = {"hardware", "print", "print3d", "custom", "home", "fees", "printables"}
+    parts, _, missions = build_site.load()
+    for m in missions:
+        n = m["mission"]
+        stores = {r["store"] for r in build_site.box_rows(parts, n) if r.get("kind") == "part" and not r.get("for_box")}
+        stores |= {r["store"] for pm in parts["missions"] if pm["mission"] != n for r in pm["rows"]
+                   if "id" in r and r.get("kind") == "part" and r.get("buy_with") == n}
+        orders = len(stores - local)
+        said = re.search(r"Place (\d+) orders?", m["prep"]["what"])
+        assert (int(said[1]) if said else 0) == orders, (n, orders, m["prep"]["what"])
+        assert ("hardware" in stores) == ("hardware-store trip" in m["prep"]["what"]), n
+
+
+def test_the_hubs_copy_of_the_theme_code_matches_this_one():
+    """The hub (opencrates.github.io) carries the theme script and toggle by hand; tools/theme.py says to keep them in
+    step. Runs when the hub sits next to this repo, as it does in the Open Crates workspace."""
+    hub = ROOT.parent / "opencrates.github.io" / "index.html"
+    if not hub.exists():
+        pytest.skip("the hub repo isn't checked out next to this one")
+    theme, text = _load("theme"), hub.read_text()
+    assert theme.JS in text and theme.CSS in text and theme.TOGGLE in text

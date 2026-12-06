@@ -4,6 +4,10 @@ icon: award
 color: '#B0462E'
 freq: 144 MHz · FCC exam
 build_minutes: 60
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 80
+  timed: false                        # true once a family has timed it
+  what: Place 2 orders, one hardware-store trip (or use what you have), print and fold the mission book, set up the FCC account and book an exam session, pack the box.
 page:
   tile: 14 hams on the map
   pitch: >-

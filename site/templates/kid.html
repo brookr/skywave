@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: kid-first, light only. Daytime-sky hero with a live orange station. Every Command Center screen is drawn at the real 800x480 (5:3) touchscreen size and scaled to fit, so home, full-screen apps, and the alarm demo all keep the same shape. */
+/* Layout: kid-first, light or dark (it follows the device until the reader picks one; tools/theme.py). Daytime-sky hero with a live orange station. Every Command Center screen is drawn at the real 800x480 (5:3) touchscreen size and scaled to fit, so home, full-screen apps, and the alarm demo all keep the same shape. */
 :root {
   color-scheme: light;
   --bg: #EEF4FB;
@@ -31,7 +31,10 @@
   --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
   --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --cloud: .85; --edge: transparent; --note-bg: #FFF4D6; --note-line: #E7B53A; --note-icon: #B07A00; --note-head: #8A5F00; --art-bg: transparent;
 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; --bg: #0B1626; --surface: #11233A; --ink: #E6F0FA; --muted: #A3B8D0; --line: #26415F; --accent-ink: #FF8A5C; --soft: #183252; --sky-top: #0A1B36; --sky-bottom: #0B1626; --grownup: #0E1D30; --cloud: .07; --edge: #26415F; --note-bg: #2A230F; --note-line: #8A6A1A; --note-icon: #E7B53A; --note-head: #F2C14E; --art-bg: #C8D6E8; } }
+:root[data-theme=dark] { color-scheme: dark; --bg: #0B1626; --surface: #11233A; --ink: #E6F0FA; --muted: #A3B8D0; --line: #26415F; --accent-ink: #FF8A5C; --soft: #183252; --sky-top: #0A1B36; --sky-bottom: #0B1626; --grownup: #0E1D30; --cloud: .07; --edge: #26415F; --note-bg: #2A230F; --note-line: #8A6A1A; --note-icon: #E7B53A; --note-head: #F2C14E; --art-bg: #C8D6E8; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; }
@@ -222,11 +225,12 @@ button { font: inherit; }
     radial-gradient(44px 22px at 16% 19%, #fff 60%, transparent 62%),
     radial-gradient(80px 30px at 58% 9%, #fff 60%, transparent 62%),
     radial-gradient(50px 24px at 62% 6%, #fff 60%, transparent 62%),
-    radial-gradient(70px 26px at 92% 30%, #fff 60%, transparent 62%); opacity: .85; }
+    radial-gradient(70px 26px at 92% 30%, #fff 60%, transparent 62%); opacity: var(--cloud); }
 .sky > * { position: relative; }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.04em; }
 .logo svg { width: 36px; height: 36px; color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 22px; }
 .nav-links { display: flex; gap: 22px; font-weight: 800; font-size: 15px; }
 .nav-links a { text-decoration: none; color: var(--muted); }
 .nav-links a:hover { color: var(--ink); }
@@ -326,14 +330,36 @@ button { font: inherit; }
 /* ---------- missions ---------- */
 .arc { display: grid; gap: 18px; margin-bottom: 52px; }
 .arc-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.arc-head .rank-pill { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; background: var(--ink); color: var(--sun); padding: 6px 12px; border-radius: 999px; }
+.arc-head .rank-pill { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; background: #10213A; border: 1px solid var(--edge); color: var(--sun); padding: 6px 12px; border-radius: 999px; }
 .arc-head h3 { font-size: 30px; }
 .arc-head span.sub { color: var(--muted); font-weight: 700; flex-basis: 100%; }
 .boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.box { background: var(--surface); border: 3px solid var(--line); border-radius: 22px; padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-align: left; color: var(--ink); cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
-.box:hover { border-color: var(--accent); transform: translateY(-3px); }
-.box.active { border-color: var(--accent); }
-.art { position: relative; aspect-ratio: 12 / 7; max-width: 100%; border-bottom: 3px solid var(--line); }
+.boxes { align-items: start; }
+.box { background: var(--surface); border: 3px solid var(--line); border-radius: 22px; padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-align: left; color: var(--ink); scroll-margin-top: 16px; transition: border-color .15s ease; }
+.box:hover, .box:target, .box.active { border-color: var(--accent); }
+.art { position: relative; aspect-ratio: 12 / 7; max-width: 100%; border-bottom: 3px solid var(--line); background: var(--art-bg); }
+button.art { display: block; width: 100%; padding: 0; margin: 0; border-width: 0 0 3px; background: var(--art-bg); cursor: pointer; font: inherit; color: inherit; }
+button.art:hover svg { transform: scale(1.03); } button.art svg { transition: transform .2s ease; }
+.stars { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--muted); }
+.star-row { display: inline-flex; gap: 2px; }
+.star-row .lv-star { width: 24px; height: 24px; margin: 0; }
+.more { border-top: 2px dashed var(--line); padding-top: 8px; }
+.more > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 36px; font-weight: 900; font-size: 15px; color: var(--accent-ink); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; font-family: var(--mono); font-size: 22px; line-height: 1; }
+.more[open] > summary::after { content: "–"; }
+.more-body { display: grid; gap: 12px; padding-top: 8px; }
+.lv-soon, .prep-note { font-size: 14px; font-weight: 700; color: var(--muted); }
+.see { background: none; border: 2px solid var(--line); border-radius: 999px; padding: 6px 12px; font: 800 13px var(--body); color: var(--ink); cursor: pointer; }
+.see:hover { border-color: var(--accent); }
+.mission-jump { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0 0 48px; padding: 0; list-style: none; }
+.mission-jump a { display: grid; justify-items: center; align-content: start; gap: 6px; height: 100%; padding: 12px 6px 10px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg); text-decoration: none; text-align: center; font-weight: 800; font-size: 14px; line-height: 1.15; }
+.mission-jump a:hover { border-color: var(--accent); }
+.mission-jump .patch { width: 40px; height: 40px; }
+.mission-jump .patch svg { width: 20px; height: 20px; }
+.mission-jump small { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+@media (max-width: 760px) { .mission-jump { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .mission-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mission-jump a { font-size: 13px; } }
 .art svg { display: block; width: 100%; height: 100%; }
 .art .bonus { position: absolute; top: 10px; right: 10px; background: var(--sun); color: #10213A; font-weight: 900; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
 .box-body { padding: 18px 20px 20px; display: grid; gap: 12px; align-content: start; }
@@ -348,27 +374,27 @@ button { font: inherit; }
 .inbox-label { font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .inbox-items { display: flex; flex-wrap: wrap; gap: 6px; }
 .inbox-items span { font-size: 13px; font-weight: 800; background: var(--bg); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
-.build { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: #FFF4D6; border: 2px dashed #E7B53A; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
-.build svg { width: 30px; height: 30px; color: #B07A00; }
-.build b { display: block; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #8A5F00; }
+.build { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: var(--note-bg); border: 2px dashed var(--note-line); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+.build svg { width: 30px; height: 30px; color: var(--note-icon); }
+.build b { display: block; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--note-head); }
 .fact { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
 .fact::before { content: "Whoa: "; color: var(--accent); font-weight: 900; }
 .lv3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .lv3 li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; font-size: 14px; font-weight: 700; }
 .lv3 b { font-weight: 900; }
 .lv-star { width: 20px; height: 20px; color: var(--accent-ink); margin-top: 1px; }
-.box-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-family: var(--mono); font-weight: 700; color: var(--muted); }
+.box-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; font-family: var(--mono); font-weight: 700; color: var(--muted); }
 @media (max-width: 960px) { .boxes { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .boxes { grid-template-columns: 1fr; } }
 
 /* ---------- box 1 ---------- */
 .inside { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
-.inside-art { border-radius: 22px; overflow: hidden; border: 3px solid var(--line); margin-bottom: 20px; aspect-ratio: 12 / 7; max-width: 100%; }
+.inside-art { border-radius: 22px; overflow: hidden; border: 3px solid var(--line); background: var(--art-bg); margin-bottom: 20px; aspect-ratio: 12 / 7; max-width: 100%; }
 .inside-art svg { display: block; width: 100%; height: 100%; }
 .inside ul { list-style: none; padding: 0; margin: 0; display: grid; }
 .inside li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 2px dashed var(--line); font-weight: 800; }
 .inside li span:last-child { color: var(--muted); font-weight: 700; text-align: right; }
-.secret { background: var(--ink); color: #EAF3FF; border-radius: 24px; padding: 28px; display: grid; gap: 14px; }
+.secret { background: #10213A; border: 2px solid var(--edge); color: #EAF3FF; border-radius: 24px; padding: 28px; display: grid; gap: 14px; }
 .secret h3 { font-size: 28px; color: var(--sun); }
 .secret p { color: #A9C0DC; }
 .code { font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: .18em; background: #000; color: var(--glow); border-radius: 12px; padding: 14px; text-align: center; overflow-wrap: anywhere; }
@@ -396,7 +422,7 @@ button { font: inherit; }
 .compare { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px; background: var(--surface); border-radius: 18px; overflow: hidden; }
 .compare th, .compare td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 .compare thead th { font-family: var(--display); font-size: 17px; }
-.compare thead th:last-child { background: var(--accent-ink); color: #fff; }
+.compare thead th:last-child { background: #B83E0C; color: #fff; }
 .compare td:first-child { font-weight: 800; width: 26%; }
 .compare td:nth-child(2) { color: var(--muted); }
 .compare td:last-child { font-weight: 700; }
@@ -422,16 +448,16 @@ button { font: inherit; }
 .subhead { font-size: 22px; margin-bottom: 16px; }
 
 /* ---------- final ---------- */
-.final { background: var(--sun); }
+.final { background: var(--sun); color: #10213A; }
 .final .wrap { display: grid; gap: 20px; justify-items: center; text-align: center; padding-block: 80px; }
-.final .eyebrow { color: var(--ink); }
+.final .eyebrow { color: #10213A; }
 .final h2 { font-size: clamp(36px, 6vw, 64px); max-width: 16ch; }
 .final p { color: #3B4A60; max-width: 46ch; font-size: 19px; font-weight: 700; }
 footer { font-size: 13px; color: var(--muted); }
 footer .wrap { padding-block: 24px; }
 
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
-  background: var(--ink); color: #fff; font-weight: 900; font-size: 18px; padding: 16px 24px; border-radius: 16px; transition: opacity .2s ease, transform .2s ease; max-width: calc(100% - 32px); text-align: center; z-index: 40; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  background: #10213A; border: 2px solid var(--edge); color: #fff; font-weight: 900; font-size: 18px; padding: 16px 24px; border-radius: 16px; transition: opacity .2s ease, transform .2s ease; max-width: calc(100% - 32px); text-align: center; z-index: 40; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -467,12 +493,15 @@ footer .wrap { padding-block: 24px; }
   <header class="nav">
     <div class="wrap">
       <div class="logo"><svg aria-hidden="true"><use href="#i-logo"/></svg>SKYWAVE</div>
-      <nav class="nav-links" aria-label="Page sections">
-        <a href="#alarm">Sunrise alarm</a>
-        <a href="#missions">The 12 missions</a>
-        <a href="#grownups">Grown-up zone</a>
-        <a href="crate.html">Crate guide</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#alarm">Sunrise alarm</a>
+          <a href="#missions">The 12 missions</a>
+          <a href="#grownups">Grown-up zone</a>
+          <a href="crate.html">Crate guide</a>
+        </nav>
+        <!--THEME-->
+      </div>
     </div>
   </header>
 
@@ -626,8 +655,9 @@ footer .wrap { padding-block: 24px; }
     <div class="section-head">
       <span class="eyebrow">The 12 missions</span>
       <h2>Earn all 12 patches. Become Commander.</h2>
-      <p>Here's what comes in every box. Every 3 missions you earn a new rank. Tap any mission to see it on your screen.</p>
+      <p>Here's what comes in every box. Every 3 missions you earn a new rank, and every mission has 3 stars to earn. Tap a patch to jump to its mission, then open the card to see the build, the stars and what's in the box.</p>
     </div>
+    <ol class="mission-jump" id="jump" aria-label="Jump to a mission"></ol>
     <div id="arcs"></div>
   </div>
 </section>
@@ -1011,29 +1041,44 @@ document.getElementById("arcs").innerHTML = ARCS.map(a => `
     <div class="arc-head"><span class="rank-pill">RANK: ${a.rank.toUpperCase()}</span><h3>${a.title}</h3><span class="sub">${a.sub}</span></div>
     <div class="boxes">
       ${POWERS.filter(p => p.n >= a.range[0] && p.n <= a.range[1]).map(p => `
-        <button class="box" type="button" data-n="${p.n}">
-          <div class="art">${artSvg(p.n, p.color)}${p.bonus ? `<span class="bonus">${p.bonus}</span>` : ""}</div>
+        <article class="box" id="mission-${p.n}" data-n="${p.n}" aria-labelledby="mission-${p.n}-name">
+          <button class="art show" type="button" aria-label="See ${p.name} on the Command Center screen">${artSvg(p.n, p.color)}${p.bonus ? `<span class="bonus">${p.bonus}</span>` : ""}</button>
           <div class="box-body">
             <div class="box-top">
               <span class="patch" style="--pc:${p.color}">${icon(p.icon)}</span>
-              <span class="box-id"><span class="box-no">MISSION ${pad(p.n)}</span><h4>${p.name}</h4></span>
+              <span class="box-id"><span class="box-no">MISSION ${pad(p.n)}</span><h4 id="mission-${p.n}-name">${p.name}</h4></span>
             </div>
             <p class="doit">${p.doit}</p>
-            <div class="build">${icon("wrench")}<span><b>${p.label || "Build time: about " + p.mins + " min"}</b>${p.build}</span></div>
-            ${p.levels && p.levels.length ? `<ol class="lv3" aria-label="Three levels">${p.levels.map(l => `<li>${starSvg}<span><b>${l.name}</b> ${l.summary}</span></li>`).join("")}</ol>` : ""}
-            <div class="inbox"><span class="inbox-label">In the box</span><div class="inbox-items">${p.items.map(i => `<span>${i}</span>`).join("")}</div></div>
-            <p class="fact">${p.fact}</p>
-            <div class="box-foot"><span>${p.freq}</span><span>Tap to see it on screen</span></div>
+            <div class="stars"><span class="star-row" aria-hidden="true">${starSvg.repeat(3)}</span><span>3 stars to earn</span></div>
+            <details class="more">
+              <summary>The build, the stars, the box</summary>
+              <div class="more-body">
+                <div class="build">${icon("wrench")}<span><b>${p.label || "Build time: about " + p.mins + " min"}</b>${p.build}</span></div>
+                ${p.levels && p.levels.length ? `<ol class="lv3" aria-label="Three levels">${p.levels.map(l => `<li>${starSvg}<span><b>${l.name}</b> ${l.summary}</span></li>`).join("")}</ol>`
+                  : `<p class="lv-soon">Its three levels are still being written: get it working, figure it out, push it further.</p>`}
+                <div class="inbox"><span class="inbox-label">In the box</span><div class="inbox-items">${p.items.map(i => `<span>${i}</span>`).join("")}</div></div>
+                <p class="fact">${p.fact}</p>
+                <p class="prep-note">Your grown-up's prep for this box: ${p.prep}.</p>
+              </div>
+            </details>
+            <div class="box-foot"><span>${p.freq}</span><button class="see show" type="button" aria-label="See ${p.name} on screen">See it on screen</button></div>
           </div>
-        </button>`).join("")}
+        </article>`).join("")}
     </div>
   </div>`).join("");
 document.getElementById("box1art").innerHTML = artSvg(1, POWERS[0].color);
 
-document.querySelectorAll(".box").forEach(b => b.addEventListener("click", () => {
-  setMonth(+b.dataset.n, true);
+document.getElementById("jump").innerHTML = POWERS.map(p =>
+  `<li><a href="#mission-${p.n}"><span class="patch" style="--pc:${p.color}">${icon(p.icon)}</span><small>${pad(p.n)}</small>${p.name}</a></li>`).join("");
+document.querySelectorAll(".box .show").forEach(b => b.addEventListener("click", () => {
+  setMonth(+b.closest(".box").dataset.n, true);
   document.querySelector(".station").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
 }));
+/* a jump to a mission (the patch strip, or a link to #mission-3) opens its card */
+const openTarget = () => { const box = /^#mission-\d+$/.test(location.hash) && document.querySelector(location.hash); if (box) box.querySelector(".more").open = true; };
+addEventListener("hashchange", openTarget);
+document.getElementById("jump").addEventListener("click", ev => { if (ev.target.closest("a")) setTimeout(openTarget); });   /* the same link again: no hashchange */
+openTarget();
 slider.addEventListener("input", () => setMonth(+slider.value, true));
 nextBtn.addEventListener("click", () => setMonth(current === 12 ? 1 : current + 1, true));
 
@@ -1480,22 +1525,22 @@ document.getElementById("feature").addEventListener("click", () => openFull(curr
   const colorOf = m => POWERS[m - 1].color;
   let s = `<svg viewBox="0 0 1060 400" role="img" aria-label="Radio spectrum from 100 kilohertz to 10 gigahertz with the signals Skywave missions use">`;
   s += `<defs><linearGradient id="specGrad" x1="0" x2="1"><stop offset="0" stop-color="#C9B6FF"/><stop offset=".5" stop-color="#9EE6DA"/><stop offset="1" stop-color="#FFD66B"/></linearGradient></defs>`;
-  s += `<rect x="${X0}" y="${AX - 10}" width="${5 * PX}" height="20" rx="10" fill="url(#specGrad)" stroke="#10213A" stroke-width="2"/>`;
+  s += `<rect x="${X0}" y="${AX - 10}" width="${5 * PX}" height="20" rx="10" fill="url(#specGrad)" stroke="currentColor" stroke-width="2"/>`;
   const sdrEnd = x(1.75e9);
   s += `<rect x="${X0}" y="${AX - 30}" width="${sdrEnd - X0}" height="12" rx="6" fill="#F2581B"/>`;
   s += `<text x="${X0 + 10}" y="${AX - 21}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9" fill="#fff" letter-spacing="1">YOUR RECEIVER STICKS HEAR ALL OF THIS: 100 kHz – 1.75 GHz</text>`;
   [[1e5,"100 kHz","3 km waves"],[1e6,"1 MHz","300 m"],[1e7,"10 MHz","30 m"],[1e8,"100 MHz","3 m"],[1e9,"1 GHz","30 cm"],[1e10,"10 GHz","3 cm"]].forEach(([hz, a, b]) => {
     const tx = x(hz);
-    s += `<line x1="${tx}" y1="${AX + 10}" x2="${tx}" y2="${AX + 16}" stroke="#10213A" stroke-width="2"/>`;
-    s += `<text x="${tx}" y="${AX + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10" fill="#10213A">${a}</text>`;
-    s += `<text x="${tx}" y="${AX + 40}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4E6180">${b}</text>`;
+    s += `<line x1="${tx}" y1="${AX + 10}" x2="${tx}" y2="${AX + 16}" stroke="currentColor" stroke-width="2"/>`;
+    s += `<text x="${tx}" y="${AX + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10" fill="currentColor">${a}</text>`;
+    s += `<text x="${tx}" y="${AX + 40}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" style="fill:var(--muted)">${b}</text>`;
   });
   [...top, ...bottom].forEach(c => { const a = x(c.lo), b = Math.max(x(c.hi), a + 3); s += `<rect x="${a}" y="${AX - 10}" width="${b - a}" height="20" fill="${colorOf(c.m)}" opacity=".9"/>`; });
   const label = (c, ly, anchorY, elbowY) => {
     const tx = (x(c.lo) + x(c.hi)) / 2, col = colorOf(c.m), ey = elbowY < AX ? AX - 10 : AX + 10;
     return `<polyline points="${c.lx},${anchorY} ${c.lx},${elbowY} ${tx},${ey}" fill="none" stroke="${col}" stroke-width="2"/>` +
-      `<circle cx="${tx}" cy="${ey}" r="3.5" fill="${col}" stroke="#10213A" stroke-width="1.5"/>` +
-      `<text x="${c.lx}" y="${ly}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="15" fill="#10213A">${c.name}</text>` +
+      `<circle cx="${tx}" cy="${ey}" r="3.5" fill="${col}" stroke="currentColor" stroke-width="1.5"/>` +
+      `<text x="${c.lx}" y="${ly}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="15" fill="currentColor">${c.name}</text>` +
       `<text x="${c.lx}" y="${ly + 15}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="${col}">${c.f}</text>`;
   };
   top.forEach(c => { const ly = c.row === 0 ? 24 : 78; s += label(c, ly, ly + 22, AX - 44); });
@@ -1503,9 +1548,9 @@ document.getElementById("feature").addEventListener("click", () => openFull(curr
   let d = "", ph = 0;
   for (let px = X0; px <= X0 + 5 * PX; px += 1) { const lam = 140 * Math.pow(7 / 140, (px - X0) / (5 * PX)); ph += 2 * Math.PI / lam; d += (px === X0 ? "M" : "L") + px + " " + (372 + 10 * Math.sin(ph)).toFixed(1); }
   s += `<path d="${d}" fill="none" stroke="#3B6FD9" stroke-width="2.5"/>`;
-  s += `<text x="${X0}" y="398" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#4E6180">Long waves</text>`;
-  s += `<text x="${X0 + 5 * PX}" y="398" text-anchor="end" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#4E6180">Short waves</text>`;
-  s += `<text x="${X0 + 5 * PX + 12}" y="${AX + 4}" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#4E6180">→ light</text>`;
+  s += `<text x="${X0}" y="398" font-family="Nunito, sans-serif" font-weight="800" font-size="12" style="fill:var(--muted)">Long waves</text>`;
+  s += `<text x="${X0 + 5 * PX}" y="398" text-anchor="end" font-family="Nunito, sans-serif" font-weight="800" font-size="12" style="fill:var(--muted)">Short waves</text>`;
+  s += `<text x="${X0 + 5 * PX + 12}" y="${AX + 4}" font-family="Nunito, sans-serif" font-weight="800" font-size="11" style="fill:var(--muted)">→ light</text>`;
   document.getElementById("spectrum").innerHTML = s + `</svg>`;
 })();
 

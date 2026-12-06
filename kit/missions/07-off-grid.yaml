@@ -4,6 +4,10 @@ icon: sun
 color: '#D9A21B'
 freq: Solar
 build_minutes: 120
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 70
+  timed: false                        # true once a family has timed it
+  what: Place 5 orders, print and fold the mission book, read the battery safety notes and check the fuse and cables, pack the box.
 page:
   tile: Battery 12.6 V · full
   pitch: Build a solar power station that keeps Command Center running when the power goes out.

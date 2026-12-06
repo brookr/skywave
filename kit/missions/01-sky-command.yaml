@@ -4,6 +4,10 @@ icon: moon
 color: '#3B6FD9'
 freq: Wi-Fi
 build_minutes: 60
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 75
+  timed: false                        # true once a family has timed it
+  what: Place 2 orders, one hardware-store trip (or use what you have), print and fold the mission book, put Raspberry Pi OS and Skywave's software on the memory card, pack the box.
 page:
   tile: Moon 84% · Saturn up tonight
   pitch: >-

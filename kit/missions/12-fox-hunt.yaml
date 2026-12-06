@@ -4,6 +4,10 @@ icon: target
 color: '#10213A'
 freq: 915 MHz · your code
 build_minutes: 60
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 40
+  timed: false                        # true once a family has timed it
+  what: Place 1 order, print the cards, print and fold the mission book, pack the box.
 page:
   tile: 'Fox signal: HOT · 4 bars'
   pitch: Build a hidden beacon, hide it, and race to track it down. Then code a power of your own.

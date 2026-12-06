@@ -4,6 +4,10 @@ icon: pin
 color: '#6C4BD1'
 freq: GPS
 build_minutes: 60
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 50
+  timed: false                        # true once a family has timed it
+  what: Place 3 orders, print the cards, print and fold the mission book, pack the box.
 page:
   tile: 'Explorer: 0.8 mi NE'
   pitch: Level up your messenger to type messages back and show up on Command Center's map.

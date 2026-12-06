@@ -4,6 +4,10 @@ icon: therm
 color: '#E0892B'
 freq: 433 · 162 · 403 MHz
 build_minutes: 60
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 60
+  timed: false                        # true once a family has timed it
+  what: Place 3 orders, one hardware-store trip (or use what you have), print and fold the mission book, pack the box.
 page:
   tile: Backyard 38°F · no alerts
   pitch: >-
