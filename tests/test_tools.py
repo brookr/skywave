@@ -910,7 +910,8 @@ def test_the_crate_guide_says_where_things_stand(site):
 
 def test_the_pages_point_at_the_public_repo_and_its_licenses(site):
     for page in ("index.html", "crate.html"):
-        assert 'href="https://github.com/brookr/skywave"' in (site / page).read_text(), page
+        assert 'href="https://github.com/opencrates/skywave"' in (site / page).read_text(), page
+        assert 'Skywave is an <a href="https://opencrates.org/">Open Crate</a>' in (site / page).read_text(), page
     crate = (site / "crate.html").read_text()
     assert "MIT-licensed" in crate and "CC BY-SA" in crate
     assert (ROOT / "LICENSE").read_text().startswith("MIT License")

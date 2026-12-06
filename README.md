@@ -6,7 +6,7 @@ the box, and the kid builds what's inside.
 
 Site: the kid page (`index.html`), the grown-ups' crate guide (`crate.html`: every box as one order per store, how
 early to order, cost trade-offs) and the build guides with printable mission books (`guide/`), published from
-this repo by GitHub Pages at https://brookr.github.io/skywave/.
+this repo by GitHub Pages at https://opencrates.org/skywave/.
 
 ## One source of truth
 

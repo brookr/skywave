@@ -19,7 +19,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT, DIST = ROOT / "kit", ROOT / "site" / "dist"
-REPO = "brookr/skywave"
+REPO = "opencrates/skywave"
 WHO = {"kid": "Kid", "grown-up": "Grown-up", "grown-up helps": "Kid, grown-up helps", "together": "Together"}
 e = html.escape
 

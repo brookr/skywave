@@ -11,7 +11,7 @@ concepts, logbook), the page templates under site/templates/, the docs under doc
 the site, build guides and printable mission books generated from them.
 
 You may share and adapt it for any purpose, including commercially, as long as you
-credit "The Skywave contributors" with a link to https://github.com/brookr/skywave,
+credit "The Skywave contributors" with a link to https://github.com/opencrates/skywave,
 say if you changed it, and share what you make from it under the same license.
 
 Everything else in this repository (the Command Center app, tools, tests) is software
