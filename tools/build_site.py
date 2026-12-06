@@ -538,6 +538,44 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None) -> 
         tpl = tpl.replace(f"<!--{k}-->", v)
     return tpl
 
+# Review mode ("Review mode" in the opencrates.github.io README): every page carries this small loader. It does
+# nothing unless someone opened a page with ?edit, which turns review mode on in that browser; only then does it
+# load the hub's review.js, which lets the owner queue notes on words or blocks and file them as one GitHub issue.
+# It tells review.js which kit file a page's words come from, so fixes land in kit/ and never in site/dist.
+REVIEW_JS = "https://opencrates.org/review.js"
+REVIEW_REPO = "opencrates/skywave"
+REVIEW_IDS = [["^box-(\\d+)$", "kit/parts.yaml, box $1 (its mission words: kit/missions/$01-*.yaml)"],
+              ["^m(\\d+)-s(\\d+)$", "kit/missions/$1-*.yaml, guide step $2"]]
+REVIEW_LOADER = ('<script>(function(){try{var q=new URLSearchParams(location.search),k="oc-review";'
+                 'if(q.has("edit")){if(/^(off|0|false|no)$/i.test(q.get("edit")))localStorage.removeItem(k);'
+                 'else localStorage.setItem(k,"1")}'
+                 'if(localStorage.getItem(k)!=="1")return;var c=CONFIG,s=document.createElement("script");'
+                 's.src=c.src;s.dataset.ocReview="";s.dataset.repo=c.repo;s.dataset.kit=c.kit;s.dataset.kitIds=c.ids;'
+                 'document.head.appendChild(s)}catch(e){}})()</script>')
+
+
+def review_source(rel: str) -> str:
+    """Where the words on a generated page come from, for review notes."""
+    m = re.fullmatch(r"guide/m(\d\d)(-book)?\.html", rel)
+    if m:
+        found = sorted(KIT.glob(f"missions/{m[1]}-*.yaml"))
+        return (found[0].relative_to(ROOT).as_posix() if found else "kit/missions/") + (", levels (its parts list: kit/parts.yaml)" if m[2] else ", guide")
+    return {"index.html": "kit/missions/ and kit/features.yaml; page words in site/templates/kid.html",
+            "crate.html": "kit/parts.yaml; page words in site/templates/crate.html",
+            "guide/index.html": "kit/missions/; page words in tools/build_site.py"}.get(rel, "kit/")
+
+
+def with_review_loader(rel: str, page: str) -> str:
+    """The page with the review-mode loader just before its last </body> (or </html>)."""
+    cfg = json.dumps({"src": REVIEW_JS, "repo": REVIEW_REPO, "kit": review_source(rel), "ids": json.dumps(REVIEW_IDS)})
+    tag = REVIEW_LOADER.replace("CONFIG", cfg.replace("<", "\\u003c"))
+    for end in ("</body>", "</html>"):
+        head, sep, tail = page.rpartition(end)
+        if sep:
+            return head + tag + sep + tail
+    return page + tag
+
+
 GENERATED = {".nojekyll", "index.html", "crate.html", "guide"}
 IGNORED = {".DS_Store", "Thumbs.db"}                     # left by the computer's file browser; safe to remove
 
@@ -568,7 +606,7 @@ def build(out: Path) -> None:
         shutil.rmtree(out)
     (out / "guide").mkdir(parents=True)
     for rel, text in pages.items():
-        (out / rel).write_text(text)
+        (out / rel).write_text(with_review_loader(rel, text) if rel.endswith(".html") else text)
 
 
 def main():

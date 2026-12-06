@@ -942,3 +942,38 @@ def test_fine_print_shows_once_on_the_crate_guide_only(tmp_path):
     for f in tmp_path.rglob("*.html"):
         if f.name != "crate.html":
             assert "recommendations only" not in f.read_text(), f
+
+
+def test_every_page_carries_the_review_loader_that_stays_off_for_visitors(tmp_path):
+    """Review mode (hub README): one tiny loader per page, which only loads the hub's review.js after ?edit, and which
+    names a real kit file as the source of each page's words, so review notes lead back to kit/, not site/dist."""
+    import json as _json
+    build_site.build(tmp_path)
+    pages = sorted(tmp_path.rglob("*.html"))
+    assert pages
+    for f in pages:
+        text = f.read_text()
+        assert text.count('k="oc-review"') == 1, f
+        tag = text[text.index('<script>(function(){try{var q=new URLSearchParams'):]
+        tag = tag[:tag.index("</script>")]
+        assert 'if(localStorage.getItem(k)!=="1")return;' in tag            # visitors stop here
+        assert tag.index("return;") < tag.index("createElement")
+        cfg = _json.loads(re.search(r"var c=(\{.*?\}),s=", tag)[1])
+        assert cfg["src"] == "https://opencrates.org/review.js"
+        assert cfg["repo"] == build_site.REVIEW_REPO and cfg["repo"].startswith("opencrates/")
+        rel = f.relative_to(tmp_path).as_posix()
+        source = cfg["kit"].split(";")[0].split(",")[0].split(" and ")[0]
+        assert (build_site.ROOT / source).exists(), (rel, source)
+        for pattern, hint in _json.loads(cfg["ids"]):
+            re.compile(pattern)
+            assert hint.startswith("kit/")
+        assert text.index('k="oc-review"') > text.rfind("<body") or "<body" not in text
+
+
+def test_review_loader_goes_before_the_end_of_any_page():
+    assert build_site.with_review_loader("crate.html", "<html><body>x</body></html>").endswith("</script></body></html>")
+    assert build_site.with_review_loader("index.html", "<html>x</html>").endswith("</script></html>")
+    assert build_site.with_review_loader("index.html", "x").endswith("</script>")
+    assert build_site.review_source("guide/m01-book.html").endswith(", levels (its parts list: kit/parts.yaml)")
+    assert build_site.review_source("guide/m99.html") == "kit/missions/, guide"
+    assert build_site.review_source("other.html") == "kit/"
