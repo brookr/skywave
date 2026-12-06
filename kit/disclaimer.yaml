@@ -1,0 +1,7 @@
+# The one fine-print notice, shown once on the crate guide next to the shopping lists (never on the kid page).
+# {age} is filled in from `age`. When the shared Open Crate format lands, this text moves there once.
+age: 12 and up
+text: >-
+  Fine print: the parts and steps here are recommendations only and may contain mistakes. You choose what to buy
+  and you supervise the build. Suggested age: {age}, with a grown-up supervising. Provided as is, with no
+  warranty. Nothing is sold here.
