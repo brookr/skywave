@@ -36,7 +36,7 @@ Every fact lives in exactly one place. Everything else is generated from it and 
 - two app modules claim the same feature, or a module's MANIFEST isn't registered in `missions/__init__.py`;
 - a guide step names a bench test pytest wouldn't actually run (nested, in a non-`Test` class, or skipped);
 - a parts-table feature row points at another mission's feature;
-- a launcher starts Chromium without the flag that lets the alarm make sound;
+- a launcher starts Chromium without the flag that lets the alarm play sound;
 - kit page text contains markup (the kid page shows it as HTML, so it must be plain words);
 - a written guide doesn't have three levels, level 1 doesn't list every build step or isn't all checked by Command
   Center, levels 2 and 3 don't have three tasks, or level 2 has no why question;

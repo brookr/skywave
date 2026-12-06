@@ -926,7 +926,7 @@ missions:
     name: Lightning sensor
     model: DFRobot Gravity SEN0290 (AS3935)
     job: >-
-      Distance to lightning, up to ~25 mi; mounts on a 1 m Qwiic lead away from the Pi and screen, which make electrical
+      Distance to lightning, up to ~25 mi; mounts on a 1 m Qwiic lead away from the Pi and screen, which give off electrical
       noise
     price: 21.9
     price_status: test

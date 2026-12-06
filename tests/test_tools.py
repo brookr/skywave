@@ -844,6 +844,17 @@ def whole_word(w: str) -> str:
     return (r"(?<!\w)" if w[:1].isalnum() else "") + re.escape(w) + (r"(?!\w)" if w[-1:].isalnum() else "")
 
 
+@pytest.mark.parametrize("page", ["index.html", "crate.html"])
+def test_make_only_ever_means_making_the_crate(site, page):
+    """Open Crates' words: a grown-up makes the crate (orders, prints, packs), a kid builds what's in it, and someone
+    designs a crate. 'Make' never means anything else on the pages families read."""
+    text = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", (site / page).read_text())
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
+    loose = [m.group(0) for m in re.finditer(r"(?i)\b(make|makes|making|made|maker|makers)\b.{0,24}", text)
+             if not re.match(r"(?i)(make|makes|making) the crates?\b", m.group(0))]
+    assert not loose, loose
+
+
 def test_whole_word_matches_an_address_prefix_but_not_inside_words():
     assert re.search(whole_word("pat@"), "mail pat@example.test") and not re.search(whole_word("pat@"), "spat@x")
     assert re.search(whole_word("64105"), "zip 64105.") and not re.search(whole_word("64105"), "1641059")
