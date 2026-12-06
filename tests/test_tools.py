@@ -40,6 +40,8 @@ def kit(tmp_path):
     """A copy of everything check.py reads, to break on purpose."""
     for d in ("kit", "bench", "apps/center/skywave_center/missions"):
         shutil.copytree(ROOT / d, tmp_path / d, ignore=shutil.ignore_patterns("__pycache__"))
+    (tmp_path / "tools").mkdir()
+    shutil.copy(ROOT / "tools/skywave_checks.py", tmp_path / "tools/skywave_checks.py")   # kit/crate.yaml `checks:`
     return tmp_path
 
 
@@ -296,7 +298,7 @@ def test_ready_guide_cannot_have_verify_notes_or_planned_features(kit):
     edit_yaml(m01(kit), ready)
     errs = errors(kit)
     assert any("still to verify" in e for e in errs)
-    assert any("still planned in the app" in e for e in errs)
+    assert any("which is still planned" in e for e in errs)
 
 
 def test_kiosk_launcher_needs_the_autoplay_flag(kit):
@@ -758,7 +760,7 @@ def test_book_escapes_who(site):
 
 def test_step_who_must_be_known(kit):
     edit_yaml(m01(kit), lambda d: step(d).update(who="robot"))
-    assert_error(kit, "who should be one of kid, grown-up, grown-up helps, together")
+    assert_error(kit, "who should be kid, grown-up, grown-up helps or together")
 
 
 def test_kid_page_calendar_matches_command_center(monkeypatch):
@@ -910,7 +912,7 @@ def test_parts_bought_with_an_earlier_box_count_there_and_show_where_they_went(s
 
 def test_a_part_bought_with_a_later_box_is_an_error(kit):
     edit_yaml(kit / "kit/parts.yaml", lambda d: d["missions"][1]["rows"][1].update(buy_with=5))
-    assert_error(kit, r"bought with box 5; that has to be an earlier box")
+    assert_error(kit, r"bought with mission 5; that has to be an earlier mission")
 
 
 def test_the_crate_guide_says_where_things_stand(site):
@@ -1092,3 +1094,16 @@ def test_the_hubs_copy_of_the_theme_code_matches_this_one():
         pytest.skip("the hub repo isn't checked out next to this one")
     theme, text = _load("theme"), hub.read_text()
     assert theme.JS in text and theme.CSS in text and theme.TOGGLE in text
+
+
+def test_check_runs_the_checks_named_in_crate_yaml(tmp_path):
+    """The wrapper must not hard-code Skywave's rules: kit/crate.yaml `checks:` decides what runs."""
+    import shutil
+    import yaml as _yaml
+    shutil.copytree(ROOT / "kit", tmp_path / "kit")
+    f = tmp_path / "kit/crate.yaml"
+    d = _yaml.safe_load(f.read_text())
+    d["checks"] = ["tools/missing.py"]
+    f.write_text(_yaml.safe_dump(d))
+    errors, _, _ = check.run(tmp_path)
+    assert any("tools/missing.py" in e for e in errors), errors

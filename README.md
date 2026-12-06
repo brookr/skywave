@@ -23,7 +23,7 @@ Every fact lives in exactly one place. Everything else is generated from it and 
 | Recorded feeds for one demo day | `apps/demo-data/` | demo mode and bench tests |
 | Bench tests | `bench/` | named by guide steps' `bench:` field |
 
-`tools/check.py` fails if any of these drift apart:
+`tools/check.py` runs the shared Open Crate check; its rules live in the [Open Crate format](https://github.com/opencrates/format) (its SPEC.md), and `kit/crate.yaml` sets this crate's own options. It fails if any of these drift apart:
 
 - a guide step uses a part that isn't in `parts.yaml`, or a part that arrives in a later mission;
 - a part is in the box but no guide step uses it;

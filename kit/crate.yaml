@@ -1,0 +1,22 @@
+spec: 1
+name: Skywave
+slug: skywave
+repo: opencrates/skywave
+site: https://opencrates.org/skywave/
+category: Radio
+pitch: >-
+  A home radio station built one mission at a time: track planes overhead, text your family over a Meshtastic
+  mesh with no cell service, keep talking when the power goes out, and work toward a real ham radio license.
+ages: 12+
+status: live
+maintainer: brookr
+accent: '#B83E0C'
+facts: [US stores]
+data: Only a rounded location leaves the house, for the weather forecast; sharing anything else stays off until a grown-up turns it on.
+unit: {name: Mission}
+licenses: {code: MIT, content: CC-BY-SA-4.0}
+rules:
+  unit_fields: [icon, color]
+  markup_chars: '<>"`'
+  no_markup: [name, freq, page, levels, guide]
+checks: [tools/skywave_checks.py]

@@ -1,6 +1,6 @@
 # Skywave
 
-Read README.md first: it explains the single-source layout and what `tools/check.py` enforces.
+Read README.md first: it explains the single-source layout and what `tools/check.py` enforces (the rules live in the Open Crate format, SPEC.md: https://github.com/opencrates/format).
 
 Rules for any change:
 - Words: a grown-up makes the crate (orders, prints, packs); the kid builds what's in it; someone designs a

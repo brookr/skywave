@@ -562,6 +562,14 @@ wheels = [
 ]
 
 [[package]]
+name = "opencrate"
+version = "1.0.1"
+source = { git = "https://github.com/opencrates/format?rev=v1.0.1#e36f241c31f62e52b74d441bcebd44b63d86cb7e" }
+dependencies = [
+    { name = "pyyaml" },
+]
+
+[[package]]
 name = "packaging"
 version = "26.4"
 source = { registry = "https://pypi.org/simple" }
@@ -890,6 +898,7 @@ dependencies = [
 dev = [
     { name = "hypothesis" },
     { name = "mutmut" },
+    { name = "opencrate" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-timeout" },
@@ -905,6 +914,7 @@ requires-dist = [
 dev = [
     { name = "hypothesis", specifier = ">=6.170.23" },
     { name = "mutmut", specifier = ">=3.9.0" },
+    { name = "opencrate", git = "https://github.com/opencrates/format?rev=v1.0.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-timeout", specifier = ">=2.4.0" },
