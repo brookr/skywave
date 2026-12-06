@@ -45,7 +45,7 @@ def stage(modules: list[str]) -> None:
     shutil.copytree(ROOT / "apps/center/ui", STAGE / "src/ui")                      # server.py serves ../ui
     shutil.copytree(ROOT / "apps/demo-data", STAGE / "demo-data")                   # feeds.py reads ../../demo-data
     shutil.copytree(ROOT / "bench", STAGE / "bench", ignore=ign)
-    shutil.copytree(ROOT / "tests", STAGE / "tests", ignore=shutil.ignore_patterns("__pycache__", "test_tools.py"))
+    shutil.copytree(ROOT / "tests", STAGE / "tests", ignore=shutil.ignore_patterns("__pycache__", "test_tools*.py"))
     (STAGE / "conftest.py").write_text(CONFTEST)
     # mutmut copies only source_paths, so always give it the whole package (the tests import all of it) and,
     # for a few modules, tell it not to mutate the rest

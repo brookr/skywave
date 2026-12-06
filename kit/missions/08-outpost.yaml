@@ -3,6 +3,9 @@ name: Outpost
 icon: tree
 color: '#4E8A3E'
 freq: 915 MHz
+unlock:
+  code: '902'
+  why: 902 MHz, the bottom of the band your outpost radios use
 build_minutes: 180
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 120

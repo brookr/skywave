@@ -3,6 +3,10 @@ name: Weather Watcher
 icon: therm
 color: '#E0892B'
 freq: 433 · 162 · 403 MHz
+unlock:
+  code: '433'
+  hardware: rtlsdr          # Command Center can see the receiver stick on its USB port
+  why: 433 MHz, where your backyard weather sensor talks
 build_minutes: 60
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 60

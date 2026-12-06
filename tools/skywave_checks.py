@@ -53,6 +53,29 @@ def check(kit, err, warn) -> dict:
     fmap = {f["id"]: f for f in kit.features if "id" in f}
     tests = pytest_bench(root)
 
+    # unlock codes: Command Center's number pad takes digits only; each mission's code is its own, the same for every kid
+    seen_codes: dict[str, int] = {}
+    for m in missions:
+        n, u = m.get("mission"), m.get("unlock")
+        if n == 1:
+            if u is not None:
+                err("mission 1 has an unlock block; Command Center's setup screen starts mission 1, so it has no code")
+            continue
+        if u is not None and not isinstance(u, dict):
+            err(f"mission {n}: unlock should be a block with a code and why")
+            continue
+        code = (u or {}).get("code")
+        if not isinstance(code, str) or not re.fullmatch(r"\d{3,6}", code):
+            err(f"mission {n}: unlock.code should be a string of 3 to 6 digits (the number pad has no letters)")
+            continue
+        if code in seen_codes:
+            err(f"mission {n}: unlock code {code} is already mission {seen_codes[code]}'s; each mission needs its own")
+        seen_codes[code] = n
+        if (u or {}).get("hardware") not in (None, "rtlsdr"):
+            err(f"mission {n}: unlock.hardware {u['hardware']!r} isn't one Command Center can look for (rtlsdr)")
+        if not str((u or {}).get("why", "")).strip():
+            err(f"mission {n}: unlock.why should say where the code's number comes from")
+
     # app manifests <-> features, and the app really loads each module
     claimed: dict[str, str] = {}
     registered = registered_modules(root)

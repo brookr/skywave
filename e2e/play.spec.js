@@ -443,3 +443,54 @@ test(`every screen, pop-up and form is laid out cleanly at 1280x720, with ${font
 
   expect(found).toEqual([]);
 });
+
+test.describe("mission codes", () => {
+  const typeCode = async (page, code) => {
+    await page.locator("#codeBtn").click();
+    for (const d of code) await page.locator(`#pad [data-k="${d}"]`).click();
+    await page.locator('#pad [data-k="go"]').click();
+  };
+
+  test("a mission code wakes its tile, which waits for Plugged in", async ({ page }) => {
+    await open(page);
+    await expect(page.locator("#tiles .tile.waiting")).toHaveCount(0);
+    await typeCode(page, "1090");
+    await expect(page.locator("#codeSay")).toContainText("Plane Spotter is awake");
+    await page.locator("#code .back").click();
+    await expect(page.locator("#tiles .tile.waiting")).toHaveCount(1);
+    await expect(page.locator("#tiles .tile.waiting")).toContainText("Asleep until your hardware is on");
+    await expect(page.locator("#powers")).toHaveText("POWERS 1/12");           // waiting isn't running yet
+  });
+
+  test("a wrong code says so and wakes nothing", async ({ page }) => {
+    await open(page);
+    await typeCode(page, "1234");
+    await expect(page.locator("#codeSay")).toContainText("doesn't match a mission");
+    await page.locator("#code .back").click();
+    await expect(page.locator("#tiles .tile.waiting")).toHaveCount(0);
+  });
+
+  test("tapping Plugged in with no receiver offers 'it is plugged in', which goes live", async ({ page }) => {
+    await open(page);
+    await typeCode(page, "1090");
+    await page.locator("#code .back").click();
+    await page.locator("[data-plug]").click();
+    await expect(page.locator("#tiles .tile.waiting small")).toContainText("can't see your receiver stick");
+    await page.locator("[data-plug]").click();
+    await expect(page.locator("#tiles .tile.waiting")).toHaveCount(0);
+    await expect(page.locator("#powers")).toHaveText("POWERS 2/12");
+  });
+
+  test("the number pad works on touch-sized buttons and stops at six digits", async ({ page }) => {
+    await open(page);
+    await page.locator("#codeBtn").click();
+    await accessible(page);
+    for (const d of "12345678") await page.locator(`#pad [data-k="${d}"]`).click();
+    await expect(page.locator("#codeShow")).toHaveText("123456");
+    await page.locator('#pad [data-k="del"]').click();
+    await expect(page.locator("#codeShow")).toHaveText("12345");
+    const box = await page.locator('#pad [data-k="5"]').boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(64);
+    expect(box.height).toBeGreaterThanOrEqual(64);
+  });
+});

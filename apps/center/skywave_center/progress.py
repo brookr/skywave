@@ -26,7 +26,7 @@ from . import store
 from .config import DATA_DIR
 
 KIT = Path(os.environ.get("SKYWAVE_KIT") or Path(__file__).resolve().parents[3] / "kit")   # the repo's kit/, or a copy
-KINDS = {"saw", "catch", "try", "why", "predict", "plan", "honor", "mark", "seen", "explorer"}
+KINDS = {"saw", "catch", "try", "why", "predict", "plan", "honor", "mark", "seen", "explorer", "unlock", "ready"}
 
 
 # ---------- the kit's levels and logbook, read from kit/ ----------
@@ -35,7 +35,8 @@ def load_kit(kit: Path = KIT) -> dict:
     missions = {}
     for p in sorted((kit / "missions").glob("*.yaml")):
         m = yaml.safe_load(p.read_text())
-        missions[m["mission"]] = {"mission": m["mission"], "name": m["name"], "icon": m["icon"], "levels": m.get("levels") or []}
+        missions[m["mission"]] = {"mission": m["mission"], "name": m["name"], "icon": m["icon"], "levels": m.get("levels") or [],
+                                 "unlock": m.get("unlock")}
     book = yaml.safe_load((kit / "logbook.yaml").read_text())
     concepts = yaml.safe_load((kit / "concepts.yaml").read_text())["concepts"]
     return {"missions": missions, "logbook": book, "concepts": {c["id"]: c for c in concepts}}
@@ -43,7 +44,7 @@ def load_kit(kit: Path = KIT) -> dict:
 
 # ---------- the log ----------
 
-KEYED = {"catch", "try", "predict", "plan"}         # kinds whose `key` other code relies on
+KEYED = {"catch", "try", "predict", "plan", "unlock", "ready"}         # kinds whose `key` other code relies on
 
 
 def sane(ev) -> bool:

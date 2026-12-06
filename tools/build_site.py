@@ -261,6 +261,8 @@ def book_pages(m, parts, all_missions) -> list[str]:
              f"""<h2>Before build day</h2><p class="small"><b>For your grown-up ({e(prep_time(m))}).</b> {e(g.get('grown_up_prep', ''))}</p>
 <h2>What's in the box</h2><ul class="boxes">{''.join(f'<li>{e(r["name"])}</li>' for r in box)}</ul>
 <p class="small">Tick each one off as you lay it on the table.</p>"""]
+    if m.get("unlock"):
+        pages.append(unlock_page(m))
     steps = list(enumerate(g["steps"], 1))
     for group in chunk(steps, lambda st: len(st[1]["text"]) + len(st[1]["check"]) + 160, 1300):
         pages.append("".join(f"""<div class="bstep"><b class="num">{i}</b><div><h3>{e(st['title'])}</h3>
@@ -290,6 +292,19 @@ def book_pages(m, parts, all_missions) -> list[str]:
     while (len(pages) + len(end)) % 4:
         pages.append('<h2>Notes</h2><div class="lines"></div>')            # a booklet needs a multiple of 4 pages
     return pages + end
+
+
+def unlock_page(m) -> str:
+    """The end of the book's first chapter: the mission's unlock code. Typing it into Command Center wakes the mission up
+    BEFORE the hardware goes on; it waits, asleep, until the kid says the module is plugged in."""
+    u = m["unlock"]
+    digits = "".join(f"<b>{e(d)}</b>" for d in u["code"])
+    return (f"""<h2>Your mission code</h2><p>You've read the plan. Now wake up Mission {m['mission']}.</p>
+<div class="unlock-code" aria-label="Mission {m['mission']} unlock code">{digits}</div>
+<p class="small">Where the number comes from: {e(u['why'])}.</p>
+<ol class="small"><li>On Command Center, tap <b>Mission code</b> and type the number on the pad.</li>
+<li>The {e(m['name'])} tile wakes up, then waits. It won't look for anything yet.</li>
+<li>Build. When you reach the plug-in step, tap <b>Plugged in</b> on the tile and Command Center checks for your hardware.</li></ol>""")
 
 
 def slot(x) -> str:
@@ -344,7 +359,7 @@ BOOK_CSS = """
 .cover{display:grid;justify-items:center;text-align:center;gap:.08in;padding-top:.3in}.cover-patch{width:3.2in;color:#10213A}.cover .who{margin-top:.25in}.cover.back{padding-top:2.5in}
 .bstep{display:grid;grid-template-columns:.38in 1fr;gap:.1in;margin-bottom:.14in}.bstep .num{width:.32in;height:.32in;border-radius:50%;background:#10213A;color:#fff;display:grid;place-items:center;font:700 12pt "Chakra Petch",sans-serif}
 .bstep .check{background:#EEF3F8;border-radius:6px;padding:.05in .08in}
-.boxes{margin:.06in 0;padding:0;list-style:none}.boxes li{padding-left:.26in;position:relative;margin:.05in 0}.boxes li::before{content:"";position:absolute;left:0;top:.03in;width:.14in;height:.14in;border:1.5px solid #10213A;border-radius:2px}
+.unlock-code{display:flex;gap:.1in;justify-content:center;margin:.2in 0}.unlock-code b{font:700 .5in monospace;border:2px solid #10213A;border-radius:6px;padding:.05in .12in}.boxes{margin:.06in 0;padding:0;list-style:none}.boxes li{padding-left:.26in;position:relative;margin:.05in 0}.boxes li::before{content:"";position:absolute;left:0;top:.03in;width:.14in;height:.14in;border:1.5px solid #10213A;border-radius:2px}
 .lv-top{display:flex;gap:.12in;align-items:center}.b-level .star{width:.9in;height:.9in;color:#10213A}.date{font-weight:700}
 .book table{width:100%;border-collapse:collapse;font-size:8.5pt}.book th,.book td{border:1px solid #889;padding:.03in}.book td{height:.42in}.book td.pts{font-size:7pt;color:#556}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.1in;margin-top:.1in}.slot{aspect-ratio:1;border:1.5px dashed #889;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:7.5pt;color:#556;padding:.08in;color:#10213A}

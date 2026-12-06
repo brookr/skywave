@@ -50,12 +50,42 @@ document.addEventListener("click", e => { const g = e.target.closest("[data-go]"
 
 /* ---- home ---- */
 let MISSIONS = Array.from({ length: 12 }, (_, i) => `Mission ${i + 1}`);   // names come from the kit, via /api/status
+let ACTIVATION = {}, NOTE = {};          // mission number -> "live" | "waiting" | "locked", from /api/status
 function drawTiles(unlocked) {
-  $("tiles").innerHTML = MISSIONS.map((name, i) => i < unlocked
-    ? `<button class="tile" type="button" data-go="sky"><svg><use href="#i-moon"/></svg>${name}${starsFor(i + 1)}</button>`
-    : `<div class="tile locked"><svg><use href="#i-lock"/></svg>${String(i + 1).padStart(2, "0")}</div>`).join("");
-  $("powers").textContent = `POWERS ${unlocked}/12`;
+  const st = n => ACTIVATION[n] || (n <= unlocked ? "live" : "locked");
+  $("tiles").innerHTML = MISSIONS.map((name, i) => {
+    const n = i + 1, s = st(n);
+    if (s === "live") return `<button class="tile" type="button" data-go="sky"><svg><use href="#i-moon"/></svg>${esc(name)}${starsFor(n)}</button>`;
+    if (s === "waiting") return `<div class="tile waiting"><svg><use href="#i-moon"/></svg>${esc(name)}<small>${esc(NOTE[n] || "Asleep until your hardware is on")}</small><button class="plug" type="button" data-plug="${n}"${NOTE[n] ? " data-anyway" : ""}>${NOTE[n] ? "IT IS PLUGGED IN" : "PLUGGED IN"}</button></div>`;
+    return `<div class="tile locked"><svg><use href="#i-lock"/></svg>${String(n).padStart(2, "0")}</div>`;
+  }).join("");
+  $("powers").textContent = `POWERS ${MISSIONS.filter((_, i) => st(i + 1) === "live").length}/12`;
 }
+$("tiles").addEventListener("click", async e => {
+  const b = e.target.closest("[data-plug]"); if (!b) return;
+  const n = Number(b.dataset.plug);
+  const r = await post("/api/ready", { mission: n, anyway: "anyway" in b.dataset });
+  NOTE[n] = r.data.can_override ? r.data.say : "";      // can't see it: say so, and offer "it is plugged in" (never a lockout)
+  await loadActivation();
+});
+async function loadActivation() {
+  try { const s = await api("/api/status"); ACTIVATION = s.activation || {}; } catch (e) {}
+  drawTiles(1);
+}
+/* ---- mission code pad ---- */
+let CODE = "";
+function openCode() { CODE = ""; $("codeShow").innerHTML = "&nbsp;"; $("codeSay").textContent = "Type the code from your mission book."; show("code"); }
+$("pad").addEventListener("click", async e => {
+  const k = e.target.closest("[data-k]")?.dataset.k; if (!k) return;
+  if (k === "del") CODE = CODE.slice(0, -1);
+  else if (k === "go") {
+    if (!CODE) return;
+    const r = await post("/api/unlock", { code: CODE });
+    $("codeSay").textContent = r.data.say || r.data.error || "Try again.";
+    if (r.ok) { CODE = ""; await loadActivation(); } else CODE = "";
+  } else if (CODE.length < 6) CODE += k;
+  $("codeShow").textContent = CODE || "\u00a0";
+});
 $("feature").addEventListener("click", () => show("sky"));
 function tick() {
   $("clock").textContent = "COMMAND CENTER · " + now().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz.zone });
@@ -327,7 +357,7 @@ $("setupSave").addEventListener("click", async () => {
   FORM = r.data; tz.zone = FORM.timezone;
   show("home"); refreshAll();
 });
-const OPEN = { alarmset: openAlarm, setup: openSetup, levels: openLevels, logbook: openLogbook, grownup: openGrownup };
+const OPEN = { code: openCode, alarmset: openAlarm, setup: openSetup, levels: openLevels, logbook: openLogbook, grownup: openGrownup };
 
 /* ---- sky command ---- */
 let SKY = null;
@@ -795,6 +825,7 @@ function refreshAll() { loadSky(); loadGear(); alarmLoop(); loadProgress(); }
     if (s.demo) FROZEN = new Date(s.now).getTime(); else NOW_OFFSET = new Date(s.now) - Date.now();
     tz.zone = s.timezone; configured = s.configured;
     if (Array.isArray(s.names) && s.names.length === 12) MISSIONS = s.names;
+    ACTIVATION = s.activation || {};
   } catch (e) {}
   drawTiles(1); tick(); setInterval(tick, 10000);
   refreshAll(); setInterval(loadSky, 15 * 60000); setInterval(loadGear, 30 * 60000); 

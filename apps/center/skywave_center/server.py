@@ -15,7 +15,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import clock, feeds, play, setup
+from . import clock, feeds, play, setup, unlock
 from .config import Settings
 from .missions import MANIFESTS, m01_sky
 
@@ -83,6 +83,9 @@ PLAY = {     # what a kid (or grown-up) does on the level, logbook and grown-up 
     "/api/saw": lambda s, now, body: play.saw(s, now, body.get("what") if isinstance(body, dict) else None),
     "/api/news/seen": lambda s, now, body: play.news_seen(now, body),
     "/api/grownup": play.grownup,
+    "/api/unlock": lambda s, now, body: unlock.enter(play.kit(), play.log(), now, body.get("code") if isinstance(body, dict) else None),
+    "/api/ready": lambda s, now, body: unlock.ready(play.kit(), play.log(), now, body.get("mission") if isinstance(body, dict) else None,
+                                                    bool(body.get("anyway")) if isinstance(body, dict) else False),
 }
 
 ROUTES = {
@@ -159,6 +162,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(200, {"ok": True, "demo": feeds.demo(), "now": clock.now().isoformat(),
                                     "configured": s.lat is not None, "timezone": s.timezone,
                                     "missions": [m["mission"] for m in MANIFESTS],
+                                    "activation": {str(n): v for n, v in unlock.states(play.kit(), play.log().events()).items()},
                                     "names": [play.kit()["missions"][n]["name"] for n in sorted(play.kit()["missions"])]})
         if path == "/api/settings":
             return self._json(200, setup.public_form(settings()))

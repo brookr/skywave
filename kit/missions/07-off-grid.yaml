@@ -3,6 +3,9 @@ name: Off-Grid
 icon: sun
 color: '#D9A21B'
 freq: Solar
+unlock:
+  code: '1366'
+  why: 1,366 watts of sunshine per square meter above the atmosphere
 build_minutes: 120
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 70

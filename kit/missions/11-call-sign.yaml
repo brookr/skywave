@@ -3,6 +3,10 @@ name: Call Sign
 icon: award
 color: '#B0462E'
 freq: 144 MHz · FCC exam
+unlock:
+  code: '144'
+  hardware: rtlsdr          # Command Center can see the receiver stick on its USB port
+  why: 144 MHz, the ham radio band you will talk on
 build_minutes: 60
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 80

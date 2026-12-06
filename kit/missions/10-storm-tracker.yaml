@@ -3,6 +3,9 @@ name: Storm Tracker
 icon: zap
 color: '#E5552F'
 freq: 500 kHz
+unlock:
+  code: '500'
+  why: 500 kHz, the radio band lightning crackles loudest in
 build_minutes: 45
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 45

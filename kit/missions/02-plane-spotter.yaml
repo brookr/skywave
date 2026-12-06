@@ -3,6 +3,10 @@ name: Plane Spotter
 icon: plane
 color: '#1E9E8C'
 freq: 1090 MHz · FM
+unlock:
+  code: '1090'
+  hardware: rtlsdr          # Command Center can see the receiver stick on its USB port
+  why: 1090 MHz, the radio channel planes broadcast on
 build_minutes: 50
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 60

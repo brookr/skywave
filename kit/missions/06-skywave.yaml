@@ -3,6 +3,10 @@ name: Skywave
 icon: wave
 color: '#4A3FA0'
 freq: AM · shortwave
+unlock:
+  code: '1000'
+  hardware: rtlsdr          # Command Center can see the receiver stick on its USB port
+  why: the 1,000 miles away an AM station can reach at night
 build_minutes: 60
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 65

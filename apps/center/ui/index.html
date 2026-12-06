@@ -16,6 +16,7 @@
       <button class="gear-chip" id="gearChip" type="button" hidden></button>
       <button class="bar-btn" id="alarmBtn" type="button" data-open="alarmset">ALARM</button>
       <button class="bar-btn" id="logbookBtn" type="button" data-open="logbook">LOGBOOK</button>
+      <button class="bar-btn" id="codeBtn" type="button" data-open="code">MISSION CODE</button>
       <span id="powers">POWERS 1/12</span>
     </header>
     <button class="feature" id="feature" type="button">
@@ -67,6 +68,20 @@
     <div class="al-none" id="alNone" hidden>No alarms yet. Tap <b>New alarm</b> to make one.</div>
     <!-- every alarm, each with its own on/off: tap one to change it -->
     <div class="slots" id="alSlots" role="group" aria-label="Your alarms"></div>
+  </section>
+
+  <section id="code" class="screen" hidden>
+    <header class="bar"><button class="back" type="button" data-go="home">◀ Command Center</button><span>MISSION CODE</span></header>
+    <div class="code-main">
+      <p class="code-say" id="codeSay">Type the code from your mission book.</p>
+      <output class="code-show" id="codeShow" aria-live="polite">&nbsp;</output>
+      <div class="pad" id="pad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="del" aria-label="Delete">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="go" class="go">GO</button>
+      </div>
+    </div>
   </section>
 
   <section id="setup" class="screen" hidden>

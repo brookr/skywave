@@ -3,6 +3,9 @@ name: Explorer
 icon: pin
 color: '#6C4BD1'
 freq: GPS
+unlock:
+  code: '1575'
+  why: 1575 MHz, the signal GPS satellites send down
 build_minutes: 60
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 50

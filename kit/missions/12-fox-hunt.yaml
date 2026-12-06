@@ -3,6 +3,9 @@ name: Fox Hunt
 icon: target
 color: '#10213A'
 freq: 915 MHz · your code
+unlock:
+  code: '1215'
+  why: 121.5 MHz, the emergency-beacon channel searchers hunt on
 build_minutes: 60
 prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
   minutes: 40
