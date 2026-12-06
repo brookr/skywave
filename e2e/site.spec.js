@@ -181,6 +181,19 @@ test("the mission book prints as a folded booklet, every page fitting its half-s
   expect(await page.locator(".print-single .side").first().locator(".page").evaluateAll(p => p.map(x => x.dataset.page))).toEqual(["1", "2"]);
 });
 
+for (const width of [320, 375, 600]) test(`on a ${width}px phone, every mission book page shows all its text`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 812 });
+  await page.goto("/guide/m01-book.html");
+  await page.evaluate(() => document.fonts.ready);
+  const pages = page.locator(".screen-pages .page");
+  expect(await pages.count()).toBeGreaterThan(0);
+  await expect(pages.first()).toBeVisible();
+  await expect(pages.last()).toBeVisible();
+  const cut = await pages.evaluateAll(ps => ps.filter(p => p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1)
+    .map(p => p.dataset.page));
+  expect(cut).toEqual([]);
+});
+
 test("every mission's full screen, and every view it opens, passes the accessibility check", async ({ page }) => {
   test.setTimeout(120_000);
   const check = async what => {

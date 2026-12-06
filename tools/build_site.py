@@ -322,7 +322,7 @@ BOOK_CSS = """
 .book .page h1{font-size:30pt;margin:.1in 0}.book .page h2{font-size:15pt;margin:.12in 0 .06in}.book .page h3{font-size:12pt;margin:0}.book .page p{margin:.05in 0}
 .book .page .eyebrow{color:#B83E0C}.book .page .meta,.book .page .small{font-size:9pt;color:#334}.book .folio{position:absolute;bottom:.22in;left:0;right:0;text-align:center;font:9pt "JetBrains Mono",monospace;color:#556}
 .screen-pages{display:grid;gap:18px;justify-items:center}.screen-pages .page{box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:4px;max-width:100%;height:auto;aspect-ratio:5.5/8.5;overflow:hidden}
-@media (max-width:600px){.screen-pages .page{width:100%;font-size:9pt}}
+@media (max-width:600px){.screen-pages .page{width:100%;font-size:9pt;overflow:visible;min-width:0}.screen-pages .cover{grid-template-columns:minmax(0,1fr)}.screen-pages .cover-patch{max-width:100%}.screen-pages .slots{grid-template-columns:repeat(3,minmax(0,1fr))}.screen-pages .slot .patch{max-width:100%;height:auto}}
 .cover{display:grid;justify-items:center;text-align:center;gap:.08in;padding-top:.3in}.cover-patch{width:3.2in;color:#10213A}.cover .who{margin-top:.25in}.cover.back{padding-top:2.5in}
 .bstep{display:grid;grid-template-columns:.38in 1fr;gap:.1in;margin-bottom:.14in}.bstep .num{width:.32in;height:.32in;border-radius:50%;background:#10213A;color:#fff;display:grid;place-items:center;font:700 12pt "Chakra Petch",sans-serif}
 .bstep .check{background:#EEF3F8;border-radius:6px;padding:.05in .08in}
